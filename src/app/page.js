@@ -1,11 +1,5 @@
-import Counter from "@/Components/Counter";
-
 const page = () => {
-  return (
-    <div className="text-4xl">
-      <Counter />
-    </div>
-  );
+  return <div className="text-4xl">Hellow Page</div>;
 };
 
 export default page;
