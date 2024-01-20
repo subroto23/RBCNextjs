@@ -1,7 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Link from "next/link";
+import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
 const SignUp = () => {
+  const { handleRegistationFireBase, regiError } = useContext(AuthContext);
   const [errorRegistation, setErrorRegistation] = useState("");
 
   const handleSignUp = async (e) => {
@@ -34,6 +36,8 @@ const SignUp = () => {
       isclubMember: false,
       image,
     };
+    //Firebase Registation
+    await handleRegistationFireBase(registationValue);
   };
   return (
     <>
@@ -145,7 +149,7 @@ const SignUp = () => {
               />
             </div>
             <div className="text-center text-red-600 font-bold my-2">
-              {errorRegistation ||
+              {regiError ||
                 (errorRegistation && (
                   <span>{errorRegistation || regiError}</span>
                 ))}

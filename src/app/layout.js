@@ -2,6 +2,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import ProviderRedux from "@/redux/ProviderRedux";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
+import AuthProvider from "@/Components/AuthProvider/AuthProvider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
@@ -13,10 +14,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={inter.className}>
-        <ProviderRedux>
-          <Navbar></Navbar>
-          {children}
-        </ProviderRedux>
+        <AuthProvider>
+          <ProviderRedux>
+            <Navbar></Navbar>
+            {children}
+          </ProviderRedux>
+        </AuthProvider>
       </body>
     </html>
   );

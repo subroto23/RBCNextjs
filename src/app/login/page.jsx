@@ -6,11 +6,12 @@ import { FaGoogle } from "react-icons/fa";
 // import FbLogin from "../FbLoggin/FbLogin";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
+import { useRouter } from "next/router";
 
 const LogInForm = () => {
-  //   const location = useNavigate();
-  //   const navigate = useNavigate();
+  const { LogInFirebaseUser } = useContext(AuthContext);
   const [error, setError] = useState("");
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
@@ -21,6 +22,13 @@ const LogInForm = () => {
     if (password.length < 6) {
       setError("আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের ছিলো");
     }
+    await LogInFirebaseUser(email, password)
+      .then(() => {
+        setError("সফলভাবে লগইন হয়েছে");
+        // navigate(location?.state ? location.state : "/");
+      })
+      .catch((err) => setError(err.message));
+    //
   };
   return (
     <div data-aos="flip-down">
@@ -78,7 +86,7 @@ const LogInForm = () => {
 
                   {/* <!-- Forgot password link --> */}
                   <Link
-                    href="/reset"
+                    href="/reset-password"
                     className="text-primary transition duration-150 ease-in-out hover:text-primary-600 focus:text-primary-600 active:text-primary-700 dark:text-primary-400 dark:hover:text-primary-500 dark:focus:text-primary-500 dark:active:text-primary-600"
                   >
                     পাসওয়ার্ড ভুলে গেলে
