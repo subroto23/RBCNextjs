@@ -10,7 +10,7 @@ const GLogOut = () => {
           onClick={() => {
             LogoutFirebase();
           }}
-          className="text-sm font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_#3b71ca]"
+          className="text-sm text-left font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_#3b71ca]"
         >
           লগ আউট
         </button>

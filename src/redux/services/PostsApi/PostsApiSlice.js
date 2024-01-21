@@ -8,7 +8,7 @@ export const postApi = createApi({
   }),
   endpoints: (builder) => ({
     getAllComments: builder.query({
-      query: () => "/comments",
+      query: () => "/title/heading",
     }),
   }),
 });

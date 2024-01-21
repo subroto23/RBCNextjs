@@ -3,6 +3,9 @@ import "./globals.css";
 import ProviderRedux from "@/redux/ProviderRedux";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
 import AuthProvider from "@/Components/AuthProvider/AuthProvider";
+import DateTimeHtml from "@/Components/Shared/TopDateTime/TodayDateTime";
+import Footer from "@/Components/Shared/Footer/Footer";
+import Marque from "@/Components/Shared/Marque/Marque";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
@@ -16,8 +19,11 @@ export default function RootLayout({ children }) {
       <body className={inter.className}>
         <AuthProvider>
           <ProviderRedux>
+            <DateTimeHtml />
             <Navbar></Navbar>
-            {children}
+            <div className="min-h-screen">{children}</div>
+            <Footer />
+            <Marque />
           </ProviderRedux>
         </AuthProvider>
       </body>

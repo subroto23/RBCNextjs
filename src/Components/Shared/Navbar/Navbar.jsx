@@ -82,22 +82,20 @@ const Navbar = () => {
                     </label>
                   </button>
                   {showProfile && (
-                    <ul className="mt-2 md:w-60 w-32 z-10 shadow menu menu-sm dropdown-content bg-primary rounded-md transition duration-150 ease-in-out">
-                      <li className="hover:text-white text-sm hover:bg-gray-700 focus:outline-none focus:bg-gray-700 focus:text-white">
+                    <ul className="mt-2  md:w-60 w-32 z-10 shadow menu menu-sm dropdown-content bg-primary rounded-md transition duration-150 ease-in-out">
+                      <li className="hover:text-white border-b text-sm hover:bg-gray-700 focus:outline-none focus:bg-gray-700 focus:text-white">
                         <Link href="/profile">প্রফাইল</Link>
                       </li>
                       <li className="hover:text-white text-sm hover:bg-gray-700 focus:outline-none focus:bg-gray-700 focus:text-white">
                         <Link
                           href="/festive"
-                          className="block md:inline-block px-3 py-2 rounded-md hover:text-white hover:bg-gray-700 focus:outline-none focus:text-white focus:bg-gray-700"
+                          className="block md:inline-block px-3 py-2 border-b rounded-md hover:text-white hover:bg-gray-700 focus:outline-none focus:text-white focus:bg-gray-700"
                         >
-                          উৎসব সংযুক্ত করুন
+                          উৎসব ফর্ম
                         </Link>
                       </li>
                       <li className="hover:text-white text-sm hover:bg-gray-700 focus:outline-none focus:bg-gray-700 focus:text-white">
-                        <Button>
-                          <GLogOut />
-                        </Button>
+                        <GLogOut />
                       </li>
                     </ul>
                   )}
@@ -120,7 +118,6 @@ const Navbar = () => {
               type="button"
               className="text-white items-center justify-center p-2 rounded-md  hover:text-white hover:bg-gray-700 focus:outline-none focus:bg-gray-700 focus:text-white transition duration-150 ease-in-out"
               onClick={() => setShowMobileMenu(!showMobileMenu)}
-
             >
               <svg
                 className="h-6 w-6"
@@ -138,7 +135,7 @@ const Navbar = () => {
             </button>
           </div>
         </div>
-        <div className="md:hidden" >{showMobileMenu && <Menu />}</div>
+        <div className="md:hidden">{showMobileMenu && <Menu />}</div>
       </nav>
     </>
   );
