@@ -1,0 +1,80 @@
+import { Posts } from "@/Components/Posts/Posts";
+import IndividualDataFetch from "@/Components/lib/IndividualDataFetch";
+import Image from "next/image";
+import React from "react";
+
+export async function generateMetadata({ params }) {
+  const res = await IndividualDataFetch(
+    `https://rbc-server.vercel.app/api/news/${params.id}`
+  );
+  const postData = res?.payload?.newsDetails;
+  const { title, details, image } = postData;
+  return {
+    title,
+    description: details,
+    openGraph: {
+      title: title,
+      description: details,
+      url: "https://rupashi-bangla-club.vercel.app",
+      siteName: "rendom Image",
+      images: [
+        {
+          url: image,
+          width: 800,
+          height: 600,
+        },
+        {
+          url: image,
+          width: 1800,
+          height: 1600,
+          alt: "random image",
+        },
+      ],
+      locale: "en_bd",
+      type: "website",
+    },
+  };
+}
+
+const page = async ({ params }) => {
+  const res = await IndividualDataFetch(
+    `https://rbc-server.vercel.app/api/news/${params.id}`
+  );
+  const postData = res?.payload?.newsDetails;
+  const { createdBy, title, date, details, image } = postData;
+  const DateTime = date.slice(0, 10);
+
+  return (
+    <div data-aos="flip-up" className="max-w-6xl pb-12 mx-auto px-4 ">
+      <h1 className="md:text-2xl text-lg my-4 font-bold">{title}</h1>
+      <div className="flex gap-x-1 mb-4">
+        <p className="text-xs text-gray-400">তারিখঃ {DateTime}</p>
+        <small className="text-sm text-gray-400">
+          প্রতিবেদকঃ
+          <span className="font-md">{createdBy || "রূপসী বাংলা ক্লাব"}</span>
+        </small>
+      </div>
+      <figure className="flex flex-col items-center">
+        <Image
+          className="rounded-md object-cover"
+          src={image}
+          alt="Random Image"
+          width={1092}
+          height={1092}
+        />
+        <figcaption className="text-xs text-center mb-2 mt-3">
+          ছবি সংগ্রহ করেছেনঃ {createdBy || "রূপসী বাংলা ক্লাব"}
+        </figcaption>
+      </figure>
+      <div
+        dangerouslySetInnerHTML={{ __html: details }}
+        className="my-6 text-xl leading-normal text-justify"
+      ></div>
+      <div>
+        <Posts />
+      </div>
+    </div>
+  );
+};
+
+export default page;

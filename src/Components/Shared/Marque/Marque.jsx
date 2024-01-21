@@ -20,7 +20,7 @@ const Marque = () => {
       ) : (
         <div className="py-1 flex gap-x-2">
           <Marquee>
-            {titleLists?.payload.map((data) => {
+            {titleLists?.payload?.map((data) => {
               return (
                 <div key={data._id} className="mr-8">
                   <span className="text-red-600 mx-1 font-bold animate-ping">
@@ -31,7 +31,7 @@ const Marque = () => {
               );
             })}
             {events &&
-              events.map((data) => {
+              events?.map((data) => {
                 return (
                   <div key={data._id} className="mr-8">
                     <span className="text-red-600 mx-1 font-bold animate-ping">
