@@ -5,7 +5,7 @@ import Link from "next/link";
 const Post = ({ postData }) => {
   return (
     <div data-aos="flip-left" className="relative bg-blend-overlay block mt-8">
-      <Link href={`/news/views/${postData._id}`}>
+      <Link href={`/post/view/${postData._id}`}>
         <div className="hover:brightness-150 hover:text-primary hover:contrast-100 relative">
           <div className=" relative">
             <Image
