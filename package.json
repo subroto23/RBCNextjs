@@ -34,7 +34,8 @@
     "react-type-animation": "^3.2.0",
     "sweetalert2": "^11.10.2",
     "swiper": "^11.0.5",
-    "tw-elements-react": "^1.0.0-alpha2"
+    "tw-elements-react": "^1.0.0-alpha2",
+    "update": "^0.7.4"
   },
   "devDependencies": {
     "autoprefixer": "^10.0.1",

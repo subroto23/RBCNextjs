@@ -45,35 +45,40 @@ const page = async ({ params }) => {
   const DateTime = date.slice(0, 10);
 
   return (
-    <div data-aos="flip-up" className="max-w-6xl pb-12 mx-auto px-4 ">
-      <h1 className="md:text-2xl text-lg my-4 font-bold">{title}</h1>
-      <div className="flex gap-x-1 mb-4">
-        <p className="text-xs text-gray-400">তারিখঃ {DateTime}</p>
-        <small className="text-sm text-gray-400">
-          প্রতিবেদকঃ
-          <span className="font-md">{createdBy || "রূপসী বাংলা ক্লাব"}</span>
-        </small>
+    <>
+      <div data-aos="flip-up" className="max-w-6xl pb-12 mx-auto px-4 ">
+        <h1 className="md:text-2xl text-lg my-4 font-bold">{title}</h1>
+        <div className="flex gap-x-1 mb-4">
+          <p className="text-xs text-gray-400">তারিখঃ {DateTime}</p>
+          <small className="text-sm text-gray-400">
+            প্রতিবেদকঃ
+            <span className="font-md">{createdBy || "রূপসী বাংলা ক্লাব"}</span>
+          </small>
+        </div>
+        <figure className="flex flex-col items-center">
+          <Image
+            className="rounded-md object-cover"
+            src={image}
+            alt="Random Image"
+            width={1092}
+            height={1092}
+          />
+          <figcaption className="text-xs text-center mb-2 mt-3">
+            ছবি সংগ্রহ করেছেনঃ {createdBy || "রূপসী বাংলা ক্লাব"}
+          </figcaption>
+        </figure>
+        <div
+          dangerouslySetInnerHTML={{ __html: details }}
+          className="my-6 text-xl leading-normal text-justify"
+        ></div>
       </div>
-      <figure className="flex flex-col items-center">
-        <Image
-          className="rounded-md object-cover"
-          src={image}
-          alt="Random Image"
-          width={1092}
-          height={1092}
-        />
-        <figcaption className="text-xs text-center mb-2 mt-3">
-          ছবি সংগ্রহ করেছেনঃ {createdBy || "রূপসী বাংলা ক্লাব"}
-        </figcaption>
-      </figure>
-      <div
-        dangerouslySetInnerHTML={{ __html: details }}
-        className="my-6 text-xl leading-normal text-justify"
-      ></div>
-      <div>
+      <div className="max-w-6xl mx-auto">
+        <h1 className="text-2xl font-bold text-center bg-blue-600 py-4 text-gray-200">
+          আরো দেখুন
+        </h1>
         <Posts />
       </div>
-    </div>
+    </>
   );
 };
 

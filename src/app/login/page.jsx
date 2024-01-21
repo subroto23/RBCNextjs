@@ -8,7 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useContext, useState } from "react";
 import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
-import { useRouter } from "next/router";
 
 const LogInForm = () => {
   const { LogInFirebaseUser } = useContext(AuthContext);
