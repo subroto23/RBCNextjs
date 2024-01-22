@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: title,
       description: details,
-      url: "https://rupashi-bangla-club.vercel.app",
+      url: "https://rbcweb.vercel.app/",
       siteName: "rendom Image",
       images: [
         {
