@@ -2,6 +2,8 @@
 import { useContext, useState } from "react";
 import Link from "next/link";
 import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
+import { useRouter } from "next/navigation";
+
 const SignUp = () => {
   const { handleRegistationFireBase, regiError } = useContext(AuthContext);
   const [errorRegistation, setErrorRegistation] = useState("");
@@ -37,7 +39,9 @@ const SignUp = () => {
       image,
     };
     //Firebase Registation
-    await handleRegistationFireBase(registationValue);
+    await handleRegistationFireBase(registationValue).then(() => {
+      router.push("/login");
+    });
   };
   return (
     <>
@@ -45,7 +49,7 @@ const SignUp = () => {
         data-aos="flip-left"
         className="flex items-center justify-center md:p-12"
       >
-        <div className="mx-auto w-full md:max-w-[500px] bg-white">
+        <div className="mx-auto w-full md:max-w-6xl border-4 border-b-0 border-blue-600 shadow-md p-2 bg-white">
           <h3 className="text-center font-bold mb-8 border-b-4 pb-4">
             রেজিস্টেশন ফর্ম
           </h3>

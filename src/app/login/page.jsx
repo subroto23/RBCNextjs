@@ -1,17 +1,17 @@
 "use client";
-// import GoogleLogIn from "../GoogleLogIn/GoogleLogIn";
 import { TEInput, TERipple } from "tw-elements-react";
 import "tw-elements-react/dist/css/tw-elements-react.min.css";
 import { FaGoogle } from "react-icons/fa";
-// import FbLogin from "../FbLoggin/FbLogin";
 import Image from "next/image";
 import Link from "next/link";
 import { useContext, useState } from "react";
 import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
+import { useRouter } from "next/navigation";
 
 const LogInForm = () => {
   const { LogInFirebaseUser } = useContext(AuthContext);
   const [error, setError] = useState("");
+  const router = useRouter();
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -24,6 +24,7 @@ const LogInForm = () => {
     await LogInFirebaseUser(email, password)
       .then(() => {
         setError("সফলভাবে লগইন হয়েছে");
+        router.push("/");
         // navigate(location?.state ? location.state : "/");
       })
       .catch((err) => setError(err.message));

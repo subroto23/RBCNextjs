@@ -13,10 +13,10 @@ const NavbarMenu = () => {
         হোম
       </Link>
       <Link
-        href="/posts/all"
+        href="/upcomming"
         className="block md:inline-block px-3 py-2 rounded-md hover:text-white hover:bg-gray-700 focus:outline-none focus:text-white focus:bg-gray-700"
       >
-        পোস্টসমূহ
+        উৎসব
       </Link>
       <Link
         href="/signup"

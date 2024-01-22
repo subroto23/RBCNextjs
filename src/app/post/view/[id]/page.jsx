@@ -47,8 +47,10 @@ const page = async ({ params }) => {
   return (
     <>
       <div data-aos="flip-up" className="max-w-6xl pb-12 mx-auto px-4 ">
-        <h1 className="md:text-2xl text-lg my-4 font-bold">{title}</h1>
-        <div className="flex gap-x-1 mb-4">
+        <h1 className="md:text-3xl text-lg my-4 font-bold mt-4 md:text-center">
+          {title}
+        </h1>
+        <div className="flex gap-x-1 mb-4 md:justify-center">
           <p className="text-xs text-gray-400">তারিখঃ {DateTime}</p>
           <small className="text-sm text-gray-400">
             প্রতিবেদকঃ

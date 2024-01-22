@@ -19,10 +19,10 @@ const Post = ({ postData }) => {
               <div className="md:px-8 space-y-2 bg-black">
                 <div className="absolute bottom-0 left-0  w-full text-left">
                   <div className="-mt-8 bg-primary pt-3 px-1">
-                    <h1 className="md:text-xl text-gray-200 text-center text-xl font-bold hover:text-gray-400 py-1">
-                      {postData?.title?.slice(0, 80)}...
+                    <h1 className="text-sm text-gray-200 text-center font-bold hover:text-gray-400 py-1">
+                      {postData?.title?.slice(0, 45)}...
                     </h1>
-                    <p className="text-lg text-center text-orange-300 pb-2">
+                    <p className="text-sm text-center text-orange-300 pb-2">
                       <Link
                         href={`/post/view/${postData._id}`}
                         className="font-extrabold"
