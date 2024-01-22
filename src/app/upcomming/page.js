@@ -11,15 +11,15 @@ export async function generateMetadata({ params }) {
       description:
         "এই বছরের অনুষ্ঠানসমূহের তালিকা।বছরের শুরু থেকে শেষ দেখে নিন এক পলকে",
       url: "https://rbcweb.vercel.app/",
-      siteName: "https://i.ibb.co/yVrLzhh/download.png",
+      siteName: "রূপসী বাংলা ক্লাব",
       images: [
         {
-          url: image,
+          url: "https://i.ibb.co/yVrLzhh/download.png",
           width: 800,
           height: 600,
         },
         {
-          url: image,
+          url: "https://i.ibb.co/yVrLzhh/download.png",
           width: 1800,
           height: 1600,
           alt: "random image",

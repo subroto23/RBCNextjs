@@ -78,7 +78,7 @@ const UpcommingEvent = async () => {
                   }}
                   align="center"
                 >
-                  দিন পর
+                  কত দিন পর
                 </TableCell>
               </TableRow>
             </TableHead>
