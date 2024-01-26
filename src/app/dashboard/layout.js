@@ -1,0 +1,216 @@
+"use client";
+import { IoMdArrowRoundBack } from "react-icons/io";
+import Image from "next/image";
+import Link from "next/link";
+import { useContext } from "react";
+import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
+import { useGetSingleUserQuery } from "@/redux/services/authUser/authUserSlice";
+
+const UserDashboard = ({ children }) => {
+  const { user, loading } = useContext(AuthContext);
+  const { data, isLoading } = useGetSingleUserQuery();
+  if (isLoading) {
+    return;
+  }
+  return (
+    <div className="max-w-screen-xl  mx-auto h-fit md:border-r md:border-t md:border-orange-400 md:pr-4">
+      <div className="flex md:flex-row flex-col gap-x-6">
+        <div className="md:w-1/4 w-full pb-6">
+          <div className="border-r shadow-lg bg-[#071e34] bg-gradient-to-b via-blue-800 from-violet-600 to-violet-700 backdrop-blur-2xl  h-full">
+            <div className="flex-col min-h-screen px-2  flex flex-wrap items-center justify-between w-full mx-auto overflow-y-auto overflow-x-hidden">
+              <div className="flex h-auto text-white flex-col  opacity-100 relative mt-4 overflow-y-auto overflow-x-hidden  items-center flex-1 rounded w-full">
+                <Image
+                  src={user?.photoURL}
+                  alt="Profile"
+                  className="rounded-full w-36 h-36 mt-8 border-4 mb-6"
+                  width={720}
+                  height={720}
+                />
+                <div className="md:flex-col md:min-w-full flex flex-col md:justify-center md:items-center list-none mb-6">
+                  <hr className="my-4 md:min-w-full" />
+                  <h6 className="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-2 no-underline md:pl-6">
+                    ব্যাক্তিগত তথ্য
+                  </h6>
+                  <ul className="text-md my-4 px-4 space-y-3">
+                    <li>
+                      <Link
+                        href="/dashboard/profile"
+                        className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                      >
+                        প্রোফাইল
+                      </Link>
+                    </li>
+                    {!loading &&
+                    !isLoading &&
+                    user?.email &&
+                    data &&
+                    data?.email &&
+                    data?.role !== "user" ? (
+                      <>
+                        <li>
+                          <Link
+                            href="/dashboard/manageusers"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            ম্যানেজ ইউজার
+                          </Link>
+                        </li>
+                      </>
+                    ) : null}
+                  </ul>
+                  {!loading &&
+                  !isLoading &&
+                  user?.email &&
+                  data &&
+                  data?.email &&
+                  data?.role !== "user" ? (
+                    <>
+                      <hr className="my-4 md:min-w-full" />
+                      <h6 className="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-2 no-underline md:pl-6">
+                        তথ্য কেন্দ্র
+                      </h6>
+                      {/* className="text-xs uppercase py-3 font-bold block text-blueGray-800 hover:text-blueGray-500" */}
+                      <ul className="text-md my-4 px-4 space-y-3">
+                        <li>
+                          <Link
+                            href="/dashboard/postcreate"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            পোস্ট সংযুক্ত করুন
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            href="/dashboard/usersposts"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            পোস্টসমূহ
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            href="/dashboard/addevent"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            উৎসব সংযুক্ত করুন
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            href="/dashboard/userevents"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            উৎসব সমূহ
+                          </Link>
+                        </li>
+                        {(!loading &&
+                          !isLoading &&
+                          user?.email &&
+                          data &&
+                          data?.email &&
+                          data?.role === "moderator") ||
+                        (!loading &&
+                          !isLoading &&
+                          user?.email &&
+                          data &&
+                          data?.email &&
+                          data?.role === "admin") ? (
+                          <>
+                            <li>
+                              <Link
+                                href="/dashboard/addcada"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                চাঁদা সংযুক্ত করুন
+                              </Link>
+                            </li>
+                            <li>
+                              <Link
+                                href="/dashboard/useralllcada"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                চাঁদা সমূহ
+                              </Link>
+                            </li>
+                          </>
+                        ) : null}
+                        {!loading &&
+                        !isLoading &&
+                        user?.email &&
+                        data &&
+                        data?.email &&
+                        data?.role === "admin" ? (
+                          <>
+                            <li>
+                              <Link
+                                href="/dashboard/addmarquee"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                টাইটেল সংযুক্ত করুন
+                              </Link>
+                            </li>
+                            <li>
+                              <Link
+                                href="/dashboard/titleupdate"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                টাইটেলসমূহ
+                              </Link>
+                            </li>
+                          </>
+                        ) : null}
+                      </ul>
+                    </>
+                  ) : null}
+
+                  {/* <hr className="my-4 md:min-w-full" />
+                  <h6 className="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-2 no-underline md:pl-6">
+                    নতুন ফিচার আসবে
+                  </h6>
+                  <ul className="text-md my-4 px-4 space-y-3">
+                    <li>
+                      <Link
+                        href="/dashboard"
+                        className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                      >
+                        টাস্ক ম্যানেজমেন্ট
+                      </Link>
+                    </li>
+                  </ul> */}
+                  <hr className="my-4 md:min-w-full" />
+                  <h6 className="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-2 no-underline md:pl-6">
+                    ফিরে যান
+                  </h6>
+                  <ul className="text-md my-4 px-4 space-y-3">
+                    <li>
+                      <Link
+                        href="/"
+                        className="pl-3 hover:text-orange-400 text-md flex items-center hover:font-bold"
+                      >
+                        <IoMdArrowRoundBack /> <span className="ml-2">হোম</span>
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* //Outlet Decleara */}
+        <div className="flex-1">
+          <div className="w-full bg-gradient-to-br via-blue-800 from-violet-600 to-violet-700 py-6 text-yellow-400 ">
+            <h1 className="text-center text-2xl">
+              স্বাগতম{" "}
+              <span className="text-white block mt-2 animate-pulse">
+                {user && user?.displayName}
+              </span>
+            </h1>
+          </div>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default UserDashboard;

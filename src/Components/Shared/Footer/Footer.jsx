@@ -1,9 +1,7 @@
-import { h6 } from "@mui/material";
-
 const Footer = () => {
   const Year = new Date().getFullYear();
   return (
-    <footer className="bg-primary w-full pt-4  my-4 text-center text-white dark:bg-neutral-600 dark:text-neutral-200 lg:text-left overflow-x-hidden">
+    <footer className="bg-gradient-to-tr via-blue-700 from-violet-600 to-violet-700 backdrop-blur-2xl text-sm w-full pt-4  mb-4 text-center text-white dark:bg-neutral-600 dark:text-neutral-200 lg:text-left overflow-x-hidden">
       <div
         data-aos="zoom-in-up"
         className="flex border-b-2 border-neutral-200 dark:border-neutral-500 max-w-6xl md:justify-between justify-center mx-auto py-4"

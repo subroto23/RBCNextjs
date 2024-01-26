@@ -1,8 +1,10 @@
+import Footer from "@/Components/Shared/Footer/Footer";
+import Navbar from "@/Components/Shared/Navbar/Navbar";
+import DateTimeHtml from "@/Components/Shared/TopDateTime/TodayDateTime";
 import UpcommingEvent from "@/Components/UpcommingEvent/UpcommingEvent";
 export async function generateMetadata({ params }) {
   return {
-    title:
-      "কখন কি অনুষ্ঠান দেখে নিন একপলকে || উৎসব মানেই আনন্দ,উৎসব মানেই হাসিখুশি থাকা",
+    title: "কখন কি অনুষ্ঠান দেখে নিন একপলকে || উৎসব মানেই আনন্দ",
     description:
       "এই বছরের অনুষ্ঠানসমূহের তালিকা।বছরের শুরু থেকে শেষ দেখে নিন এক পলকে।",
     openGraph: {
@@ -33,7 +35,10 @@ export async function generateMetadata({ params }) {
 const page = () => {
   return (
     <div>
+      <DateTimeHtml />
+      <Navbar />
       <UpcommingEvent />
+      <Footer />
     </div>
   );
 };

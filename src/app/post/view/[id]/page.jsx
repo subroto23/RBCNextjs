@@ -1,4 +1,7 @@
 import { Posts } from "@/Components/Posts/Posts";
+import Footer from "@/Components/Shared/Footer/Footer";
+import Navbar from "@/Components/Shared/Navbar/Navbar";
+import DateTimeHtml from "@/Components/Shared/TopDateTime/TodayDateTime";
 import IndividualDataFetch from "@/Components/lib/IndividualDataFetch";
 import Image from "next/image";
 import React from "react";
@@ -46,6 +49,8 @@ const page = async ({ params }) => {
 
   return (
     <>
+      <DateTimeHtml />
+      <Navbar />
       <div data-aos="flip-up" className="max-w-6xl pb-12 mx-auto px-4 ">
         <h1 className="md:text-3xl text-lg my-4 font-bold mt-4 md:text-center">
           {title}
@@ -80,6 +85,7 @@ const page = async ({ params }) => {
         </h1>
         <Posts />
       </div>
+      <Footer />
     </>
   );
 };

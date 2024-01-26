@@ -2,3 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+::-webkit-scrollbar {
+  height: 12px;
+  width: 12px;
+  background: #be03c5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #300bc1;
+  -webkit-border-radius: 1ex;
+  -webkit-box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+::-webkit-scrollbar-corner {
+  background: #9904d9;
+}
+.text-gredent {
+  @apply bg-gradient-to-r block text-center my-2 text-transparent bg-clip-text via-blue-600 from-violet-600 to-violet-700 font-bold md:text-3xl;
+}
+
+label {
+  @apply bg-gradient-to-t inline-block text-transparent bg-clip-text via-blue-600 from-violet-600 to-violet-700 font-medium my-1;
+}
+
+.btn-gredient {
+  @apply bg-gradient-to-r via-blue-600 from-violet-600 to-violet-700 text-white w-full py-3 rounded-full hover:bg-gradient-to-l hover:via-violet-600 hover:from-blue-600 hover:to-violet-700  hover:text-white  cursor-pointer;
+}

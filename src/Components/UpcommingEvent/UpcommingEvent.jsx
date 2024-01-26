@@ -27,11 +27,12 @@ const UpcommingEvent = async () => {
   return (
     <div className="max-w-6xl mx-auto">
       <div>
-        <h1 className=" text-center mt-8 md:text-3xl text-xl font-bold bg-gray-300 py-3 rounded-full">
-          উৎসবের তালিকা
-        </h1>
+        <h1 className="text-gredent py-3  rounded-full">উৎসবের তালিকা</h1>
       </div>
-      <Paper sx={{ width: "100%", overflow: "hidden" }} className="mt-1">
+      <Paper
+        sx={{ width: "100%", overflow: "hidden" }}
+        className="mt-1 min-h-screen"
+      >
         <TableContainer sx={{ maxHeight: 440 }}>
           <Table stickyHeader aria-label="sticky table">
             <TableHead>
@@ -67,7 +68,7 @@ const UpcommingEvent = async () => {
                   }}
                   align="center"
                 >
-                  তারিখ ইং
+                  তারিখ
                 </TableCell>
                 <TableCell
                   style={{
@@ -78,7 +79,7 @@ const UpcommingEvent = async () => {
                   }}
                   align="center"
                 >
-                  কত দিন পর
+                  দিন পর
                 </TableCell>
               </TableRow>
             </TableHead>

@@ -1,0 +1,28 @@
+"use client";
+import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
+import { useGetSingleUserQuery } from "@/redux/services/authUser/authUserSlice";
+import { useRouter } from "next/navigation";
+import { useContext, useEffect } from "react";
+
+const isAdmin = (WraperComponent) => {
+  return function Wraper(props) {
+    const router = useRouter();
+    const { user, loading } = useContext(AuthContext);
+    const { data, isLoading } = useGetSingleUserQuery();
+    useEffect(() => {
+      if (!loading && !isLoading && !user) {
+        router.replace("/login");
+      }
+    }, [user, loading, router, isLoading]);
+
+    //LOdaing
+    if (loading || isLoading) {
+      return <p>Loading...</p>;
+    }
+    if (!loading && !isLoading && user?.email && data.role === "admin") {
+      return user ? <WraperComponent {...props} /> : null;
+    }
+  };
+};
+
+export default isAdmin;

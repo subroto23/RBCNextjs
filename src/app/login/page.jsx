@@ -7,8 +7,13 @@ import Link from "next/link";
 import { useContext, useState } from "react";
 import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
 import { useRouter } from "next/navigation";
+import { Button } from "@mui/material";
+import DateTimeHtml from "@/Components/Shared/TopDateTime/TodayDateTime";
+import Navbar from "@/Components/Shared/Navbar/Navbar";
+import Footer from "@/Components/Shared/Footer/Footer";
 
 const LogInForm = () => {
+  const { handleGLogin } = useContext(AuthContext);
   const { LogInFirebaseUser } = useContext(AuthContext);
   const [error, setError] = useState("");
   const router = useRouter();
@@ -25,13 +30,14 @@ const LogInForm = () => {
       .then(() => {
         setError("সফলভাবে লগইন হয়েছে");
         router.push("/");
-        // navigate(location?.state ? location.state : "/");
       })
       .catch((err) => setError(err.message));
     //
   };
   return (
-    <div data-aos="flip-down">
+    <div>
+      <DateTimeHtml />
+      <Navbar />
       <section className="mt-[70px]">
         <div className="container h-full px-6 md:py-24 py-3">
           <div className="g-6 flex h-full flex-wrap items-center justify-center lg:justify-between">
@@ -117,15 +123,19 @@ const LogInForm = () => {
                 {/* <!-- Social login buttons --> */}
                 <TERipple rippleColor="light" className="w-full">
                   <div
-                    className="mb-3 flex w-full items-center justify-center rounded bg-info px-7 pb-2.5 pt-3 text-center text-sm font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_#54b4d3] transition duration-150 ease-in-out hover:bg-info-600 hover:shadow-[0_8px_9px_-4px_rgba(84,180,211,0.3),0_4px_18px_0_rgba(84,180,211,0.2)] focus:bg-info-600 focus:shadow-[0_8px_9px_-4px_rgba(84,180,211,0.3),0_4px_18px_0_rgba(84,180,211,0.2)] focus:outline-none focus:ring-0 active:bg-info-700 active:shadow-[0_8px_9px_-4px_rgba(84,180,211,0.3),0_4px_18px_0_rgba(84,180,211,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(84,180,211,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(84,180,211,0.2),0_4px_18px_0_rgba(84,180,211,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(84,180,211,0.2),0_4px_18px_0_rgba(84,180,211,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(84,180,211,0.2),0_4px_18px_0_rgba(84,180,211,0.1)]"
-                    style={{ backgroundColor: "#55acee" }}
+                    className="mb-3 flex bg-gredent-to-r via-blue-500 from-violet-600 to-violet-600 bg-primary rounded-full"
+                    // style={{ backgroundColor: "#55acee" }}
                     role="button"
                   >
-                    {/* <!-- Twitter --> */}
-                    <span className="mr-5">
-                      <FaGoogle />
-                    </span>
-                    {/* <GoogleLogIn /> */}
+                    <Button
+                      onClick={() => handleGLogin()}
+                      className="btn-gredient text-white shadow-[0_4px_9px_-4px_#3b71ca]"
+                    >
+                      <span className="mr-5">
+                        <FaGoogle />
+                      </span>{" "}
+                      গুগোলের মাধ্যমে লগইন করুন
+                    </Button>
                   </div>
                 </TERipple>
                 <TERipple rippleColor="light" className="w-full">
@@ -166,6 +176,7 @@ const LogInForm = () => {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };
