@@ -128,19 +128,17 @@ const SignUp = () => {
             </div>
           </form>
           <div
-            className="my-4 flex bg-violet-600 md:w-1/2 w-full mx-auto rounded-full"
+            className="my-4 flex bg-violet-600  w-1/2 mx-auto rounded-full"
             // style={{ backgroundColor: "#55acee" }}
             role="button"
           >
-            <Button
+            <button
               onClick={() => handleGLogin()}
-              className="btn-gredient text-white shadow-[0_4px_9px_-4px_#3b71ca]"
+              className="btn-gredient py-4 text-white shadow-[0_4px_9px_-4px_#3b71ca] flex  justify-center items-center gap-x-5"
             >
-              <span className="mr-5">
-                <FaGoogle />
-              </span>{" "}
+              <FaGoogle />
               গুগোলের মাধ্যমে লগইন করুন
-            </Button>
+            </button>
           </div>
           <div className="text-center pt-6">
             <Link

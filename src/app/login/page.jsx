@@ -127,15 +127,13 @@ const LogInForm = () => {
                     // style={{ backgroundColor: "#55acee" }}
                     role="button"
                   >
-                    <Button
+                    <button
                       onClick={() => handleGLogin()}
-                      className="btn-gredient text-white shadow-[0_4px_9px_-4px_#3b71ca]"
+                      className="btn-gredient text-white shadow-[0_4px_9px_-4px_#3b71ca] flex  justify-center items-center gap-x-5"
                     >
-                      <span className="mr-5">
-                        <FaGoogle />
-                      </span>{" "}
+                      <FaGoogle />
                       গুগোলের মাধ্যমে লগইন করুন
-                    </Button>
+                    </button>
                   </div>
                 </TERipple>
                 <TERipple rippleColor="light" className="w-full">
