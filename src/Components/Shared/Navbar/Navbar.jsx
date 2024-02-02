@@ -136,6 +136,14 @@ function Navbar() {
                 <Typography textAlign="center">পূজার প্রণামী</Typography>
               </MenuItem>
             </Link>
+            <Link href="/pujacalculation">
+              <MenuItem
+                onClick={handleCloseUserMenu}
+                className="text-black font-bold hover:text-violet-600"
+              >
+                <Typography textAlign="center">পূজার হিসাব</Typography>
+              </MenuItem>
+            </Link>
           </>
         )}
       <Link href="/signup">

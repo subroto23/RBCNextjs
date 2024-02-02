@@ -13,8 +13,8 @@ const UserDashboard = ({ children }) => {
     return;
   }
   return (
-    <div className="max-w-screen-xl  mx-auto h-fit md:border-r md:border-t md:border-orange-400 md:pr-4">
-      <div className="flex md:flex-row flex-col gap-x-6">
+    <div className=" h-fit  md:pr-4">
+      <div className="flex md:flex-row flex-col gap-x-3">
         <div className="md:w-1/4 w-full pb-6">
           <div className="border-r shadow-lg bg-[#071e34] bg-gradient-to-b via-blue-800 from-violet-600 to-violet-700 backdrop-blur-2xl  h-full">
             <div className="flex-col min-h-screen px-2  flex flex-wrap items-center justify-between w-full mx-auto overflow-y-auto overflow-x-hidden">
@@ -40,12 +40,13 @@ const UserDashboard = ({ children }) => {
                         প্রোফাইল
                       </Link>
                     </li>
+
                     {!loading &&
                     !isLoading &&
                     user?.email &&
                     data &&
                     data?.email &&
-                    data?.role !== "user" ? (
+                    data?.role == "admin" ? (
                       <>
                         <li>
                           <Link
@@ -71,6 +72,40 @@ const UserDashboard = ({ children }) => {
                       </h6>
                       {/* className="text-xs uppercase py-3 font-bold block text-blueGray-800 hover:text-blueGray-500" */}
                       <ul className="text-md my-4 px-4 space-y-3">
+                        {!loading &&
+                        !isLoading &&
+                        user?.email &&
+                        data &&
+                        data?.email &&
+                        data?.role === "admin" ? (
+                          <>
+                            <li>
+                              <Link
+                                href="/dashboard/monthcada"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                মাসিক চাঁদা তৈরির ফর্ম
+                              </Link>
+                            </li>
+                          </>
+                        ) : null}
+                        {!loading &&
+                        !isLoading &&
+                        user?.email &&
+                        data &&
+                        data?.email &&
+                        data?.role === "rbc" ? (
+                          <>
+                            <li>
+                              <Link
+                                href="/dashboard/usercada"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                মাসিক চাঁদা
+                              </Link>
+                            </li>
+                          </>
+                        ) : null}
                         <li>
                           <Link
                             href="/dashboard/postcreate"
@@ -163,20 +198,29 @@ const UserDashboard = ({ children }) => {
                     </>
                   ) : null}
 
-                  {/* <hr className="my-4 md:min-w-full" />
+                  <hr className="my-4 md:min-w-full" />
                   <h6 className="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-2 no-underline md:pl-6">
-                    নতুন ফিচার আসবে
+                    হিসাব কেন্দ্রে
                   </h6>
                   <ul className="text-md my-4 px-4 space-y-3">
-                    <li>
-                      <Link
-                        href="/dashboard"
-                        className="pl-3 hover:text-orange-400 text-md hover:font-bold"
-                      >
-                        টাস্ক ম্যানেজমেন্ট
-                      </Link>
-                    </li>
-                  </ul> */}
+                    {!loading &&
+                    !isLoading &&
+                    user?.email &&
+                    data &&
+                    data?.email &&
+                    data?.role === "admin" ? (
+                      <>
+                        <li>
+                          <Link
+                            href="/dashboard/pujaparbon"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            পূজার হিসাব তৈরি ফর্ম
+                          </Link>
+                        </li>
+                      </>
+                    ) : null}
+                  </ul>
                   <hr className="my-4 md:min-w-full" />
                   <h6 className="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-2 no-underline md:pl-6">
                     ফিরে যান
@@ -197,7 +241,7 @@ const UserDashboard = ({ children }) => {
           </div>
         </div>
         {/* //Outlet Decleara */}
-        <div className="flex-1">
+        <div className="md:w-3/4">
           <div className="w-full bg-gradient-to-br via-blue-800 from-violet-600 to-violet-700 py-6 text-yellow-400 ">
             <h1 className="text-center text-2xl">
               স্বাগতম{" "}

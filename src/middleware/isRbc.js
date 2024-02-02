@@ -4,7 +4,7 @@ import { useGetSingleUserQuery } from "@/redux/services/authUser/authUserSlice";
 import { useRouter } from "next/navigation";
 import { useContext, useEffect } from "react";
 
-const isModerator = (WraperComponent) => {
+const isRbc = (WraperComponent) => {
   return function Wraper(props) {
     const router = useRouter();
     const { user, loading } = useContext(AuthContext);
@@ -25,4 +25,4 @@ const isModerator = (WraperComponent) => {
   };
 };
 
-export default isModerator;
+export default isRbc;

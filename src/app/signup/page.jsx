@@ -128,7 +128,7 @@ const SignUp = () => {
             </div>
           </form>
           <div
-            className="my-4 flex bg-violet-600  w-1/2 mx-auto rounded-full"
+            className="my-4 flex bg-violet-600  w-full mx-auto rounded-full"
             // style={{ backgroundColor: "#55acee" }}
             role="button"
           >
