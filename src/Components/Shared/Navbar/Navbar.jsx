@@ -17,6 +17,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
 import { useGetSingleUserQuery } from "@/redux/services/authUser/authUserSlice";
+import UseSingleUserCada from "@/Components/utils/SingleUserCada";
 
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
@@ -39,7 +40,8 @@ function Navbar() {
         : setStickyClass("");
     }
   };
-
+  //Due Month Values Count
+  const dueCount = UseSingleUserCada();
   const handleOpenNavMenu = (event) => {
     setAnchorElNav(event.currentTarget);
   };
@@ -54,7 +56,6 @@ function Navbar() {
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
   };
-
   const PageLink = (
     <>
       <Link href="/">
@@ -96,6 +97,14 @@ function Navbar() {
                 sx={{ my: 2, color: "white", display: "block" }}
               >
                 পূজার প্রণামী
+              </Button>
+            </Link>
+            <Link href="/pujacalculation">
+              <Button
+                onClick={handleCloseNavMenu}
+                sx={{ my: 2, color: "white", display: "block" }}
+              >
+                পূজার হিসাব
               </Button>
             </Link>
           </>
@@ -224,6 +233,14 @@ function Navbar() {
               />
             </Link>
           </Box>
+          {data?.role == "rbc" ? (
+            <div>
+              <span className="indicator-item badge badge-secondary">
+                বকেয়া চাঁদা {Number(dueCount) * 50} /=
+              </span>
+            </div>
+          ) : null}
+
           <Box
             sx={{
               flexGrow: { md: 1, sm: 0, xs: 0 },

@@ -33,7 +33,7 @@ const UpcommingEvent = async () => {
         sx={{ width: "100%", overflow: "hidden" }}
         className="mt-1 min-h-screen"
       >
-        <TableContainer sx={{ maxHeight: 440 }}>
+        <TableContainer sx={{ maxHeight: 700 }}>
           <Table stickyHeader aria-label="sticky table">
             <TableHead>
               <TableRow>

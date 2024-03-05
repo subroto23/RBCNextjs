@@ -59,7 +59,7 @@ const PujaCada = () => {
         sx={{ width: "100%", overflow: "hidden" }}
         className="mt-1 min-h-screen"
       >
-        <TableContainer sx={{ maxHeight: 440 }}>
+        <TableContainer sx={{ maxHeight: 700 }}>
           <Table stickyHeader aria-label="sticky table">
             <TableHead>
               <TableRow>
@@ -112,18 +112,18 @@ const PujaCada = () => {
             <TableBody>
               {pujaCadas?.payload?.map((data, idx) => {
                 const { name, fixedTk, paidTk } = data;
-                const styles =
+                const redAnfGreen =
                   parseInt(fixedTk) === parseInt(paidTk)
-                    ? `text-green-400 font-bold text-white"`
+                    ? `text-green-400 font-bold`
                     : `text-red-500 font-bold`;
                 return (
                   <TableRow key={data._id} hover role="checkbox" tabIndex={-1}>
                     <TableCell align="center">{idx + 1}</TableCell>
-                    <TableCell className={`${styles}`} align="center">
+                    <TableCell className={`${redAnfGreen}`} align="center">
                       {name}
                     </TableCell>
                     <TableCell align="center">{fixedTk}</TableCell>
-                    <TableCell className={`${styles}`} align="center">
+                    <TableCell className={`${redAnfGreen}`} align="center">
                       {paidTk}
                     </TableCell>
                   </TableRow>

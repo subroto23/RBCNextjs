@@ -7,10 +7,12 @@ export const rbcCadaApi = createApi({
     baseUrl: "https://rbc-server.vercel.app",
   }),
   endpoints: (builder) => ({
-    // getAllAdmin: builder.query({
-    //   query: (id) => `api/news/${id}`,
-    //   providesTags: ["Post"],
-    // }),
+    //AdminAllCadaGet
+    getAllCadaForAdmin: builder.query({
+      query: (id) => `/api/month/cada/admin`,
+      providesTags: ["rbcCadas"],
+    }),
+
     // getIdBasedPosts: builder.query({
     //   query: () => "/api/news/view",
     //   providesTags: ["Post"],
@@ -61,5 +63,8 @@ export const rbcCadaApi = createApi({
   }),
 });
 
-export const { useGetuserRbcCadaQuery, useAddNewMonthCadaMutation } =
-  rbcCadaApi;
+export const {
+  useGetuserRbcCadaQuery,
+  useGetAllCadaForAdminQuery,
+  useAddNewMonthCadaMutation,
+} = rbcCadaApi;

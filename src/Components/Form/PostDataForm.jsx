@@ -17,7 +17,7 @@ const PostDataForm = () => {
   const [addnew] = useAddNewPostMutation();
   //Event Handler
   const onSubmit = async (data) => {
-    const createdBy = user?.name;
+    const createdBy = user?.displayName;
     const imageFile = { image: data.image[0] };
     const res = await axios.post(
       `https://api.imgbb.com/1/upload?key=f29b697f5f096645c6847c9c54f25070`,

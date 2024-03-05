@@ -87,6 +87,14 @@ const UserDashboard = ({ children }) => {
                                 মাসিক চাঁদা তৈরির ফর্ম
                               </Link>
                             </li>
+                            <li>
+                              <Link
+                                href="/dashboard/admin-month-cada-show"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                মাসিক চাঁদা সমূহ
+                              </Link>
+                            </li>
                           </>
                         ) : null}
                         {!loading &&
@@ -167,6 +175,14 @@ const UserDashboard = ({ children }) => {
                                 চাঁদা সমূহ
                               </Link>
                             </li>
+                            <li>
+                              <Link
+                                href="/dashboard/banner-create"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                ব্যানার সংযুক্ত ফর্ম
+                              </Link>
+                            </li>
                           </>
                         ) : null}
                         {!loading &&
@@ -241,7 +257,7 @@ const UserDashboard = ({ children }) => {
           </div>
         </div>
         {/* //Outlet Decleara */}
-        <div className="md:w-3/4">
+        <div className="md:w-3/4 mb-16">
           <div className="w-full bg-gradient-to-br via-blue-800 from-violet-600 to-violet-700 py-6 text-yellow-400 ">
             <h1 className="text-center text-2xl">
               স্বাগতম{" "}
