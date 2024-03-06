@@ -56,6 +56,14 @@ const UserDashboard = ({ children }) => {
                             ম্যানেজ ইউজার
                           </Link>
                         </li>
+                        <li>
+                          <Link
+                            href="/dashboard/send-email"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            ইমেইল করুন
+                          </Link>
+                        </li>
                       </>
                     ) : null}
                   </ul>

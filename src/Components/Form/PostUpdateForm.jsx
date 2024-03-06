@@ -11,9 +11,9 @@ import Swal from "sweetalert2";
 import { Divider } from "@mui/material";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 const PostDataUpdateForm = ({ id }) => {
-  const [details, setDetails] = useState("");
-  const { handleSubmit, register } = useForm();
   const { data = [] } = useGetIdBasedPostsQuery(id);
+  const [details, setDetails] = useState(data?.payload?.allNews[0].details);
+  const { handleSubmit, register } = useForm();
   const [postUpdate] = usePostUpdateMutation();
   //Event Handler
   const onSubmit = async (data) => {
