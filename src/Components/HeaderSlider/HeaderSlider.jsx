@@ -47,7 +47,7 @@ const HeaderSlider = () => {
       >
         <SwiperSlide>
           <Image
-            src="https://i.ibb.co/BN9x8Md/image-processing20201207-d-1brnc1w.jpg"
+            src="https://i.ibb.co/q9NcNDL/pngtree-subho-deepavali-bangla-lettering-with-diwali-lamp-illustration-png-image-3974189-png.jpg"
             width={1920}
             height={2024}
             alt="Banner"

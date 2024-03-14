@@ -6,6 +6,8 @@ import { pujaCada } from "./services/pujaCada/PujaCadaSlice";
 import { userAuth } from "./services/authUser/authUserSlice.js";
 import { rbcCadaApi } from "./services/monthcada/monthcadaSlice";
 import { sendEmailApi } from "./services/EmailSendApi/SendEmailAPi";
+import { pushNotificationApi } from "./services/PushNotificationApi/PushNotificationSlice";
+
 export const store = configureStore({
   reducer: {
     [userAuth.reducerPath]: userAuth.reducer,
@@ -15,6 +17,7 @@ export const store = configureStore({
     [pujaCada.reducerPath]: pujaCada.reducer,
     [rbcCadaApi.reducerPath]: rbcCadaApi.reducer,
     [sendEmailApi.reducerPath]: sendEmailApi.reducer,
+    [pushNotificationApi.reducerPath]: pushNotificationApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -25,5 +28,6 @@ export const store = configureStore({
       pujaCada.middleware,
       rbcCadaApi.middleware,
       sendEmailApi.middleware,
+      pushNotificationApi.middleware,
     ]),
 });

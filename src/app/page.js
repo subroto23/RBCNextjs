@@ -5,9 +5,12 @@ import FeaturesRbc from "@/Components/RbcFeatures/RbcFetures";
 import Footer from "@/Components/Shared/Footer/Footer";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
 import DateTimeHtml from "@/Components/Shared/TopDateTime/TodayDateTime";
+import MessigingPushNotification from "@/Components/utils/messiging";
+
 const page = () => {
   return (
     <>
+      <MessigingPushNotification />
       <DateTimeHtml />
       <Navbar />
       <div>

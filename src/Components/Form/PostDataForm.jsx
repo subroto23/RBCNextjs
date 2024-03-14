@@ -8,10 +8,12 @@ import { useForm } from "react-hook-form";
 import { AuthContext } from "../AuthProvider/AuthProvider";
 import { useAddNewPostMutation } from "@/redux/services/PostsApi/PostsApiSlice";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
+import PostPushNotification from "../PushNotification/PostPushNotification";
 
 const PostDataForm = () => {
   const { user } = useContext(AuthContext);
   const [message, setMessage] = useState("");
+  const [sendPushNotificion, setSendPushNotification] = useState(false);
   const [details, setDetails] = useState("");
   const { handleSubmit, register } = useForm();
   const [addnew] = useAddNewPostMutation();
@@ -36,8 +38,9 @@ const PostDataForm = () => {
     };
     addnew(formValues)
       .unwrap()
-      .then(() => {
+      .then(async () => {
         setMessage("সফলভাবে সংযোজন করা হয়েছে।");
+        setSendPushNotification(true);
       })
       .catch(() => {
         setMessage("দুঃখিত সংযোজন করা যায় নি।");
@@ -95,6 +98,7 @@ const PostDataForm = () => {
           </div>
         </form>
       </div>
+      {sendPushNotificion && <PostPushNotification />}
     </div>
   );
 };
