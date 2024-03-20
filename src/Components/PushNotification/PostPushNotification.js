@@ -40,7 +40,7 @@ const PostPushNotification = () => {
     try {
       await axios
         .post(fcmUrl, sendData, { headers })
-        .then((res) => console.log(res.data));
+        .then((res) => console.log(res.data, element));
     } catch (error) {
       console.log(error);
     }

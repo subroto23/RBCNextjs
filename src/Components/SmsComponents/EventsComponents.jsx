@@ -1,14 +1,21 @@
 "use client";
 import { usePostEventsSmsMutation } from "@/redux/services/EmailSendApi/SendEmailAPi";
+import { useState } from "react";
+import ReactQuill from "react-quill";
+import Swal from "sweetalert2";
+import "react-quill/dist/quill.snow.css";
 
 const EventsComponents = () => {
   const [postEvents] = usePostEventsSmsMutation();
+  const [details, setDetails] = useState("");
   const handleSubmitEventsData = (e) => {
     e.preventDefault();
-    const eventDetails = e.target.EventemailDetails.value;
-    postEvents({ text: eventDetails })
+    postEvents({ text: details })
       .unwrap()
-      .then(() => console.log("Sending Success"));
+      .then(() => {
+        setDetails("");
+        Swal.fire("ই-মেইল সেন্ড হয়েছে");
+      });
   };
   return (
     <div className="md:p-4 p-1 text-justify border px-2">
@@ -22,12 +29,13 @@ const EventsComponents = () => {
         >
           <div className="grid grid-y-6 space-y-12  px-4">
             <div>
-              <textarea
-                className="block w-full px-4 rounded-md border-0 p-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 h-56"
-                type="text"
-                name="EventemailDetails"
+              <ReactQuill
+                className="h-72 mb-12"
+                theme="snow"
                 placeholder="ইমেইল লিখুন"
-              ></textarea>
+                value={details}
+                onChange={setDetails}
+              />
             </div>
             <div>
               <input

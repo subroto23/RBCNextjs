@@ -7,6 +7,7 @@ import { userAuth } from "./services/authUser/authUserSlice.js";
 import { rbcCadaApi } from "./services/monthcada/monthcadaSlice";
 import { sendEmailApi } from "./services/EmailSendApi/SendEmailAPi";
 import { pushNotificationApi } from "./services/PushNotificationApi/PushNotificationSlice";
+import { bannerImageApi } from "./services/bannerImage/bannerImageSlice";
 
 export const store = configureStore({
   reducer: {
@@ -18,6 +19,7 @@ export const store = configureStore({
     [rbcCadaApi.reducerPath]: rbcCadaApi.reducer,
     [sendEmailApi.reducerPath]: sendEmailApi.reducer,
     [pushNotificationApi.reducerPath]: pushNotificationApi.reducer,
+    [bannerImageApi.reducerPath]: bannerImageApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -29,5 +31,6 @@ export const store = configureStore({
       rbcCadaApi.middleware,
       sendEmailApi.middleware,
       pushNotificationApi.middleware,
+      bannerImageApi.middleware,
     ]),
 });

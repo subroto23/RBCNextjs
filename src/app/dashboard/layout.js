@@ -64,6 +64,14 @@ const UserDashboard = ({ children }) => {
                             ইমেইল করুন
                           </Link>
                         </li>
+                        <li>
+                          <Link
+                            href="/dashboard/add-banner"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            ব্যানার সংযোগ
+                          </Link>
+                        </li>
                       </>
                     ) : null}
                   </ul>

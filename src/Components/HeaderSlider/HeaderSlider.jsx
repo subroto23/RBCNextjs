@@ -10,11 +10,13 @@ import moment from "moment";
 import Image from "next/image";
 import { useGetEventseMarquiApiQuery } from "@/redux/services/marqueApi/marqueApiSlice";
 import TimerCountdown from "./TimeCounter";
+import { useGetAllBanersQuery } from "@/redux/services/bannerImage/bannerImageSlice";
 const HeaderSlider = () => {
   const { data: EventsDate = [], isLoading } = useGetEventseMarquiApiQuery();
+  const { data: allBaners, isLoading: loader } = useGetAllBanersQuery();
   let eventsData;
   let eventTitle;
-  if (isLoading) {
+  if (isLoading || loader) {
     return <span>Loading...</span>;
   }
   if (!isLoading) {
@@ -45,24 +47,21 @@ const HeaderSlider = () => {
         navigation={true}
         modules={[Autoplay, Pagination, Navigation]}
       >
-        <SwiperSlide>
-          <Image
-            src="https://i.ibb.co/q9NcNDL/pngtree-subho-deepavali-bangla-lettering-with-diwali-lamp-illustration-png-image-3974189-png.jpg"
-            width={1920}
-            height={2024}
-            alt="Banner"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            src="https://i.ibb.co/q9NcNDL/pngtree-subho-deepavali-bangla-lettering-with-diwali-lamp-illustration-png-image-3974189-png.jpg"
-            width={1920}
-            height={2024}
-            alt="Banner"
-          />
-        </SwiperSlide>
+        {allBaners?.map((bannerUrl) => {
+          return (
+            <SwiperSlide key={bannerUrl._id}>
+              <Image
+                src={bannerUrl?.url}
+                width={1920}
+                height={2024}
+                className="object-cover"
+                alt="Banner"
+              />
+            </SwiperSlide>
+          );
+        })}
       </Swiper>
-      {/* {!isLoading && (
+      {!isLoading && (
         <div className="md:absolute md:right-4 md:bottom-2 z-30 ">
           <div className=" bg-white md:border-red-600 my-4 md:my-0  mx-auto border text-center">
             <span className="text-green-800 mt-2 font-bold text-sm md:text-xl">
@@ -71,7 +70,7 @@ const HeaderSlider = () => {
             <TimerCountdown eventsData={eventsData} />
           </div>
         </div>
-      )} */}
+      )}
     </div>
   );
 };
