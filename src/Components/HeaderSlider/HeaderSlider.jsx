@@ -38,7 +38,7 @@ const HeaderSlider = () => {
         spaceBetween={30}
         centeredSlides={true}
         autoplay={{
-          delay: 2500,
+          delay: 3500,
           disableOnInteraction: false,
         }}
         pagination={{
@@ -54,7 +54,7 @@ const HeaderSlider = () => {
                 src={bannerUrl?.url}
                 width={1920}
                 height={2024}
-                className="object-cover"
+                className="object-cover w-full md:h-[788px]"
                 alt="Banner"
               />
             </SwiperSlide>

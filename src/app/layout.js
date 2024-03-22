@@ -6,9 +6,9 @@ import Marque from "@/Components/Shared/Marque/Marque";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "রূপসী বাংলা ক্লাব ওয়েবসাইট",
+  title: "আমাদের ওয়েবসাইট || আমাদের তথ্য উপাত্ত",
   description:
-    "একটি সামাজিক উন্নায়নমূলক সংগঠন,সংগঠনটি কাদিরদী দাসপাড়া,বোয়ালমারী,ফরিদপুরে অবস্থিত।স্থাপিত হয় ২০১৫ ইং তারিখে",
+    "ফরিদপুর জেলার বোয়ালমারী উপজেলার কাদিরদী দাসপাড়া গ্রাম সম্পর্কিত তথ্য সমৃদ্ধ সাইট",
 };
 
 export default function RootLayout({ children }) {
