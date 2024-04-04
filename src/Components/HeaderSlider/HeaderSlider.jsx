@@ -17,9 +17,9 @@ const HeaderSlider = () => {
   let eventsData;
   let eventTitle;
   if (isLoading || loader) {
-    return <span>Loading...</span>;
+    return;
   }
-  if (!isLoading) {
+  if (!isLoading && EventsDate) {
     const currentDate = moment().format().slice(0, 10);
     const EventDate = EventsDate?.payload?.event?.filter(
       (event) => event?.date > currentDate
@@ -27,9 +27,10 @@ const HeaderSlider = () => {
     const sortedEvent = EventDate?.sort(
       (a, b) => new Date(a?.date) - new Date(b?.date)
     );
-    const date = sortedEvent[0]?.date?.split("-");
-    eventsData = `${date[1]}/${date[2]}/${date[0]}`;
-    eventTitle = sortedEvent[0]?.title;
+
+    const date = sortedEvent && sortedEvent[0]?.date?.split("-");
+    eventsData = date && `${date[1]}/${date[2]}/${date[0]}`;
+    eventTitle = eventsData && sortedEvent[0]?.title;
   }
 
   return (
@@ -65,7 +66,9 @@ const HeaderSlider = () => {
         <div className="md:absolute md:right-4 md:bottom-2 z-30 ">
           <div className=" bg-white md:border-red-600 my-4 md:my-0  mx-auto border text-center">
             <span className="text-green-800 mt-2 font-bold text-sm md:text-xl">
-              {`${eventTitle}`} বাকি আর মাত্র
+              {eventTitle
+                ? `${eventTitle} বাকি আর মাত্র `
+                : "উৎসব খুজে পাওয়া যাচ্ছে না"}
             </span>
             <TimerCountdown eventsData={eventsData} />
           </div>
