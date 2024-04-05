@@ -11,7 +11,7 @@ const page = async ({ params }) => {
   if (!data) {
     return;
   }
-  const { title, catagory, selectYear, income, spend } = data;
+  const { title, selectYear, income, spend } = data;
   //Income
   const Vpronami = Number(convertNumber(income[0]?.vPronami));
   const totalGift = Number(convertNumber(income[1]?.totalGift));
@@ -51,18 +51,18 @@ const page = async ({ params }) => {
             <h3 className="text-lg font-semibold my-4 text-green-500">
               গ্রামের প্রণামীর পরিমাণঃ
             </h3>
-            <p className="text-5xl mb-6">{Vpronami}</p>
+            <p className="text-5xl mb-6">{Vpronami}/=</p>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3 bg-white mb-6 border-2 p-6 rounded-md">
               <div className="flex flex-col items-center">
                 <p className="md:text-lg font-semibold">মোট আয়ঃ</p>
                 <p className="md:text-5xl font-semibold text-green-500">
-                  {totalIncome}
+                  {totalIncome}/=
                 </p>
               </div>
               <div className="flex flex-col items-center">
                 <p className="text-lg font-semibold">মোট ব্যায়</p>
                 <p className="md:text-5xl font-semibold text-red-500">
-                  {totlaSpend}
+                  {totlaSpend}/=
                 </p>
               </div>
               <div className="flex flex-col items-center">
@@ -72,7 +72,7 @@ const page = async ({ params }) => {
                     : "আয়ের চেয়ে ব্যায় বেশি"}
                 </p>
                 <p className="md:text-5xl font-semibold text-green-500">
-                  {Math.abs(dueOrExtra)}
+                  {Math.abs(dueOrExtra)}/=
                 </p>
               </div>
             </div>
@@ -85,8 +85,8 @@ const page = async ({ params }) => {
                 </p>
                 <ul className="pb-6 pt-1 list-disc md:list-circle">
                   {Vpronami ? <li>গ্রামের প্রণামীঃ {Vpronami}/=</li> : null}
+                  {totalGift ? <li>অনুদান অর্থঃ {totalGift}/=</li> : null}
                   {govtGift ? <li>সরকারী অর্থঃ {govtGift}/=</li> : null}
-                  {totalGift ? <li>অনুদান অর্থঃ {govtGift}/=</li> : null}
                 </ul>
               </div>
               <div className="flex flex-col">

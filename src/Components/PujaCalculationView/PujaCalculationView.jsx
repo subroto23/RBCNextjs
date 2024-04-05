@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 
 const PujaCalculationView = ({ item }) => {
   const router = useRouter();
@@ -36,7 +37,7 @@ const PujaCalculationView = ({ item }) => {
   };
   return (
     <>
-      <div className="card bg-base-400 shadow-xl image-full h-44 mb-16 mt-4">
+      <div className="card bg-base-400 shadow-xl image-full h-44 mb-6 mt-4">
         <figure>
           <Image
             src={imageUrl}
@@ -65,4 +66,4 @@ const PujaCalculationView = ({ item }) => {
   );
 };
 
-export default PujaCalculationView;
+export default isNotOnlyUser(PujaCalculationView);

@@ -5,6 +5,7 @@ import { useState } from "react";
 import ReactQuill from "react-quill";
 import Swal from "sweetalert2";
 import "react-quill/dist/quill.snow.css";
+import isAdmin from "@/middleware/isAdmin";
 
 const MonthDuesComponents = () => {
   const [postMonthDuesEmail] = usePostMonthDueSmsMutation();
@@ -52,4 +53,4 @@ const MonthDuesComponents = () => {
   );
 };
 
-export default MonthDuesComponents;
+export default isAdmin(MonthDuesComponents);

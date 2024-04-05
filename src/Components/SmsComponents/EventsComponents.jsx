@@ -4,6 +4,7 @@ import { useState } from "react";
 import ReactQuill from "react-quill";
 import Swal from "sweetalert2";
 import "react-quill/dist/quill.snow.css";
+import isAdmin from "@/middleware/isAdmin";
 
 const EventsComponents = () => {
   const [postEvents] = usePostEventsSmsMutation();
@@ -51,4 +52,4 @@ const EventsComponents = () => {
   );
 };
 
-export default EventsComponents;
+export default isAdmin(EventsComponents);
