@@ -56,6 +56,22 @@ function Navbar() {
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
   };
+  if (loading || isLoading) {
+    return (
+      <div class="flex items-center justify-center h-screen">
+        <div class="relative">
+          <div class="h-24 w-24 rounded-full border-t-8 border-b-8 border-gray-200"></div>
+          <div class="absolute top-0 left-0 h-24 w-24 rounded-full border-t-8 border-b-8 border-blue-500 animate-spin"></div>
+        </div>
+      </div>
+    );
+  }
+  const isNotUserRole =
+    user?.email && data && data?.email && data?.role !== "user";
+  const isRbcRole = user?.email && data && data?.email && data?.role === "rbc";
+
+  const isAdminRole =
+    user?.email && data && data?.email && data?.role === "admin";
   const PageLink = (
     <>
       <Link href="/">
@@ -74,7 +90,7 @@ function Navbar() {
           উৎসব
         </Button>
       </Link>
-      {!loading && user ? null : (
+      {user ? null : (
         <Link href="/signup">
           <Button
             onClick={handleCloseNavMenu}
@@ -84,57 +100,46 @@ function Navbar() {
           </Button>
         </Link>
       )}
-      {!loading &&
-        !isLoading &&
-        user?.email &&
-        data &&
-        data?.email &&
-        data?.role !== "user" && (
-          <>
-            <Link href="/pujacada">
-              <Button
-                onClick={handleCloseNavMenu}
-                sx={{ my: 2, color: "white", display: "block" }}
-              >
-                পূজার প্রণামী
-              </Button>
-            </Link>
-            <Link href="/pujacalculation">
-              <Button
-                onClick={handleCloseNavMenu}
-                sx={{ my: 2, color: "white", display: "block" }}
-              >
-                পূজার হিসাব
-              </Button>
-            </Link>
-          </>
-        )}
-      {(!loading &&
-        !isLoading &&
-        user?.email &&
-        data &&
-        data?.email &&
-        data?.role == "rbc") ||
-        (data?.role == "admin" && (
-          <>
-            <Link href="/earn-view">
-              <Button
-                onClick={handleCloseNavMenu}
-                sx={{ my: 2, color: "white", display: "block" }}
-              >
-                আয়ের বিবারণ
-              </Button>
-            </Link>
-            <Link href="/spend-view">
-              <Button
-                onClick={handleCloseNavMenu}
-                sx={{ my: 2, color: "white", display: "block" }}
-              >
-                ব্যায়ের বিবারণ
-              </Button>
-            </Link>
-          </>
-        ))}
+      {isNotUserRole && (
+        <>
+          <Link href="/pujacada">
+            <Button
+              onClick={handleCloseNavMenu}
+              sx={{ my: 2, color: "white", display: "block" }}
+            >
+              পূজার প্রণামী
+            </Button>
+          </Link>
+          <Link href="/pujacalculation">
+            <Button
+              onClick={handleCloseNavMenu}
+              sx={{ my: 2, color: "white", display: "block" }}
+            >
+              পূজার হিসাব
+            </Button>
+          </Link>
+        </>
+      )}
+      {(isRbcRole || isAdminRole) && (
+        <>
+          <Link href="/earn-view">
+            <Button
+              onClick={handleCloseNavMenu}
+              sx={{ my: 2, color: "white", display: "block" }}
+            >
+              আয়ের বিবারণ
+            </Button>
+          </Link>
+          <Link href="/spend-view">
+            <Button
+              onClick={handleCloseNavMenu}
+              sx={{ my: 2, color: "white", display: "block" }}
+            >
+              ব্যায়ের বিবারণ
+            </Button>
+          </Link>
+        </>
+      )}
     </>
   );
 
@@ -156,57 +161,46 @@ function Navbar() {
           <Typography textAlign="center">উৎসব</Typography>
         </MenuItem>
       </Link>
-      {!loading &&
-        !isLoading &&
-        user?.email &&
-        data &&
-        data?.email &&
-        data?.role !== "user" && (
-          <>
-            <Link href="/pujacada">
-              <MenuItem
-                onClick={handleCloseUserMenu}
-                className="text-black font-bold hover:text-violet-600"
-              >
-                <Typography textAlign="center">পূজার প্রণামী</Typography>
-              </MenuItem>
-            </Link>
-            <Link href="/pujacalculation">
-              <MenuItem
-                onClick={handleCloseUserMenu}
-                className="text-black font-bold hover:text-violet-600"
-              >
-                <Typography textAlign="center">পূজার হিসাব</Typography>
-              </MenuItem>
-            </Link>
-          </>
-        )}
-      {(!loading &&
-        !isLoading &&
-        user?.email &&
-        data &&
-        data?.email &&
-        data?.role === "rbc") ||
-        (data?.role === "admin" && (
-          <>
-            <Link href="/earn-view">
-              <MenuItem
-                onClick={handleCloseUserMenu}
-                className="text-black font-bold hover:text-violet-600"
-              >
-                <Typography textAlign="center">আয়ের বিবারণ</Typography>
-              </MenuItem>
-            </Link>
-            <Link href="/spend-view">
-              <MenuItem
-                onClick={handleCloseUserMenu}
-                className="text-black font-bold hover:text-violet-600"
-              >
-                <Typography textAlign="center">ব্যায়ের বিবারণ</Typography>
-              </MenuItem>
-            </Link>
-          </>
-        ))}
+      {isNotUserRole && (
+        <>
+          <Link href="/pujacada">
+            <MenuItem
+              onClick={handleCloseUserMenu}
+              className="text-black font-bold hover:text-violet-600"
+            >
+              <Typography textAlign="center">পূজার প্রণামী</Typography>
+            </MenuItem>
+          </Link>
+          <Link href="/pujacalculation">
+            <MenuItem
+              onClick={handleCloseUserMenu}
+              className="text-black font-bold hover:text-violet-600"
+            >
+              <Typography textAlign="center">পূজার হিসাব</Typography>
+            </MenuItem>
+          </Link>
+        </>
+      )}
+      {(isRbcRole || isAdminRole) && (
+        <>
+          <Link href="/earn-view">
+            <MenuItem
+              onClick={handleCloseUserMenu}
+              className="text-black font-bold hover:text-violet-600"
+            >
+              <Typography textAlign="center">আয়ের বিবারণ</Typography>
+            </MenuItem>
+          </Link>
+          <Link href="/spend-view">
+            <MenuItem
+              onClick={handleCloseUserMenu}
+              className="text-black font-bold hover:text-violet-600"
+            >
+              <Typography textAlign="center">ব্যায়ের বিবারণ</Typography>
+            </MenuItem>
+          </Link>
+        </>
+      )}
       <Link href="/signup">
         <MenuItem
           onClick={handleCloseUserMenu}
