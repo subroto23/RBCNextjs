@@ -5,6 +5,7 @@ import { Divider } from "@mui/material";
 import axios from "axios";
 import { useState } from "react";
 import Swal from "sweetalert2";
+import { convertNumber } from "../utils/banglaEnglishNumberConverter";
 
 const PujaParbonForm = () => {
   const [selectYear, setYearSelect] = useState("");
@@ -30,39 +31,39 @@ const PujaParbonForm = () => {
       selectYear,
       income: [
         {
-          vPronami: vPronami,
+          vPronami: Number(convertNumber(vPronami)) || 0,
         },
         {
-          totalGift: totalGift || 0,
+          totalGift: Number(convertNumber(totalGift)) || 0,
         },
         {
-          govtGift: govtGift || 0,
+          govtGift: Number(convertNumber(govtGift)) || 0,
         },
       ],
       spend: [
         {
-          protima: protima || 0,
+          protima: Number(convertNumber(protima)) || 0,
         },
         {
-          birammon: birammon || 0,
+          birammon: Number(convertNumber(birammon)) || 0,
         },
         {
-          spendPuja: spendPuja || 0,
+          spendPuja: Number(convertNumber(spendPuja)) || 0,
         },
         {
-          prosadh: prosadh || 0,
+          prosadh: Number(convertNumber(prosadh)) || 0,
         },
         {
-          decoration: decoration || 0,
+          decoration: Number(convertNumber(decoration)) || 0,
         },
         {
-          boxLight: boxLight || 0,
+          boxLight: Number(convertNumber(boxLight)) || 0,
         },
         {
-          ancher: ancher || 0,
+          ancher: Number(convertNumber(ancher)) || 0,
         },
         {
-          otherSpand: otherSpand || 0,
+          otherSpand: Number(convertNumber(otherSpand)) || 0,
         },
       ],
     };
