@@ -1,0 +1,162 @@
+"use client";
+import { useGetAllEarnsQuery } from "@/redux/services/earns/earnsApi";
+import {
+  Divider,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+} from "@mui/material";
+import Navbar from "../Shared/Navbar/Navbar";
+import Footer from "../Shared/Footer/Footer";
+
+const EarnsViewsTableClub = () => {
+  const { data, isLoading } = useGetAllEarnsQuery();
+  if (isLoading) {
+    return;
+  }
+  const rbcTotal = data
+    ?.filter((item) => item.catagory !== "village")
+    ?.reduce((acc, item) => acc + item.earnValue, 0);
+  const villageTotal = data
+    ?.filter((item) => item.catagory !== "rbc")
+    ?.reduce((acc, item) => acc + item.earnValue, 0);
+
+  const cada = data
+    ?.filter((item) => item.type === "cada")
+    ?.reduce((acc, item) => acc + item.earnValue, 0);
+
+  const totalDhak = data
+    ?.filter((item) => item.type === "dhak")
+    ?.reduce((acc, item) => acc + item.earnValue, 0);
+  const jomi = data
+    ?.filter((item) => item.type === "jomi")
+    ?.reduce((acc, item) => acc + item.earnValue, 0);
+
+  const extraPujaMoney = data
+    ?.filter((item) => item.type === "extraPujaMoney")
+    ?.reduce((acc, item) => acc + item.earnValue, 0);
+
+  const others = data
+    ?.filter((item) => item.type === "others")
+    ?.reduce((acc, item) => acc + item.earnValue, 0);
+
+  return (
+    <div>
+      <Navbar />
+      <div className="max-w-6xl mx-auto">
+        <div className="my-6">
+          <Divider className="text-gredent">
+            গ্রাম এবং ক্লাবের আয়ের বিবারণ
+          </Divider>
+          <div className="grid md:grid-cols-4 grid-cols-2 gap-6 my-6 px-2">
+            <strong>ক্লাবের আয়ঃ {rbcTotal}</strong>
+            <strong>গ্রামের আয়ঃ {villageTotal}</strong>
+            <strong>মাসিক চাঁদাঃ {cada}</strong>
+            <strong>ঢাকের দক্ষিণাঃ {totalDhak}</strong>
+            <strong>জমি লিজ বাবদঃ {jomi}</strong>
+            <strong>পূজার অতিরিক্তঃ {extraPujaMoney}</strong>
+            <strong>অন্যান্য {others}</strong>
+          </div>
+        </div>
+        <Paper
+          sx={{ width: "100%", overflow: "hidden" }}
+          className="mt-1 min-h-screen mb-12"
+        >
+          <TableContainer sx={{ maxHeight: 900 }}>
+            <Table stickyHeader aria-label="sticky table">
+              <TableHead>
+                <TableRow>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#191970",
+                      color: "#FFF",
+                      fontWeight: 600,
+                      fontSize: "18px",
+                    }}
+                    align="center"
+                  >
+                    #
+                  </TableCell>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#191970",
+                      color: "#FFF",
+                      fontWeight: 600,
+                      fontSize: "18px",
+                    }}
+                    align="center"
+                  >
+                    তারিখ
+                  </TableCell>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#191970",
+                      color: "#FFF",
+                      fontWeight: 600,
+                      fontSize: "18px",
+                    }}
+                    align="center"
+                  >
+                    জমাদানকারী
+                  </TableCell>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#191970",
+                      color: "#FFF",
+                      fontWeight: 600,
+                      fontSize: "18px",
+                    }}
+                    align="center"
+                    colSpan={6}
+                  >
+                    আয়ের বিবারণ
+                  </TableCell>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#191970",
+                      color: "#FFF",
+                      fontWeight: 600,
+                      fontSize: "18px",
+                    }}
+                    align="center"
+                  >
+                    পরিমাণ
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {data?.map((item, idx) => {
+                  const { earnDate, senderName, earnDetails, earnValue } = item;
+                  return (
+                    <TableRow
+                      key={data._id}
+                      hover
+                      role="checkbox"
+                      tabIndex={-1}
+                    >
+                      <TableCell align="center">{idx + 1}</TableCell>
+                      <TableCell align="center">{earnDate}</TableCell>
+                      <TableCell align="center">{senderName}</TableCell>
+                      <TableCell align="center" colSpan={6}>
+                        {earnDetails}
+                      </TableCell>
+                      <TableCell align="center">{earnValue}</TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Paper>
+      </div>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default EarnsViewsTableClub;

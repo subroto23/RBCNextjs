@@ -15,9 +15,10 @@ const PujaParbonForm = () => {
     const title = e.target.title.value;
     const body = e.target.body.value;
     const image = e.target.image.value;
-    await PushNotification(fcmToken, title, body, image).then((res) =>
-      Swal.fire("নোটিফিকেশন সেন্ড হয়েছে")
-    );
+    await PushNotification(fcmToken, title, body, image).then((res) => {
+      Swal.fire("নোটিফিকেশন সেন্ড হয়েছে");
+      e.target.reset();
+    });
   };
   return (
     <div className="md:p-4 p-1 text-justify border px-2 my-8">

@@ -109,6 +109,32 @@ function Navbar() {
             </Link>
           </>
         )}
+      {(!loading &&
+        !isLoading &&
+        user?.email &&
+        data &&
+        data?.email &&
+        data?.role == "rbc") ||
+        (data?.role == "admin" && (
+          <>
+            <Link href="/earn-view">
+              <Button
+                onClick={handleCloseNavMenu}
+                sx={{ my: 2, color: "white", display: "block" }}
+              >
+                আয়ের বিবারণ
+              </Button>
+            </Link>
+            <Link href="/spend-view">
+              <Button
+                onClick={handleCloseNavMenu}
+                sx={{ my: 2, color: "white", display: "block" }}
+              >
+                ব্যায়ের বিবারণ
+              </Button>
+            </Link>
+          </>
+        ))}
     </>
   );
 
@@ -155,6 +181,32 @@ function Navbar() {
             </Link>
           </>
         )}
+      {(!loading &&
+        !isLoading &&
+        user?.email &&
+        data &&
+        data?.email &&
+        data?.role === "rbc") ||
+        (data?.role === "admin" && (
+          <>
+            <Link href="/earn-view">
+              <MenuItem
+                onClick={handleCloseUserMenu}
+                className="text-black font-bold hover:text-violet-600"
+              >
+                <Typography textAlign="center">আয়ের বিবারণ</Typography>
+              </MenuItem>
+            </Link>
+            <Link href="/spend-view">
+              <MenuItem
+                onClick={handleCloseUserMenu}
+                className="text-black font-bold hover:text-violet-600"
+              >
+                <Typography textAlign="center">ব্যায়ের বিবারণ</Typography>
+              </MenuItem>
+            </Link>
+          </>
+        ))}
       <Link href="/signup">
         <MenuItem
           onClick={handleCloseUserMenu}

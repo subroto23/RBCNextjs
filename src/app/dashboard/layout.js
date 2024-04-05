@@ -250,6 +250,22 @@ const UserDashboard = ({ children }) => {
                             পূজার হিসাব তৈরি ফর্ম
                           </Link>
                         </li>
+                        <li>
+                          <Link
+                            href="/dashboard/create-earn"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            আয়ের বিবারণ তৈরি ফর্ম
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            href="/dashboard/create-spend"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            ব্যায়ের বিবারণ তৈরি ফর্ম
+                          </Link>
+                        </li>
                       </>
                     ) : null}
                   </ul>
