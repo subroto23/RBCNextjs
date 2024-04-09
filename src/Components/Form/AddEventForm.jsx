@@ -1,11 +1,17 @@
 "use client";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 import { useAddEventPostMutation } from "@/redux/services/EventApi/EventAPiSlice";
+import { useGetAllTokensQuery } from "@/redux/services/PushNotificationApi/PushNotificationSlice";
 import { Divider } from "@mui/material";
 import Swal from "sweetalert2";
+import { PushNotification } from "../utils/pushNotification";
 
 const AddEvent = () => {
   const [addEvent] = useAddEventPostMutation();
+  const { data: fcmToken, isLoading: loader } = useGetAllTokensQuery();
+  if (loader) {
+    return;
+  }
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
@@ -13,9 +19,14 @@ const AddEvent = () => {
     const subtitle = form.get("subTitle");
     const date = form.get("date");
     const formValues = { title, subtitle, date };
+    const image =
+      "https://i.ibb.co/KD9KhkT/Orange-Elegant-Ugadi-Instagram-Post.jpg";
     addEvent(formValues)
       .unwrap()
-      .then(() => {
+      .then(async () => {
+        await PushNotification(fcmToken, title, subtitle, image).then((res) => {
+          e.target.reset();
+        });
         e.target.reset();
         Swal.fire("সফলভাবে সংযোজন হয়েছে");
       });
