@@ -22,16 +22,14 @@ const PujaParbonForm = () => {
   };
   return (
     <div className="md:p-4 p-1 text-justify border px-2 my-8">
-      <h1 className="text-center font-bold py-3">
-        মাসিক চাঁদা বকেয়ার ই-মেইল সেন্ড করুন
-      </h1>
+      <h1 className="text-center font-bold py-3">নোটিফিকেশন সেন্ড করুন</h1>
       <form onSubmit={handleSubmit} className="w-full max-w-lg mx-auto my-12">
         <div className="w-full px-3 mb-6 md:mb-0 space-y-6">
           <label
             className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
             for="grid-first-name"
           >
-            ্নোটিফিকেশন টাইটেল
+            নোটিফিকেশন টাইটেল
           </label>
           <input
             type="text"
@@ -62,7 +60,7 @@ const PujaParbonForm = () => {
               className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
               for="grid-first-name"
             >
-              নোটিফিকেশনর ছবির লিংক
+              নোটিফিকেশনের ছবি লিংক
             </label>
 
             <input

@@ -32,7 +32,6 @@ const HeaderSlider = () => {
     eventsData = date && `${date[1]}/${date[2]}/${date[0]}`;
     eventTitle = eventsData && sortedEvent[0]?.title;
   }
-
   return (
     <div className="relative">
       <Swiper
