@@ -18,6 +18,18 @@ export const sendEmailApi = createApi({
       }),
       invalidatesTags: ["smsSendEvents"],
     }),
+    //Auto Events Sms
+    autoEventsSms: builder.mutation({
+      query: (payload) => ({
+        url: "/events/auto",
+        method: "POST",
+        body: payload,
+        headers: {
+          authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      }),
+      invalidatesTags: ["smsSendEvents"],
+    }),
 
     postMonthDueSms: builder.mutation({
       query: (payload) => ({
@@ -30,8 +42,25 @@ export const sendEmailApi = createApi({
       }),
       invalidatesTags: ["smsSendEvents"],
     }),
+
+    //Auto Sms Send Due
+    autometicMonthDueSms: builder.mutation({
+      query: (payload) => ({
+        url: "/month-cada/auto",
+        method: "POST",
+        body: payload,
+        headers: {
+          authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      }),
+      invalidatesTags: ["smsSendEvents"],
+    }),
   }),
 });
 
-export const { usePostEventsSmsMutation, usePostMonthDueSmsMutation } =
-  sendEmailApi;
+export const {
+  usePostEventsSmsMutation,
+  usePostMonthDueSmsMutation,
+  useAutometicMonthDueSmsMutation,
+  useAutoEventsSmsMutation,
+} = sendEmailApi;

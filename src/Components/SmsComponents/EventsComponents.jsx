@@ -1,5 +1,9 @@
 "use client";
-import { usePostEventsSmsMutation } from "@/redux/services/EmailSendApi/SendEmailAPi";
+import {
+  useAutoEventsSmsMutation,
+  useAutometicMonthDueSmsMutation,
+  usePostEventsSmsMutation,
+} from "@/redux/services/EmailSendApi/SendEmailAPi";
 import { useState } from "react";
 import ReactQuill from "react-quill";
 import Swal from "sweetalert2";
@@ -9,6 +13,9 @@ import { useGetAllUsersQuery } from "@/redux/services/authUser/authUserSlice";
 
 const EventsComponents = () => {
   const [postEvents] = usePostEventsSmsMutation();
+  const [dueSmsSend] = useAutometicMonthDueSmsMutation();
+  const [evendSmsSend] = useAutoEventsSmsMutation();
+
   const { data } = useGetAllUsersQuery();
   const [details, setDetails] = useState("");
   const handleSubmitEventsData = (e) => {
@@ -23,8 +30,45 @@ const EventsComponents = () => {
         Swal.fire("ই-মেইল সেন্ড হয়েছে");
       });
   };
+
+  const handleEventsSms = async () => {
+    try {
+      const res = await evendSmsSend({}).unwrap();
+      if (res.message) {
+        Swal.fire("ি-মেইল সেন্ড সফল হয়েছে");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleDueSms = async () => {
+    try {
+      const res = await dueSmsSend({}).unwrap();
+      if (res.message) {
+        Swal.fire("ই-মেইল সেন্ড সফল হয়েছে");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <div className="md:p-4 p-1 text-justify border px-2">
+      <div className="my-4 flex">
+        <button
+          onClick={handleEventsSms}
+          class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-3"
+        >
+          অটোমেটিক উৎসবের ইমেইল করুন
+        </button>
+        <button
+          onClick={handleDueSms}
+          class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+        >
+          বকেয়ার ইমেইল সেন্ড করুন
+        </button>
+      </div>
+
       <h1 className="text-center font-bold py-3 mb-4">
         ব্যাক্তিগত ইমেইল সেন্ড করুন
       </h1>
