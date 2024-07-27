@@ -7,17 +7,15 @@ import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import Menu from "@mui/material/Menu";
 import MenuIcon from "@mui/icons-material/Menu";
-import Container from "@mui/material/Container";
-import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
-import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
-import AdbIcon from "@mui/icons-material/Adb";
 import Link from "next/link";
 import Image from "next/image";
 import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
 import { useGetSingleUserQuery } from "@/redux/services/authUser/authUserSlice";
 import UseSingleUserCada from "@/Components/utils/SingleUserCada";
+import { userAgentFromString } from "next/server";
+import dynamic from "next/dynamic";
 
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
@@ -25,6 +23,11 @@ function Navbar() {
   const [stickyClass, setStickyClass] = React.useState("");
   const { user, loading, LogoutFirebase } = React.useContext(AuthContext);
   const { data, isLoading } = useGetSingleUserQuery();
+
+  const Profile = dynamic(() => import("./Profile"), {
+    ssr: false,
+  });
+
   React.useEffect(() => {
     window.addEventListener("scroll", stickNavbar);
     return () => window.removeEventListener("scroll", stickNavbar);
@@ -45,9 +48,6 @@ function Navbar() {
   const handleOpenNavMenu = (event) => {
     setAnchorElNav(event.currentTarget);
   };
-  const handleOpenUserMenu = (event) => {
-    setAnchorElUser(event.currentTarget);
-  };
 
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
@@ -56,16 +56,16 @@ function Navbar() {
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
   };
-  if (loading || isLoading) {
-    return (
-      <div class="flex items-center justify-center h-screen">
-        <div class="relative">
-          <div class="h-24 w-24 rounded-full border-t-8 border-b-8 border-gray-200"></div>
-          <div class="absolute top-0 left-0 h-24 w-24 rounded-full border-t-8 border-b-8 border-blue-500 animate-spin"></div>
-        </div>
-      </div>
-    );
-  }
+  // if (loading || isLoading) {
+  //   return (
+  //     <div class="flex items-center justify-center h-screen">
+  //       <div class="relative">
+  //         <div class="h-24 w-24 rounded-full border-t-8 border-b-8 border-gray-200"></div>
+  //         <div class="absolute top-0 left-0 h-24 w-24 rounded-full border-t-8 border-b-8 border-blue-500 animate-spin"></div>
+  //       </div>
+  //     </div>
+  //   );
+  // }
   const isNotUserRole =
     user?.email && data && data?.email && data?.role !== "user";
   const isRbcRole = user?.email && data && data?.email && data?.role === "rbc";
@@ -300,58 +300,7 @@ function Navbar() {
 
           {!loading && user?.email ? (
             <>
-              <Box sx={{ flexGrow: 0 }}>
-                <Tooltip title="Open settings">
-                  <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                    <Image
-                      width={55}
-                      height={50}
-                      alt="Remy Sharp"
-                      src={user?.photoURL}
-                      className="rounded-full border"
-                    />
-                  </IconButton>
-                </Tooltip>
-                <Menu
-                  sx={{ mt: "60px" }}
-                  id="menu-appbar"
-                  anchorEl={anchorElUser}
-                  anchorOrigin={{
-                    vertical: "top",
-                    horizontal: "right",
-                  }}
-                  keepMounted
-                  transformOrigin={{
-                    vertical: "top",
-                    horizontal: "right",
-                  }}
-                  open={Boolean(anchorElUser)}
-                  onClose={handleCloseUserMenu}
-                >
-                  <MenuItem
-                    onClick={handleCloseUserMenu}
-                    className="text-black font-bold hover:text-violet-600"
-                  >
-                    <Button>
-                      <Link href="/dashboard">
-                        <Typography textAlign="center">ড্যাশবোর্ড</Typography>
-                      </Link>
-                    </Button>
-                  </MenuItem>
-                  <MenuItem
-                    onClick={handleCloseUserMenu}
-                    className="text-black font-bold hover:text-violet-600"
-                  >
-                    <Button
-                      onClick={() => {
-                        LogoutFirebase();
-                      }}
-                    >
-                      <Typography textAlign="center">লগ আউট</Typography>
-                    </Button>
-                  </MenuItem>
-                </Menu>
-              </Box>
+              <Profile user={user} />
             </>
           ) : (
             <>
