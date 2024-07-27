@@ -10,11 +10,12 @@ import {
 import Swal from "sweetalert2";
 import { Divider } from "@mui/material";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
+import { formats, modules } from "../utils/reactQuilConstants";
 const PostDataUpdateForm = ({ id }) => {
-  const { data = [] } = useGetIdBasedPostsQuery(id);
-  const [details, setDetails] = useState(data?.payload?.allNews[0].details);
+  const { data = [], isLoading } = useGetIdBasedPostsQuery(id);
   const { handleSubmit, register } = useForm();
   const [postUpdate] = usePostUpdateMutation();
+  const [details, setDetails] = useState(data?.payload?.allNews[0].details);
   //Event Handler
   const onSubmit = async (data) => {
     const formValues = {
@@ -28,6 +29,10 @@ const PostDataUpdateForm = ({ id }) => {
         Swal.fire("সফলভাবে আপডেট হয়েছে");
       });
   };
+  if (isLoading) {
+    return;
+  }
+
   return (
     <div className="max-w-7xl mx-auto  text-lg bg-gray-100 py-4">
       <div className="flex justify-center  items-center flex-col">
@@ -53,6 +58,8 @@ const PostDataUpdateForm = ({ id }) => {
                 theme="snow"
                 value={details}
                 onChange={setDetails}
+                modules={modules}
+                formats={formats}
               />
             </div>
             <div className="my-1">

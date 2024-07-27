@@ -6,7 +6,7 @@ import Marque from "@/Components/Shared/Marque/Marque";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "আমাদের ওয়েবসাইট || আমাদের তথ্য উপাত্ত",
+  title: "রূপসী বাংলা ক্লাব || একটি সামাজিক উন্নায়নমূলক ক্লাব",
   description:
     "ফরিদপুর জেলার বোয়ালমারী উপজেলার কাদিরদী দাসপাড়া গ্রাম সম্পর্কিত তথ্য সমৃদ্ধ সাইট",
 };

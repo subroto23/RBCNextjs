@@ -9,6 +9,7 @@ import { AuthContext } from "../AuthProvider/AuthProvider";
 import { useAddNewPostMutation } from "@/redux/services/PostsApi/PostsApiSlice";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 import PostPushNotification from "../PushNotification/PostPushNotification";
+import { formats, modules } from "../utils/reactQuilConstants";
 
 const PostDataForm = () => {
   const { user } = useContext(AuthContext);
@@ -70,6 +71,8 @@ const PostDataForm = () => {
                 theme="snow"
                 value={details}
                 onChange={setDetails}
+                modules={modules}
+                formats={formats}
               />
             </div>
             {/*  Image */}

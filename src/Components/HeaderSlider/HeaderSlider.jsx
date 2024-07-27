@@ -61,7 +61,7 @@ const HeaderSlider = () => {
           );
         })}
       </Swiper>
-      {/* {!isLoading && (
+      {!isLoading && (
         <div className="md:absolute md:right-4 md:bottom-2 z-30 ">
           <div className=" bg-white md:border-red-600 my-4 md:my-0  mx-auto border text-center">
             <span className="text-green-800 mt-2 font-bold text-sm md:text-xl">
@@ -72,7 +72,7 @@ const HeaderSlider = () => {
             <TimerCountdown eventsData={eventsData} />
           </div>
         </div>
-      )} */}
+      )}
     </div>
   );
 };
