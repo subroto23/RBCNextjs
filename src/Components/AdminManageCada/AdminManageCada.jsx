@@ -74,17 +74,13 @@ const AdminManageCada = () => {
             return (
               <TableRow key={_id} hover role="checkbox" tabIndex={-1}>
                 <TableCell align="center">{name}</TableCell>
-                <TableCell align="center" colSpan={3} style={{ color: "#FFF" }}>
+                <TableCell align="center" colSpan={3}>
                   {prevMonthName === currMonthName
                     ? currMonthName
                     : `${prevMonthName} থেকে ${currMonthName}`}
                 </TableCell>
-                <TableCell align="center" style={{ color: "#FFF" }}>
-                  {monthCount}
-                </TableCell>
-                <TableCell align="center" style={{ color: "#FFF" }}>
-                  {monthCount * 50}
-                </TableCell>
+                <TableCell align="center">{monthCount}</TableCell>
+                <TableCell align="center">{monthCount * 50}</TableCell>
               </TableRow>
             );
           })}

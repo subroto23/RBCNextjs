@@ -48,7 +48,7 @@ const UserMarquee = () => {
     <div className="flex mt-2 flex-col max-w-6xl mx-auto">
       <h1 className="mt-8 mb-4 text-gradent">মারকিও এর সকল টাইটেল</h1>
       <Paper sx={{ width: "100%", overflow: "hidden" }} className="mt-1">
-        <TableContainer sx={{ maxHeight: 440 }}>
+        <TableContainer sx={{ minHeight: "100vh" }}>
           <Table stickyHeader aria-label="sticky table">
             <TableHead>
               <TableRow>

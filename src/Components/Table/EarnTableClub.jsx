@@ -66,7 +66,7 @@ const EarnsViewsTableClub = () => {
           sx={{ width: "100%", overflow: "hidden" }}
           className="mt-1 min-h-screen mb-12"
         >
-          <TableContainer sx={{ maxHeight: 900 }}>
+          <TableContainer sx={{ minHeight: "100vh" }}>
             <Table stickyHeader aria-label="sticky table">
               <TableHead>
                 <TableRow>

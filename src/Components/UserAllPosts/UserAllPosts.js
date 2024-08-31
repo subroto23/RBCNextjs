@@ -49,7 +49,7 @@ const UsersAllPostsData = () => {
         </h1>
       </div>
       <Paper sx={{ width: "100%", overflow: "hidden" }} className="mt-1">
-        <TableContainer sx={{ maxHeight: 440 }}>
+        <TableContainer sx={{ minHeight: "100vh" }}>
           <Table stickyHeader aria-label="sticky table">
             <TableHead>
               <TableRow>
