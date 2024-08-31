@@ -15,7 +15,7 @@ const AdminManageCada = () => {
     return;
   }
   return (
-    <TableContainer sx={{ maxHeight: 800 }}>
+    <TableContainer sx={{ minHeight: "100vh" }}>
       <Table stickyHeader aria-label="sticky table">
         <TableHead>
           <TableRow>
@@ -73,9 +73,7 @@ const AdminManageCada = () => {
               dueCada;
             return (
               <TableRow key={_id} hover role="checkbox" tabIndex={-1}>
-                <TableCell align="center" style={{ color: "#FFF" }}>
-                  {name}
-                </TableCell>
+                <TableCell align="center">{name}</TableCell>
                 <TableCell align="center" colSpan={3} style={{ color: "#FFF" }}>
                   {prevMonthName === currMonthName
                     ? currMonthName

@@ -76,7 +76,7 @@ const page = async ({ params }) => {
         </figure>
         <div
           dangerouslySetInnerHTML={{ __html: details }}
-          className="my-6 text-xl leading-normal text-justify"
+          className="my-6 text-xl leading-normal"
         ></div>
       </div>
       <div className="max-w-6xl mx-auto">
