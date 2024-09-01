@@ -108,7 +108,7 @@ const UserDashboard = ({ children }) => {
                                 href="/dashboard/admin-month-cada-show"
                                 className="pl-3 hover:text-orange-400 text-md hover:font-bold"
                               >
-                                মাসিক চাঁদা সমূহ
+                                বিভিন্ন বকেয়া সমূহ
                               </Link>
                             </li>
                           </>
@@ -222,6 +222,22 @@ const UserDashboard = ({ children }) => {
                                 className="pl-3 hover:text-orange-400 text-md hover:font-bold"
                               >
                                 টাইটেলসমূহ
+                              </Link>
+                            </li>
+                            <li>
+                              <Link
+                                href="/dashboard/dues"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                বকেয়া তৈরি ফর্ম
+                              </Link>
+                            </li>
+                            <li>
+                              <Link
+                                href="/dashboard/dues-update"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                বকেয়া আপডেট ফর্ম
                               </Link>
                             </li>
                           </>

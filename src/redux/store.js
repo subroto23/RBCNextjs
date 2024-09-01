@@ -10,6 +10,7 @@ import { pushNotificationApi } from "./services/PushNotificationApi/PushNotifica
 import { bannerImageApi } from "./services/bannerImage/bannerImageSlice";
 import { SpendsApi } from "./services/spends/spendsApi";
 import { earnsApi } from "./services/earns/earnsApi";
+import { duesApi } from "./services/dues/duesApi";
 
 export const store = configureStore({
   reducer: {
@@ -24,6 +25,7 @@ export const store = configureStore({
     [bannerImageApi.reducerPath]: bannerImageApi.reducer,
     [SpendsApi.reducerPath]: SpendsApi.reducer,
     [earnsApi.reducerPath]: earnsApi.reducer,
+    [duesApi.reducerPath]: duesApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -38,5 +40,6 @@ export const store = configureStore({
       bannerImageApi.middleware,
       SpendsApi.middleware,
       earnsApi.middleware,
+      duesApi.middleware,
     ]),
 });
