@@ -1,5 +1,5 @@
+"use client";
 import moment from "moment";
-import DataFetching from "../lib/TimeBasedDataFetching";
 import {
   Paper,
   Table,
@@ -10,20 +10,25 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import DataFetching from "../lib/TimeBasedDataFetching";
+import { useGetAllUpcommingQuery } from "@/redux/services/upcomming/UpcommingApi";
 
-const UpcommingEvent = async () => {
-  const res = await DataFetching("https://rbc-server.vercel.app/events");
+const UpcommingEvent = () => {
+  // const res = await DataFetching("https://rbc-server.vercel.app/events");
+  const { data: res, isLoading } = useGetAllUpcommingQuery();
+  if (isLoading) {
+    return;
+  }
   const currentDate = moment().format("YYYY-MM-DD");
   const EventsDateArrs = res?.payload?.event;
-  const filtedDate = EventsDateArrs.filter(
+  const filtedDate = EventsDateArrs?.filter(
     (data) =>
-      data.date.slice(0, 7) >= currentDate.slice(0, 7) &&
-      data.date >= currentDate
+      data?.date?.slice(0, 7) >= currentDate?.slice(0, 7) &&
+      data?.date >= currentDate
   );
-  const sortingEvents = filtedDate.sort((a, b) => {
+  const sortingEvents = filtedDate?.sort((a, b) => {
     return new Date(a.date) - new Date(b.date);
   });
-
   return (
     <div className="max-w-6xl mx-auto">
       <div>

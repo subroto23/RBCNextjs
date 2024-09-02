@@ -42,7 +42,7 @@ const AdminManageCada = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 mb-3">
+        <div className="grid md:grid-cols-2 grid-cols-1 gap-2 mb-3">
           {allDues?.payload?.map((el, idx) => {
             return (
               <>
