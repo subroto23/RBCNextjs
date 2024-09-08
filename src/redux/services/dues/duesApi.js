@@ -18,9 +18,10 @@ export const duesApi = createApi({
     }),
 
     createDues: builder.mutation({
-      query: () => ({
+      query: (payload) => ({
         url: "/create",
         method: "POST",
+        body: payload,
         headers: {
           authorization: `Bearer ${localStorage.getItem("access_token")}`,
         },

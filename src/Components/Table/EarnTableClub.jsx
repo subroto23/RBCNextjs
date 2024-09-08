@@ -12,9 +12,15 @@ import {
 } from "@mui/material";
 import Navbar from "../Shared/Navbar/Navbar";
 import Footer from "../Shared/Footer/Footer";
+import { useState } from "react";
 
 const EarnsViewsTableClub = () => {
-  const { data, isLoading } = useGetAllEarnsQuery();
+  const [selectedCatagory, setSelectedCatagory] = useState("");
+  let query = "";
+  if (selectedCatagory.length > 0) {
+    query = selectedCatagory;
+  }
+  const { data, isLoading } = useGetAllEarnsQuery(query);
   if (isLoading) {
     return;
   }
@@ -43,7 +49,6 @@ const EarnsViewsTableClub = () => {
   const others = data
     ?.filter((item) => item.type === "others")
     ?.reduce((acc, item) => acc + item.earnValue, 0);
-
   return (
     <div>
       <Navbar />
@@ -60,6 +65,17 @@ const EarnsViewsTableClub = () => {
             <strong>জমি লিজ বাবদঃ {jomi}</strong>
             <strong>পূজার অতিরিক্তঃ {extraPujaMoney}</strong>
             <strong>অন্যান্য {others}</strong>
+            <select
+              className="select select-primary w-full max-w-xs"
+              onChange={(e) => setSelectedCatagory(e.target.value)}
+            >
+              <option disabled selected>
+                ক্যাটাগরি নির্বাচন করুন
+              </option>
+              <option value="">গ্রাম এবং ক্লাব</option>
+              <option value="village">গ্রাম</option>
+              <option value="rbc">ক্লাব</option>
+            </select>
           </div>
         </div>
         <Paper

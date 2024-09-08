@@ -14,7 +14,7 @@ import {
 const AdminManageCada = () => {
   const { data, isLoading } = useGetAllCadaForAdminQuery();
   const { data: allDues, isLoading: duesLoader } = useGetAllDuesQuery();
-  if (isLoading) {
+  if (isLoading || duesLoader) {
     return;
   }
   return (

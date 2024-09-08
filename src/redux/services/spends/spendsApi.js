@@ -8,7 +8,7 @@ export const SpendsApi = createApi({
   }),
   endpoints: (builder) => ({
     getAllSpends: builder.query({
-      query: () => "/",
+      query: (payload) => `/?search=${payload}`,
       providesTags: ["Spends"],
     }),
 

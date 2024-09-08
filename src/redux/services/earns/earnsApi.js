@@ -8,7 +8,7 @@ export const earnsApi = createApi({
   }),
   endpoints: (builder) => ({
     getAllEarns: builder.query({
-      query: () => "/",
+      query: (payload) => `/?search=${payload}`,
       providesTags: ["Earns"],
     }),
 

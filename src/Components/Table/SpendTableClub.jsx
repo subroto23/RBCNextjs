@@ -12,12 +12,19 @@ import {
 import Navbar from "../Shared/Navbar/Navbar";
 import Footer from "../Shared/Footer/Footer";
 import { useGetAllSpendsQuery } from "@/redux/services/spends/spendsApi";
+import { useState } from "react";
 
 const SpandViewsTableClub = () => {
-  const { data, isLoading } = useGetAllSpendsQuery();
+  const [selectedCatagory, setSelectedCatagory] = useState("");
+  let query = "";
+  if (selectedCatagory.length > 0) {
+    query = selectedCatagory;
+  }
+  const { data, isLoading } = useGetAllSpendsQuery(query);
   if (isLoading) {
     return;
   }
+
   const withoutBank = data
     ?.filter((item) => item.type !== "bank")
     ?.reduce((acc, item) => acc + item.spendValue, 0);
@@ -44,7 +51,6 @@ const SpandViewsTableClub = () => {
   const others = data
     ?.filter((item) => item.type === "others")
     ?.reduce((acc, item) => acc + item.spendValue, 0);
-
   return (
     <div>
       <Navbar />
@@ -61,6 +67,17 @@ const SpandViewsTableClub = () => {
             <strong>উৎসব আয়োজনেঃ {festival}</strong>
             <strong>অনুদান {onudan}</strong>
             <strong>অন্যান্য {others}</strong>
+            <select
+              className="select select-primary w-full max-w-xs"
+              onChange={(e) => setSelectedCatagory(e.target.value)}
+            >
+              <option disabled selected>
+                ক্যাটাগরি নির্বাচন করুন
+              </option>
+              <option value="">গ্রাম এবং ক্লাব</option>
+              <option value="village">গ্রাম</option>
+              <option value="rbc">ক্লাব</option>
+            </select>
           </div>
         </div>
         <Paper
