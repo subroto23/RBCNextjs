@@ -72,6 +72,14 @@ const UserDashboard = ({ children }) => {
                             ব্যানার সংযোগ
                           </Link>
                         </li>
+                        <li>
+                          <Link
+                            href="/dashboard/others-url"
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            অন্যান্য লিংক
+                          </Link>
+                        </li>
                       </>
                     ) : null}
                   </ul>
