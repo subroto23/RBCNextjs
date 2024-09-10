@@ -49,7 +49,7 @@ const PujaCada = () => {
   const { data: pujaCadas, isLoading } = useGetUserPujaCadaQuery();
   const { data: titleCada } = useGetTitleMarquiApiQuery();
   if (isLoading) {
-    return <LoadingSpenieer />;
+    <LoadingSpenieer />;
   }
   return (
     <div classNameName="max-w-6xl mx-auto">

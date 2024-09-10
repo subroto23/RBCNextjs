@@ -1,6 +1,5 @@
 import Footer from "@/Components/Shared/Footer/Footer";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
-import DateTimeHtml from "@/Components/Shared/TopDateTime/TodayDateTime";
 import UpcommingEvent from "@/Components/UpcommingEvent/UpcommingEvent";
 export async function generateMetadata({ params }) {
   return {
@@ -35,10 +34,7 @@ export async function generateMetadata({ params }) {
 const page = () => {
   return (
     <div>
-      <DateTimeHtml />
-      <Navbar />
       <UpcommingEvent />
-      <Footer />
     </div>
   );
 };

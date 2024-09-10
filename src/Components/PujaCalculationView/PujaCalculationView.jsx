@@ -49,7 +49,7 @@ const PujaCalculationView = ({ item }) => {
         </figure>
         <div className="card-body">
           <h2 className="card-title">
-            {item?.title} {item.selectYear} সালের হিসাব
+            {item?.title} {item?.selectYear} সালের হিসাব
           </h2>
           <p></p>
           <div className="card-actions justify-end">

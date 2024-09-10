@@ -4,12 +4,13 @@ import {
   useGetLastPostsQuery,
 } from "@/redux/services/PushNotificationApi/PushNotificationSlice";
 import axios from "axios";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 
 const PostPushNotification = () => {
   const { data, isLoading } = useGetLastPostsQuery();
   const { data: postDatas, isLoading: loader } = useGetAllTokensQuery();
   if (isLoading && loader) {
-    return <span>Loading....</span>;
+    return <LoadingSpenieer />;
   }
   const payload = data?.payload?.allNews[0];
 

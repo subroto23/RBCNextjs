@@ -1,5 +1,6 @@
 "use client";
 import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
+import LoadingSpenieer from "@/Components/LoadingSpeiner/Loading";
 import { useGetSingleUserQuery } from "@/redux/services/authUser/authUserSlice";
 import { useRouter } from "next/navigation";
 import { useContext, useEffect } from "react";
@@ -17,7 +18,7 @@ const isVillagers = (WraperComponent) => {
 
     //LOdaing
     if (loading || isLoading) {
-      return <p>Loading...</p>;
+      return <LoadingSpenieer />;
     }
     if (!loading && !isLoading && user?.email && data.role === "villagers") {
       return user ? <WraperComponent {...props} /> : null;

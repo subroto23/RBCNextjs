@@ -1,5 +1,6 @@
 "use client";
 import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
+import LoadingSpenieer from "@/Components/LoadingSpeiner/Loading";
 import { useRouter } from "next/navigation";
 import { useContext, useEffect } from "react";
 
@@ -15,7 +16,7 @@ const isAuth = (WraperComponent) => {
 
     //LOdaing
     if (loading) {
-      return <p>Loading...</p>;
+      return <LoadingSpenieer />;
     }
     return user ? <WraperComponent {...props} /> : null;
   };

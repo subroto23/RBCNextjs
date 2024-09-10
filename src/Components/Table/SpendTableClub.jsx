@@ -14,6 +14,8 @@ import Footer from "../Shared/Footer/Footer";
 import { useGetAllSpendsQuery } from "@/redux/services/spends/spendsApi";
 import { useState } from "react";
 import LoadingSpenieer from "../LoadingSpeiner/Loading";
+import isNotOnlyUser from "@/middleware/isNotOnlyUser";
+import DateTimeHtml from "../Shared/TopDateTime/TodayDateTime";
 
 const SpandViewsTableClub = () => {
   const [selectedCatagory, setSelectedCatagory] = useState("");
@@ -53,7 +55,8 @@ const SpandViewsTableClub = () => {
     ?.filter((item) => item.type === "others")
     ?.reduce((acc, item) => acc + item.spendValue, 0);
   return (
-    <div>
+    <>
+      <DateTimeHtml />
       <Navbar />
       <div className="max-w-6xl mx-auto">
         <div className="my-6">
@@ -174,8 +177,8 @@ const SpandViewsTableClub = () => {
         </Paper>
       </div>
       <Footer />
-    </div>
+    </>
   );
 };
 
-export default SpandViewsTableClub;
+export default isNotOnlyUser(SpandViewsTableClub);
