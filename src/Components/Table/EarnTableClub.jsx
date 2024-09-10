@@ -13,6 +13,7 @@ import {
 import Navbar from "../Shared/Navbar/Navbar";
 import Footer from "../Shared/Footer/Footer";
 import { useState } from "react";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 
 const EarnsViewsTableClub = () => {
   const [selectedCatagory, setSelectedCatagory] = useState("");
@@ -22,7 +23,7 @@ const EarnsViewsTableClub = () => {
   }
   const { data, isLoading } = useGetAllEarnsQuery(query);
   if (isLoading) {
-    return;
+    return <LoadingSpenieer />;
   }
   const rbcTotal = data
     ?.filter((item) => item.catagory !== "village")

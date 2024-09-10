@@ -188,7 +188,7 @@ const UserDashboard = ({ children }) => {
                                 href="/dashboard/addcada"
                                 className="pl-3 hover:text-orange-400 text-md hover:font-bold"
                               >
-                                চাঁদা সংযুক্ত করুন
+                                প্রণামী সংযুক্ত করুন
                               </Link>
                             </li>
                             <li>
@@ -196,7 +196,7 @@ const UserDashboard = ({ children }) => {
                                 href="/dashboard/useralllcada"
                                 className="pl-3 hover:text-orange-400 text-md hover:font-bold"
                               >
-                                চাঁদা সমূহ
+                                প্রণামী সমূহ
                               </Link>
                             </li>
                             <li>

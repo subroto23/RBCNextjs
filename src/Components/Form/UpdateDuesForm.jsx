@@ -5,12 +5,13 @@ import {
 } from "@/redux/services/dues/duesApi";
 import { convertNumber } from "../utils/banglaEnglishNumberConverter";
 import Swal from "sweetalert2";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 
 const UpdateDuesForm = ({ id }) => {
   const { data, isLoading } = useGetIdBasedDuesQuery(id);
   const [updateDues] = useUpdateDueValueMutation();
   if (isLoading) {
-    return;
+    return <LoadingSpenieer />;
   }
   const duesPayloadData = data?.payload?.dataValue;
   const handleSubmit = async (e) => {

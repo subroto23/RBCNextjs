@@ -20,12 +20,13 @@ import {
   useDeleteDuesMutation,
   useGetAllDuesQuery,
 } from "@/redux/services/dues/duesApi";
+import LoadingSpenieer from "@/Components/LoadingSpeiner/Loading";
 const AllDuesValues = () => {
   const { data: useAllDues, isLoading } = useGetAllDuesQuery();
   const [deleteDues] = useDeleteDuesMutation();
 
   if (isLoading) {
-    <p className="text-center">Loading...</p>;
+    <LoadingSpenieer />;
   }
 
   const handleDelete = (id) => {

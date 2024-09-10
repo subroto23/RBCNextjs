@@ -11,13 +11,14 @@ import Image from "next/image";
 import { useGetEventseMarquiApiQuery } from "@/redux/services/marqueApi/marqueApiSlice";
 import TimerCountdown from "./TimeCounter";
 import { useGetAllBanersQuery } from "@/redux/services/bannerImage/bannerImageSlice";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 const HeaderSlider = () => {
   const { data: EventsDate = [], isLoading } = useGetEventseMarquiApiQuery();
   const { data: allBaners, isLoading: loader } = useGetAllBanersQuery();
   let eventsData;
   let eventTitle;
   if (isLoading || loader) {
-    return;
+    return <LoadingSpenieer />;
   }
   if (!isLoading && EventsDate) {
     const currentDate = moment().format().slice(0, 10);
@@ -54,7 +55,7 @@ const HeaderSlider = () => {
                 src={bannerUrl?.url}
                 width={1920}
                 height={2024}
-                className="object-cover w-full md:h-[788px]"
+                className="object-cover w-full md:h-full"
                 alt="Banner"
               />
             </SwiperSlide>

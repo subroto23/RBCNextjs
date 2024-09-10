@@ -17,12 +17,13 @@ import {
   useGetAllBanersQuery,
 } from "@/redux/services/bannerImage/bannerImageSlice";
 import isAdmin from "@/middleware/isAdmin";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 
 const BannerDeleteUrl = () => {
   const { data, isLoading } = useGetAllBanersQuery();
   const [deleteBanner] = useBannerUrlDeleteMutation();
   if (isLoading) {
-    return;
+    return <LoadingSpenieer />;
   }
   const handleDelete = (id) => {
     Swal.fire({

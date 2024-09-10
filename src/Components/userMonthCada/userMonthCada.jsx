@@ -10,11 +10,12 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 
 const UserMonthCada = () => {
   const { data, isLoading } = useGetuserRbcCadaQuery();
   if (isLoading) {
-    return <span>Loading...</span>;
+    return <LoadingSpenieer />;
   }
   return (
     <div className="max-w-6xl mx-auto mb-16">

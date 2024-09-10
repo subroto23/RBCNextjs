@@ -12,7 +12,7 @@ import {
   TableRow,
 } from "@mui/material";
 import DataFetching from "../lib/TimeBasedDataFetching";
-import isNotOnlyUser from "@/middleware/isNotOnlyUser";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 
 export async function generateMetadata({ params }) {
   const title = await DataFetching(
@@ -46,18 +46,21 @@ export async function generateMetadata({ params }) {
   };
 }
 const PujaCada = () => {
-  const { data: pujaCadas } = useGetUserPujaCadaQuery();
+  const { data: pujaCadas, isLoading } = useGetUserPujaCadaQuery();
   const { data: titleCada } = useGetTitleMarquiApiQuery();
+  if (isLoading) {
+    return <LoadingSpenieer />;
+  }
   return (
-    <div className="max-w-6xl mx-auto">
-      <div className="my-6">
-        <Divider className="text-gredent">
+    <div classNameName="max-w-6xl mx-auto">
+      <div classNameName="my-6">
+        <Divider classNameName="text-gredent">
           {titleCada?.payload[0]?.title}
         </Divider>
       </div>
       <Paper
         sx={{ width: "100%", overflow: "hidden" }}
-        className="mt-1 min-h-screen"
+        classNameName="mt-1 min-h-screen"
       >
         <TableContainer sx={{ minHeight: "100vh" }}>
           <Table stickyHeader aria-label="sticky table">
@@ -118,12 +121,45 @@ const PujaCada = () => {
                     : `text-red-500 font-bold`;
                 return (
                   <TableRow key={data._id} hover role="checkbox" tabIndex={-1}>
-                    <TableCell align="center">{idx + 1}</TableCell>
-                    <TableCell className={`${redAnfGreen}`} align="center">
+                    <TableCell
+                      sx={
+                        Number(fixedTk) === Number(paidTk)
+                          ? { fontWeight: "bold", color: "#4ade80" }
+                          : { fontWeight: "bold", color: "#ef4444" }
+                      }
+                      align="center"
+                    >
+                      {idx + 1}
+                    </TableCell>
+                    <TableCell
+                      sx={
+                        Number(fixedTk) === Number(paidTk)
+                          ? { fontWeight: "bold", color: "#4ade80" }
+                          : { fontWeight: "bold", color: "#ef4444" }
+                      }
+                      align="center"
+                    >
                       {name}
                     </TableCell>
-                    <TableCell align="center">{fixedTk}</TableCell>
-                    <TableCell className={`${redAnfGreen}`} align="center">
+                    <TableCell
+                      sx={
+                        Number(fixedTk) === Number(paidTk)
+                          ? { fontWeight: "bold", color: "#4ade80" }
+                          : { fontWeight: "bold", color: "#ef4444" }
+                      }
+                      align="center"
+                    >
+                      {fixedTk}
+                    </TableCell>
+                    <TableCell
+                      align="center"
+                      sx={
+                        Number(fixedTk) === Number(paidTk)
+                          ? { fontWeight: "bold", color: "#4ade80" }
+                          : { fontWeight: "bold", color: "#ef4444" }
+                      }
+                    >
+                      {" "}
                       {paidTk}
                     </TableCell>
                   </TableRow>
@@ -137,4 +173,4 @@ const PujaCada = () => {
   );
 };
 
-export default isNotOnlyUser(PujaCada);
+export default PujaCada;

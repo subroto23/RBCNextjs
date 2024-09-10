@@ -25,7 +25,7 @@ const Marque = () => {
           <Marquee>
             {titleLists?.payload?.slice(1).map((data) => {
               return (
-                <div key={data._id} className="mr-8">
+                <div key={data._id} className="mr-8 text-blue-500">
                   <span className="text-red-600 mx-1 font-bold animate-ping">
                     <span className="loading loading-ring loading-sm"></span>
                   </span>

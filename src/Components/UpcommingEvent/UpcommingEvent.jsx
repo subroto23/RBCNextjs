@@ -12,12 +12,13 @@ import {
 } from "@mui/material";
 import DataFetching from "../lib/TimeBasedDataFetching";
 import { useGetAllUpcommingQuery } from "@/redux/services/upcomming/UpcommingApi";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 
 const UpcommingEvent = () => {
   // const res = await DataFetching("https://rbc-server.vercel.app/events");
   const { data: res, isLoading } = useGetAllUpcommingQuery();
   if (isLoading) {
-    return;
+    return <LoadingSpenieer />;
   }
   const currentDate = moment().format("YYYY-MM-DD");
   const EventsDateArrs = res?.payload?.event;

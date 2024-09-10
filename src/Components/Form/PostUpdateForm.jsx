@@ -11,6 +11,7 @@ import Swal from "sweetalert2";
 import { Divider } from "@mui/material";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 import { formats, modules } from "../utils/reactQuilConstants";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 const PostDataUpdateForm = ({ id }) => {
   const { data = [], isLoading } = useGetIdBasedPostsQuery(id);
   const { handleSubmit, register } = useForm();
@@ -30,7 +31,7 @@ const PostDataUpdateForm = ({ id }) => {
       });
   };
   if (isLoading) {
-    return;
+    return <LoadingSpenieer />;
   }
 
   return (

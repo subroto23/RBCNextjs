@@ -13,6 +13,7 @@ import Navbar from "../Shared/Navbar/Navbar";
 import Footer from "../Shared/Footer/Footer";
 import { useGetAllSpendsQuery } from "@/redux/services/spends/spendsApi";
 import { useState } from "react";
+import LoadingSpenieer from "../LoadingSpeiner/Loading";
 
 const SpandViewsTableClub = () => {
   const [selectedCatagory, setSelectedCatagory] = useState("");
@@ -22,7 +23,7 @@ const SpandViewsTableClub = () => {
   }
   const { data, isLoading } = useGetAllSpendsQuery(query);
   if (isLoading) {
-    return;
+    return <LoadingSpenieer />;
   }
 
   const withoutBank = data
