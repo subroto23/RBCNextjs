@@ -14,8 +14,8 @@ import Footer from "../Shared/Footer/Footer";
 import { useGetAllSpendsQuery } from "@/redux/services/spends/spendsApi";
 import { useState } from "react";
 import LoadingSpenieer from "../LoadingSpeiner/Loading";
-import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 import DateTimeHtml from "../Shared/TopDateTime/TodayDateTime";
+import isRbc from "@/middleware/isRbc";
 
 const SpandViewsTableClub = () => {
   const [selectedCatagory, setSelectedCatagory] = useState("");
@@ -181,4 +181,4 @@ const SpandViewsTableClub = () => {
   );
 };
 
-export default isNotOnlyUser(SpandViewsTableClub);
+export default isRbc(SpandViewsTableClub);

@@ -14,8 +14,8 @@ import Navbar from "../Shared/Navbar/Navbar";
 import Footer from "../Shared/Footer/Footer";
 import { useState } from "react";
 import LoadingSpenieer from "../LoadingSpeiner/Loading";
-import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 import DateTimeHtml from "../Shared/TopDateTime/TodayDateTime";
+import isRbc from "@/middleware/isRbc";
 
 const EarnsViewsTableClub = () => {
   const [selectedCatagory, setSelectedCatagory] = useState("");
@@ -178,4 +178,4 @@ const EarnsViewsTableClub = () => {
   );
 };
 
-export default isNotOnlyUser(EarnsViewsTableClub);
+export default isRbc(EarnsViewsTableClub);

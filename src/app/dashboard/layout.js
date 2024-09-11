@@ -295,14 +295,6 @@ const UserDashboard = ({ children }) => {
                                 প্রণামী সমূহ
                               </Link>
                             </li>
-                            <li>
-                              <Link
-                                href="/dashboard/banner-create"
-                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
-                              >
-                                ব্যানার সংযুক্ত ফর্ম
-                              </Link>
-                            </li>
                           </>
                         ) : null}
                         {!loading &&
