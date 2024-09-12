@@ -30,6 +30,7 @@ const MonthCadaForm = () => {
       pay: pay || 0,
       discount: discount || 0,
       email: sender,
+      perValue,
     };
     addmonthCada(postDatas)
       .unwrap()

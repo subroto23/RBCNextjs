@@ -35,72 +35,72 @@ const HeaderSlider = () => {
                 y1="32"
                 x2="128"
                 y2="64"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="24"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="24"
               ></line>
               <line
                 x1="195.9"
                 y1="60.1"
                 x2="173.3"
                 y2="82.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="24"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="24"
               ></line>
               <line
                 x1="224"
                 y1="128"
                 x2="192"
                 y2="128"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="24"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="24"
               ></line>
               <line
                 x1="195.9"
                 y1="195.9"
                 x2="173.3"
                 y2="173.3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="24"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="24"
               ></line>
               <line
                 x1="128"
                 y1="224"
                 x2="128"
                 y2="192"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="24"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="24"
               ></line>
               <line
                 x1="60.1"
                 y1="195.9"
                 x2="82.7"
                 y2="173.3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="24"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="24"
               ></line>
               <line
                 x1="32"
                 y1="128"
                 x2="64"
                 y2="128"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="24"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="24"
               ></line>
               <line
                 x1="60.1"
                 y1="60.1"
                 x2="82.7"
                 y2="82.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="24"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="24"
               ></line>
             </svg>
             <span className="text-xl font-medium text-gray-500">
@@ -153,7 +153,7 @@ const HeaderSlider = () => {
           );
         })}
       </Swiper>
-      {!isLoading && (
+      {/* {!isLoading && (
         <div className="md:absolute md:right-4 md:bottom-2 z-30 ">
           <div className=" bg-white  md:border-red-600 my-4 md:my-0  mx-auto border text-center">
             <span className="text-green-800 mt-2 font-bold text-sm md:text-xl">
@@ -164,7 +164,7 @@ const HeaderSlider = () => {
             <TimerCountdown eventsData={eventsData} />
           </div>
         </div>
-      )}
+      )} */}
     </div>
   );
 };

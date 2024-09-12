@@ -20,7 +20,11 @@ const isRbc = (WraperComponent) => {
     if (loading || isLoading) {
       return <LoadingSpenieer />;
     }
-    if (!loading && !isLoading && user?.email && data.role === "rbc") {
+    if (
+      (!loading && !isLoading && user?.email && data.role === "rbc") ||
+      data?.role === "admin" ||
+      data?.role === "moderator"
+    ) {
       return user ? <WraperComponent {...props} /> : null;
     }
   };
