@@ -1,3 +1,4 @@
+import LoadingSpenieer from "@/Components/LoadingSpeiner/Loading";
 import Footer from "@/Components/Shared/Footer/Footer";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
 import IndividualDataFetch from "@/Components/lib/IndividualDataFetch";
@@ -9,9 +10,9 @@ const page = async ({ params }) => {
     ` https://rbc-server.vercel.app/puja/parbon/single/puja/${id}`
   );
   if (!data) {
-    return;
+    return <LoadingSpenieer />;
   }
-  const { title, selectYear, income, spend } = data;
+  const { title, selectYear, income, spend, pronami } = data;
   //Income
   const Vpronami = Number(convertNumber(income[0]?.vPronami));
   const totalGift = Number(convertNumber(income[1]?.totalGift));
@@ -106,6 +107,20 @@ const page = async ({ params }) => {
               </div>
             </div>
           </div>
+          {pronami ? (
+            <>
+              <div className="my-2">
+                <p className="md:text-lg font-semibold text-yellow-500 mb-5 text-center">
+                  গ্রামবাসীর প্রণামীর তালিকা
+                </p>
+                <div className="md:columns-3 columns-2 gap-4">
+                  <div dangerouslySetInnerHTML={{ __html: pronami }}></div>
+                </div>
+              </div>
+            </>
+          ) : (
+            <></>
+          )}
         </div>
       </div>
       <Footer />

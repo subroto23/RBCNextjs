@@ -6,13 +6,17 @@ import axios from "axios";
 import { useState } from "react";
 import Swal from "sweetalert2";
 import { convertNumber } from "../utils/banglaEnglishNumberConverter";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
+import { formats, modules } from "../utils/reactQuilConstants";
+import { defaultValue } from "@/Constant";
 
 const PujaParbonForm = () => {
   const [selectYear, setYearSelect] = useState("");
   const [catagory, setCatagory] = useState("");
+  const [pronami, setPronami] = useState(defaultValue);
   const handleSubmit = (e) => {
     e.preventDefault();
-
     const title = e.target.title.value;
     const vPronami = e.target.pronami.value;
     const totalGift = e.target.totalGift.value;
@@ -29,6 +33,7 @@ const PujaParbonForm = () => {
       title,
       catagory,
       selectYear,
+      pronami,
       income: [
         {
           vPronami: Number(convertNumber(vPronami)) || 0,
@@ -314,8 +319,18 @@ const PujaParbonForm = () => {
               required
             />
           </div>
+          <div className="my-5">
+            <label htmlFor="about">গ্রামের প্রণামীর বিবারণ</label>
+            <ReactQuill
+              className="h-72 mb-12"
+              theme="snow"
+              value={pronami}
+              onChange={setPronami}
+              modules={modules}
+              formats={formats}
+            />
+          </div>
         </div>
-
         <div>
           <input
             className="btn-gredient w-full"
