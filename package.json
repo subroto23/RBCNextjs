@@ -19,6 +19,7 @@
     "bangla-tarikh": "^1.0.6",
     "count-it-down": "^1.0.0",
     "firebase": "^10.7.1",
+    "jimp": "^1.6.0",
     "localforage": "^1.10.0",
     "moment": "^2.30.1",
     "next": "14.0.4",

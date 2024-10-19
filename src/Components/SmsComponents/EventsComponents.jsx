@@ -35,7 +35,7 @@ const EventsComponents = () => {
     try {
       const res = await evendSmsSend({}).unwrap();
       if (res.message) {
-        Swal.fire("ি-মেইল সেন্ড সফল হয়েছে");
+        Swal.fire("ই-মেইল সেন্ড সফল হয়েছে");
       }
     } catch (error) {
       console.log(error);

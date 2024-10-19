@@ -18,11 +18,11 @@ const DateTimeHtml = () => {
           500,
           banglaDate,
           1000,
-          `এখন ইংরেজি ${englishDate}`,
+          `${englishDate}`,
           1000,
           banglaDate,
           1000,
-          `এখন ইংরেজি ${englishDate}`,
+          `${englishDate}`,
           500,
         ]}
         speed={50}

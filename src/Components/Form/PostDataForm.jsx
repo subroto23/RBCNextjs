@@ -10,6 +10,7 @@ import { useAddNewPostMutation } from "@/redux/services/PostsApi/PostsApiSlice";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 import PostPushNotification from "../PushNotification/PostPushNotification";
 import { formats, modules } from "../utils/reactQuilConstants";
+import { generateMetaImage } from "../utils/generateMetaImage";
 
 const PostDataForm = () => {
   const { user } = useContext(AuthContext);
@@ -31,11 +32,14 @@ const PostDataForm = () => {
         },
       }
     );
+
+    const metaImage = await generateMetaImage(data.image[0]);
     const formValues = {
       title: data.title,
       details,
       createdBy,
       image: res?.data?.data?.display_url,
+      metaImage,
     };
     addnew(formValues)
       .unwrap()

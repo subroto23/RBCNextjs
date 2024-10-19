@@ -11,23 +11,23 @@ export async function generateMetadata({ params }) {
     `https://rbc-server.vercel.app/api/news/${params.id}`
   );
   const postData = res?.payload?.newsDetails;
-  const { title, details, image } = postData;
+  const { title, details, image, metaImage } = postData;
   return {
     title,
-    description: details,
+    description: "বিস্তারিত দেখুন...",
     openGraph: {
       title: title,
-      description: details,
+      description: "বিস্তারিত দেখুন...",
       url: "https://rupashi-bangla-club.vercel.app",
       siteName: "rendom Image",
       images: [
         {
-          url: image,
+          url: metaImage,
           width: 800,
           height: 600,
         },
         {
-          url: image,
+          url: metaImage,
           width: 1800,
           height: 1600,
           alt: "random image",
@@ -76,7 +76,7 @@ const page = async ({ params }) => {
         </figure>
         <div
           dangerouslySetInnerHTML={{ __html: details }}
-          className="my-6 text-xl leading-normal"
+          className="my-6 text-xl leading-normal text-justify"
         ></div>
       </div>
       <div className="max-w-6xl mx-auto">

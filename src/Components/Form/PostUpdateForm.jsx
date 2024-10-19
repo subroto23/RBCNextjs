@@ -16,7 +16,9 @@ const PostDataUpdateForm = ({ id }) => {
   const { data = [], isLoading } = useGetIdBasedPostsQuery(id);
   const { handleSubmit, register } = useForm();
   const [postUpdate] = usePostUpdateMutation();
-  const [details, setDetails] = useState(data?.payload?.allNews[0].details);
+  const [details, setDetails] = useState(
+    `${data?.payload?.allNews[0].details}`
+  );
   //Event Handler
   const onSubmit = async (data) => {
     const formValues = {
