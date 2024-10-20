@@ -10,8 +10,10 @@ import {
 } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
+import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
 const Profile = ({ user }) => {
   const [anchorElUser, setAnchorElUser] = React.useState(null);
+  const { LogoutFirebase } = React.useContext(AuthContext);
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
   };
