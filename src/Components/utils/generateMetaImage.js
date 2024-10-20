@@ -1,5 +1,5 @@
 import axios from "axios";
-export const generateMetaImage = async (file) => {
+export const generateMetaImage = async (file, advatrisedText) => {
   return new Promise((resolve, reject) => {
     if (file instanceof File) {
       const reader = new FileReader();
@@ -49,10 +49,10 @@ export const generateMetaImage = async (file) => {
 
           // Add white text "Rupashi Bangla Club" on the right side of the background
           ctx.fillStyle = "#FFFFFF"; // White color
-          ctx.font = "28px Arial"; // 24px font size
+          ctx.font = "28px 'Noto Sans Bengali', sans-serif"; // 24px font size
           ctx.textAlign = "right"; // Right-align the text
           ctx.fillText(
-            "Rupashi Bangla Club",
+            advatrisedText || "রূপসী বাংলা ক্লাব",
             canvasWidth - 50, // Right margin of 50px
             canvasHeight - 20 // Position 20px from the bottom
           );

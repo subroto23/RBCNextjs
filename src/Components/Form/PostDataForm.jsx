@@ -33,7 +33,7 @@ const PostDataForm = () => {
       }
     );
 
-    const metaImage = await generateMetaImage(data.image[0]);
+    const metaImage = await generateMetaImage(data.image[0], data?.advatrised);
     const formValues = {
       title: data.title,
       details,
@@ -89,12 +89,29 @@ const PostDataForm = () => {
                 className="block w-full file-input mt-2 text-gray-700 bg-white border border-gray-400 rounded-md dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring"
               />
             </div>
-
             {message && (
               <div className="my-4 text-center text-red-600">
                 <span>{message && message}</span>
               </div>
             )}
+
+            {user &&
+            user?.email &&
+            user?.email === "rupashi.bangla.club@gmail.com" ? (
+              <>
+                <div className="my-1">
+                  <label htmlFor="title">বিজ্ঞাপণের তথ্য লিখুন</label>
+                  <input
+                    className="block w-full px-4 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                    type="text"
+                    name="advatrised"
+                    {...register("advatrised")}
+                    placeholder="বিজ্ঞাপন লিখুন"
+                  />
+                </div>
+              </>
+            ) : null}
+
             <div className="my-1">
               <input
                 className="btn-gredient"
