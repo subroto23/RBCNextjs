@@ -47,8 +47,8 @@ const AdminManageCada = () => {
             return (
               <>
                 <span>
-                  #{idx + 1}
-                  <b className="mx-2">{el?.name}</b>
+                  {/* #{idx + 1} */}
+                  <b className="mx-2 text-red-700">{el?.name}</b>
                   <small className="mr-1"> {el?.source}</small>
                   <b> {el?.fixedTk - el?.paidTk}</b>
                 </span>
@@ -115,14 +115,33 @@ const AdminManageCada = () => {
                 dueCada;
               return (
                 <TableRow key={_id} hover role="checkbox" tabIndex={-1}>
-                  <TableCell align="center">{name}</TableCell>
-                  <TableCell align="center" colSpan={3}>
+                  <TableCell
+                    align="center"
+                    style={monthCount <= 0 ? { color: "#00e64d" } : null}
+                  >
+                    {name}
+                  </TableCell>
+                  <TableCell
+                    align="center"
+                    colSpan={3}
+                    style={monthCount <= 0 ? { color: "#00e64d" } : null}
+                  >
                     {prevMonthName === currMonthName
                       ? currMonthName
                       : `${prevMonthName} থেকে ${currMonthName}`}
                   </TableCell>
-                  <TableCell align="center">{monthCount}</TableCell>
-                  <TableCell align="center">{monthCount * 50}</TableCell>
+                  <TableCell
+                    align="center"
+                    style={monthCount <= 0 ? { color: "#00e64d" } : null}
+                  >
+                    {monthCount}
+                  </TableCell>
+                  <TableCell
+                    align="center"
+                    style={monthCount <= 0 ? { color: "#00e64d" } : null}
+                  >
+                    {monthCount * 50}
+                  </TableCell>
                 </TableRow>
               );
             })}
