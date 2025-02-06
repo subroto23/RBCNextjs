@@ -29,7 +29,8 @@ const UserMonthCada = () => {
         className="mt-1 overflow-x-auto"
       >
         <TableContainer
-          sx={{ maxHeight: { xs: 720, sm: 440 } }}
+          sx={{ minHeight: "100vh" }}
+          // sx={{ maxHeight: { xs: 720, sm: 440 } }}
           className="md:h-screen"
         >
           <Table

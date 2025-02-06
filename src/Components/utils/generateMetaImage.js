@@ -136,9 +136,9 @@ export const generateMetaImage = async (file, advatrisedText) => {
           const yOffset = 0; // Start drawing at the top
           ctx.drawImage(img, xOffset, yOffset, width, height);
 
-          // Draw a 10px green background above the yellow section
-          ctx.fillStyle = "#00FF00"; // Green color
-          ctx.fillRect(0, canvasHeight - 90, canvasWidth, 10); // Draw green rectangle
+          // // Draw a 10px green background above the yellow section
+          // ctx.fillStyle = "#00FF00"; // Green color
+          // ctx.fillRect(0, canvasHeight - 90, canvasWidth, 10); // Draw green rectangle
 
           // Draw a 20% width parallelogram background on the left
           const blueWidth = canvasWidth * 0.2; // 20% of canvas width
@@ -181,7 +181,7 @@ export const generateMetaImage = async (file, advatrisedText) => {
           ctx.fillText(
             smallText, // Text to draw
             blueWidth / 2, // Center horizontally in the blue section
-            blueCenterY + 15 // Add 15px gap below the main text
+            blueCenterY + 18 // Add 18px gap below the main text
           );
 
           // Calculate vertical center for yellow section text
