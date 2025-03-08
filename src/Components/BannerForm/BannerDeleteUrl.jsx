@@ -50,7 +50,7 @@ const BannerDeleteUrl = () => {
         ব্যানারসমূহের তালিকা
       </h1>
       <Paper sx={{ width: "100%", overflow: "hidden" }} className="mt-1">
-        <TableContainer sx={{ minHeight: "100vh" }}>
+        <TableContainer sx={{ minHeight: "20vh" }}>
           <Table stickyHeader aria-label="sticky table">
             <TableHead>
               <TableRow>

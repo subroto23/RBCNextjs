@@ -12,6 +12,8 @@ import { SpendsApi } from "./services/spends/spendsApi";
 import { earnsApi } from "./services/earns/earnsApi";
 import { duesApi } from "./services/dues/duesApi";
 import { UpcommingApi } from "./services/upcomming/UpcommingApi";
+import { appsTopBannerApi } from "./services/bannerImage/appsTopBanner";
+import { appsBottomBannerApi } from "./services/bannerImage/appsBottomBannerApi";
 
 export const store = configureStore({
   reducer: {
@@ -28,6 +30,8 @@ export const store = configureStore({
     [earnsApi.reducerPath]: earnsApi.reducer,
     [UpcommingApi.reducerPath]: UpcommingApi.reducer,
     [duesApi.reducerPath]: duesApi.reducer,
+    [appsTopBannerApi.reducerPath]: appsTopBannerApi.reducer,
+    [appsBottomBannerApi.reducerPath]: appsBottomBannerApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -44,5 +48,7 @@ export const store = configureStore({
       earnsApi.middleware,
       duesApi.middleware,
       UpcommingApi.middleware,
+      appsTopBannerApi.middleware,
+      appsBottomBannerApi.middleware,
     ]),
 });
