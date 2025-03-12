@@ -91,8 +91,42 @@ const Footer = () => {
               >
                 <path d="M12.378 1.602a.75.75 0 00-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03zM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 00.372-.648V7.93zM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 00.372.648l8.628 5.033z" />
               </svg>
-              রূপসী বাংলা ক্লাব
+              আমাদের মোবাইল অ্যাপ
             </h6>
+            <div className="flex justify-center">
+              <a
+                href="https://storage2.fastupload.io/d437a02faa22889d/kadirdi_daspara_mobile_apps.apk?download_token=cfbd3cb21b7e810cad2a74440f1535591f0bd269a5ff0af8a5ef813d130a7811"
+                type="button"
+                className="flex items-center justify-center w-48 text-white bg-black rounded-lg h-14 cursor-pointer"
+              >
+                <div className="mr-3">
+                  <svg viewBox="30 336.7 120.9 129.2" width="30">
+                    <path
+                      fill="#FFD400"
+                      d="M119.2,421.2c15.3-8.4,27-14.8,28-15.3c3.2-1.7,6.5-6.2,0-9.7  c-2.1-1.1-13.4-7.3-28-15.3l-20.1,20.2L119.2,421.2z"
+                    ></path>
+                    <path
+                      fill="#FF3333"
+                      d="M99.1,401.1l-64.2,64.7c1.5,0.2,3.2-0.2,5.2-1.3  c4.2-2.3,48.8-26.7,79.1-43.3L99.1,401.1L99.1,401.1z"
+                    ></path>
+                    <path
+                      fill="#48FF48"
+                      d="M99.1,401.1l20.1-20.2c0,0-74.6-40.7-79.1-43.1  c-1.7-1-3.6-1.3-5.3-1L99.1,401.1z"
+                    ></path>
+                    <path
+                      fill="#3BCCFF"
+                      d="M99.1,401.1l-64.3-64.3c-2.6,0.6-4.8,2.9-4.8,7.6  c0,7.5,0,107.5,0,113.8c0,4.3,1.7,7.4,4.9,7.7L99.1,401.1z"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <div className="text-xs">এখনই ডাউনলোড করুন</div>
+                  <div className="-mt-1 font-sans text-xl font-semibold">
+                    Google Play
+                  </div>
+                </div>
+              </a>
+            </div>
           </div>
           {/* <!-- Products section --> */}
           <div className="grid grid-cols-2 md:pl-16 md:col-span-2">
