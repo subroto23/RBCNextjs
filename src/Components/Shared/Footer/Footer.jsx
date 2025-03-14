@@ -95,7 +95,7 @@ const Footer = () => {
             </h6>
             <div className="flex justify-center">
               <a
-                href="https://storage2.fastupload.io/d437a02faa22889d/kadirdi_daspara_mobile_apps.apk?download_token=cfbd3cb21b7e810cad2a74440f1535591f0bd269a5ff0af8a5ef813d130a7811"
+                href="https://www.upload-apk.com/vy7qRRujY69eJfE"
                 type="button"
                 className="flex items-center justify-center w-48 text-white bg-black rounded-lg h-14 cursor-pointer"
               >
