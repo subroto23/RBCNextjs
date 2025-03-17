@@ -95,7 +95,7 @@ const Footer = () => {
             </h6>
             <div className="flex justify-center">
               <a
-                href="https://www.upload-apk.com/vy7qRRujY69eJfE"
+                href="https://www.upload-apk.com/H1FgbFJeQvuSWY7"
                 type="button"
                 className="flex items-center justify-center w-48 text-white bg-black rounded-lg h-14 cursor-pointer"
               >
