@@ -8,6 +8,7 @@ import { useGetSingleUserQuery } from "@/redux/services/authUser/authUserSlice";
 import LoadingSpenieer from "@/Components/LoadingSpeiner/Loading";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
 import DateTimeHtml from "@/Components/Shared/TopDateTime/TodayDateTime";
+import axios from "axios";
 
 const UserDashboard = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
@@ -377,6 +378,15 @@ const UserDashboard = ({ children }) => {
                           >
                             ব্যায়ের বিবারণ তৈরি ফর্ম
                           </Link>
+                        </li>
+                        <li>
+                          <a
+                            href="https://rbc-server.vercel.app/api/v1/pdv-csv-generate/pdf"
+                            download
+                            className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                          >
+                            হিসাব ডাউনলোড
+                          </a>
                         </li>
                       </>
                     ) : null}
