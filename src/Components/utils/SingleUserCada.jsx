@@ -10,8 +10,8 @@ const UseSingleUserCada = () => {
   if (isLoading || loading || loader) {
     return;
   }
-  const userCada = data?.filter((item) => item.email === user?.email);
-  return userCada[0]?.monthCount;
+  const userCada = data?.filter((item) => item?.email === user?.email);
+  return userCada?.[0]?.monthCount;
 };
 
 export default UseSingleUserCada;

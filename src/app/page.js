@@ -14,7 +14,7 @@ const page = () => {
       <MessigingPushNotification />
       <DownloadApp />
       <DateTimeHtml />
-      <Navbar />
+       <Navbar />
       <div>
         <HeaderSlider />
         <Posts />
