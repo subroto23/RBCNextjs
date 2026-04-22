@@ -5,12 +5,12 @@ import Link from "next/link";
 const Post = ({ postData }) => {
   return (
     <div data-aos="flip-left" className="relative bg-blend-overlay block mt-8">
-      <Link href={`/post/view/${postData._id}`}>
+      <Link href={`/post/view/${postData?._id}`}>
         <div className="hover:brightness-150 hover:text-primary hover:contrast-100 relative">
           <div className=" relative">
             <Image
               className="w-full h-64 object-cover hover:rounded-xl"
-              src={postData.image}
+              src={postData?.image}
               width={2024}
               height={2024}
               alt="Random Image"
@@ -24,7 +24,7 @@ const Post = ({ postData }) => {
                     </h1>
                     <p className="text-sm text-center text-orange-300 pb-2">
                       <Link
-                        href={`/post/view/${postData._id}`}
+                        href={`/post/view/${postData?._id}`}
                         className="font-extrabold"
                       >
                         বিস্তারিত পড়ুন
