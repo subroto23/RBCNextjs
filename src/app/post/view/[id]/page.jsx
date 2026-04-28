@@ -14,11 +14,11 @@ export async function generateMetadata({ params }) {
   const { title, details, image, metaImage } = postData;
   return {
     title,
-    description: "বিস্তারিত দেখুন...",
+    description: details || "",
     openGraph: {
       title: title,
-      description: "বিস্তারিত দেখুন...",
-      url: "https://rupashi-bangla-club.vercel.app",
+      description: details || "",
+      url: "https://rbcweb.site",
       siteName: "rendom Image",
       images: [
         {
