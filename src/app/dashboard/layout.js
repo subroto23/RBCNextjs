@@ -337,6 +337,14 @@ const UserDashboard = ({ children }) => {
                                 বকেয়া আপডেট ফর্ম
                               </Link>
                             </li>
+                            <li>
+                              <Link
+                                href="/dashboard/google-meet"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                গুগোল মিট
+                              </Link>
+                            </li>
                           </>
                         ) : null}
                       </ul>
