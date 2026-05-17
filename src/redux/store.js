@@ -15,6 +15,7 @@ import { UpcommingApi } from "./services/upcomming/UpcommingApi";
 import { appsTopBannerApi } from "./services/bannerImage/appsTopBanner";
 import { appsBottomBannerApi } from "./services/bannerImage/appsBottomBannerApi";
 import { googleMeetApi } from "./services/googelMeet/googleMeetApiSlice";
+import { villagePeople } from "./services/villagePeople/villagePeople";
 
 export const store = configureStore({
   reducer: {
@@ -34,6 +35,7 @@ export const store = configureStore({
     [appsTopBannerApi.reducerPath]: appsTopBannerApi.reducer,
     [appsBottomBannerApi.reducerPath]: appsBottomBannerApi.reducer,
     [googleMeetApi.reducerPath]: googleMeetApi.reducer,
+    [villagePeople.reducerPath]: villagePeople.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -53,5 +55,6 @@ export const store = configureStore({
       appsTopBannerApi.middleware,
       appsBottomBannerApi.middleware,
       googleMeetApi.middleware,
+      villagePeople.middleware,
     ]),
 });

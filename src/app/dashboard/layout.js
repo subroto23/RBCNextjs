@@ -345,6 +345,14 @@ const UserDashboard = ({ children }) => {
                                 গুগোল মিট
                               </Link>
                             </li>
+                            <li>
+                              <Link
+                                href="/dashboard/village-people"
+                                className="pl-3 hover:text-orange-400 text-md hover:font-bold"
+                              >
+                                গ্রামবাসী
+                              </Link>
+                            </li>
                           </>
                         ) : null}
                       </ul>
