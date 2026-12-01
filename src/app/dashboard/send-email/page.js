@@ -1,15 +1,5 @@
-import PushNotification from "@/Components/Form/PushNotification";
-import EventsComponents from "@/Components/SmsComponents/EventsComponents";
-import MonthDuesComponents from "@/Components/SmsComponents/MonthDuesComponents";
+import MessagingCenter from "@/Components/Messaging/MessagingCenter";
 
-const SmsSendingComponent = () => {
-  return (
-    <div>
-      <EventsComponents />
-      <MonthDuesComponents />
-      <PushNotification />
-    </div>
-  );
-};
+const page = () => <MessagingCenter />;
 
-export default SmsSendingComponent;
+export default page;

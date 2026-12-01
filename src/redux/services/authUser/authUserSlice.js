@@ -1,40 +1,37 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
-// https://rbc-server.vercel.app
 export const userAuth = createApi({
   reducerPath: "userAuth",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://rbc-server.vercel.app",
-  }),
+  tagTypes: ["user", "me"],
+  baseQuery: apiBaseQuery(""),
   endpoints: (builder) => ({
     getAllUsers: builder.query({
       query: () => ({
         url: "/api/auth/user",
         method: "GET",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       providesTags: ["user"],
     }),
+    // The signed-in user's own record. Cached for 10 minutes and normalised so
+    // callers can always read `role` (missing or null role means "user").
     getSingleUser: builder.query({
       query: () => ({
         url: "/api/auth/single/user",
         method: "GET",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
-      providesTags: ["user"],
+      keepUnusedDataFor: 600,
+      transformResponse: (res) => {
+        const u = res && typeof res === "object" ? res.payload || res.data || res : {};
+        return { ...u, role: typeof u.role === "string" && u.role ? u.role : "user" };
+      },
+      providesTags: ["me"],
     }),
 
     deleteAuthUser: builder.mutation({
       query: (id) => ({
         url: `/api/auth/user/delete/${id}`,
         method: "DELETE",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["user"],
     }),
@@ -43,9 +40,6 @@ export const userAuth = createApi({
         url: `/api/auth/user/update/${payload.id}`,
         method: "PATCH",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["user"],
     }),

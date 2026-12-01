@@ -1,5 +1,5 @@
-const page = () => {
-  return <div>Banner add form</div>;
-};
+import { redirect } from "next/navigation";
+
+const page = () => redirect("/dashboard/settings?tab=banners");
 
 export default page;

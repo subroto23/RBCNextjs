@@ -1,69 +1,49 @@
 "use client";
-import { useRouter } from "next/navigation";
-import Image from "next/image";
+import Link from "next/link";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
+import Icon from "@/Components/Icon/Icon";
+import EmptyState from "@/Components/ui/EmptyState";
 
-const PujaCalculationView = ({ item }) => {
-  const router = useRouter();
-  let imageUrl;
-  switch (item.catagory) {
-    case "kali":
-      imageUrl =
-        "https://i.pinimg.com/originals/ee/e7/e7/eee7e79f3752f5bccf43b59d6a2fda55.jpg";
-      break;
-    case "sorosothi":
-      imageUrl =
-        "https://i.pinimg.com/736x/79/8b/97/798b978cfaf4e7dcc8f6ccc8594fe44d.jpg";
-      break;
-    case "chotoro":
-      imageUrl =
-        "https://i1.wp.com/godofindia.com/wp-content/uploads/2017/05/lord-shiva-8.jpg";
-      break;
-    case "basto":
-      imageUrl =
-        "https://avatars.mds.yandex.net/i?id=690c77b6fd376a673c73e8d3eacb6b700c111353-12484384-images-thumbs&n=13";
-      break;
-    case "durga":
-      imageUrl =
-        "https://lh3.googleusercontent.com/-5WqZHDmAyfmEiqzSXz2s7EBD_puV5Z06EIjpkqAAsG31a2PX11RTtoTyUI3cUb7euko=w300";
-      break;
+const THEMES = {
+  durga: { label: "দুর্গাপূজা", from: "#c2410c", to: "#f59e0b" },
+  kali: { label: "কালীপূজা", from: "#1e1b4b", to: "#6d28d9" },
+  sorosothi: { label: "সরস্বতী পূজা", from: "#0369a1", to: "#38bdf8" },
+  chotoro: { label: "চড়ক পূজা", from: "#065f46", to: "#10b981" },
+  basto: { label: "বাস্তু পূজা", from: "#9f1239", to: "#f43f5e" },
+};
+const fallback = { label: "পূজা", from: "#3b2fc9", to: "#8b5cf6" };
 
-    default:
-      break;
-  }
-
-  const handleClicked = (id) => {
-    router.push(`pujacalculation/details/${id}`);
-  };
+const PujaCard = ({ item }) => {
+  const t = THEMES[item.catagory] || fallback;
   return (
-    <>
-      <div className="card bg-base-400 shadow-xl image-full h-44 mb-6 mt-4">
-        <figure>
-          <Image
-            src={imageUrl}
-            alt={item.title}
-            width={200}
-            height={100}
-            className="w-full object-cover"
-          />
-        </figure>
-        <div className="card-body">
-          <h2 className="card-title">
-            {item?.title} {item?.selectYear} সালের হিসাব
-          </h2>
-          <p></p>
-          <div className="card-actions justify-end">
-            <button
-              onClick={() => handleClicked(item?._id)}
-              className="btn btn-primary"
-            >
-              বিস্তারিত দেখুন
-            </button>
-          </div>
-        </div>
+    <Link href={`/pujacalculation/details/${item._id}`} className="news-card group block overflow-hidden">
+      <div className="relative h-28 p-5 text-white" style={{ background: `linear-gradient(135deg, ${t.from}, ${t.to})` }}>
+        <span className="absolute right-4 top-4 text-5xl opacity-25">🪔</span>
+        <span className="rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold backdrop-blur">{t.label}</span>
+        <p className="mt-3 text-3xl font-bold">{item.selectYear}</p>
       </div>
-    </>
+      <div className="flex items-center justify-between gap-3 p-4">
+        <p className="font-semibold">{item.title} — {item.selectYear} সালের হিসাব</p>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[rgb(var(--brand)/0.1)] text-[rgb(var(--brand))] transition group-hover:translate-x-0.5">
+          <Icon name="arrowRight" size={16} />
+        </span>
+      </div>
+    </Link>
   );
 };
 
-export default isNotOnlyUser(PujaCalculationView);
+/** Grid of puja account cards; visible to club members and villagers. */
+const PujaCalculationList = ({ items = [] }) =>
+  !items.length ? (
+    <EmptyState title="কোনো হিসাব পাওয়া যায়নি" />
+  ) : (
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {[...items]
+        .sort((a, b) => String(b.selectYear).localeCompare(String(a.selectYear)))
+        .map((item) => (
+          <PujaCard key={item._id} item={item} />
+        ))}
+    </div>
+  );
+
+export default isNotOnlyUser(PujaCalculationList);

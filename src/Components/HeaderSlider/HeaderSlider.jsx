@@ -1,171 +1,118 @@
 "use client";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import SmartImage from "../ui/SmartImage";
+import Icon from "../Icon/Icon";
 
-// import required modules
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
-import moment from "moment";
-import Image from "next/image";
-import { useGetEventseMarquiApiQuery } from "@/redux/services/marqueApi/marqueApiSlice";
-import TimerCountdown from "./TimeCounter";
-import { useGetAllBanersQuery } from "@/redux/services/bannerImage/bannerImageSlice";
-import LoadingSpenieer from "../LoadingSpeiner/Loading";
-const HeaderSlider = () => {
-  const { data: EventsDate = [], isLoading } = useGetEventseMarquiApiQuery();
-  const { data: allBaners, isLoading: loader } = useGetAllBanersQuery();
-  let eventsData;
-  let eventTitle;
-  if (isLoading || loader) {
+const DELAY = 5000;
+
+/**
+ * Home page banner slider. Banners arrive from the server (no loading
+ * spinner); the first slide is preloaded with priority. Each image is shown
+ * whole (object-contain) over a blurred copy of itself, so banners of any
+ * size fill the frame without being cut off.
+ */
+const HeaderSlider = ({ banners = [] }) => {
+  const slides = banners.filter((b) => b?.url);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [seen, setSeen] = useState(() => new Set([0, 1]));
+  const touchX = useRef(null);
+  const count = slides.length;
+
+  const go = useCallback(
+    (next) => {
+      if (!count) return;
+      const i = (next + count) % count;
+      setIndex(i);
+      // Start loading the slide after the one being shown.
+      setSeen((s) => new Set(s).add(i).add((i + 1) % count));
+    },
+    [count],
+  );
+
+  useEffect(() => {
+    if (count < 2 || paused) return undefined;
+    const t = setTimeout(() => go(index + 1), DELAY);
+    return () => clearTimeout(t);
+  }, [index, paused, count, go]);
+
+  if (!count) {
     return (
-      <>
-        <div className="flex justify-center items-center h-[100vh]">
-          <div
-            aria-label="Loading..."
-            role="status"
-            className="flex items-center space-x-2"
-          >
-            <svg
-              className="h-20 w-20 animate-spin stroke-gray-500"
-              viewBox="0 0 256 256"
-            >
-              <line
-                x1="128"
-                y1="32"
-                x2="128"
-                y2="64"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="24"
-              ></line>
-              <line
-                x1="195.9"
-                y1="60.1"
-                x2="173.3"
-                y2="82.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="24"
-              ></line>
-              <line
-                x1="224"
-                y1="128"
-                x2="192"
-                y2="128"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="24"
-              ></line>
-              <line
-                x1="195.9"
-                y1="195.9"
-                x2="173.3"
-                y2="173.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="24"
-              ></line>
-              <line
-                x1="128"
-                y1="224"
-                x2="128"
-                y2="192"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="24"
-              ></line>
-              <line
-                x1="60.1"
-                y1="195.9"
-                x2="82.7"
-                y2="173.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="24"
-              ></line>
-              <line
-                x1="32"
-                y1="128"
-                x2="64"
-                y2="128"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="24"
-              ></line>
-              <line
-                x1="60.1"
-                y1="60.1"
-                x2="82.7"
-                y2="82.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="24"
-              ></line>
-            </svg>
-            <span className="text-xl font-medium text-gray-500">
-              অপেক্ষা করুন...
-            </span>
-          </div>
+      <section className="hero-frame grid place-items-center text-center text-white">
+        <div className="px-6">
+          <p className="text-3xl font-bold md:text-5xl">রূপসী বাংলা ক্লাব</p>
+          <p className="mt-3 text-white/80">একটি সামাজিক উন্নয়নমূলক সংগঠন</p>
         </div>
-      </>
+      </section>
     );
   }
-  if (!isLoading && EventsDate) {
-    const currentDate = moment().format().slice(0, 10);
-    const EventDate = EventsDate?.payload?.event?.filter(
-      (event) => event?.date > currentDate
-    );
-    const sortedEvent = EventDate?.sort(
-      (a, b) => new Date(a?.date) - new Date(b?.date)
-    );
 
-    const date = sortedEvent && sortedEvent[0]?.date?.split("-");
-    eventsData = date && `${date[1]}/${date[2]}/${date[0]}`;
-    eventTitle = eventsData && sortedEvent[0]?.title;
-  }
   return (
-    <div className="relative">
-      <Swiper
-        spaceBetween={30}
-        centeredSlides={true}
-        autoplay={{
-          delay: 3500,
-          disableOnInteraction: false,
-        }}
-        pagination={{
-          clickable: true,
-        }}
-        navigation={true}
-        modules={[Autoplay, Pagination, Navigation]}
-      >
-        {allBaners?.map((bannerUrl) => {
-          return (
-            <SwiperSlide key={bannerUrl._id}>
-              <Image
-                src={bannerUrl?.url}
-                width={1920}
-                height={2024}
-                className="object-cover w-full md:h-[100vh]"
-                alt="Banner"
-              />
-            </SwiperSlide>
-          );
-        })}
-      </Swiper>
-      {/* {!isLoading && (
-        <div className="md:absolute md:right-4 md:bottom-2 z-30 ">
-          <div className=" bg-white  md:border-red-600 my-4 md:my-0  mx-auto border text-center">
-            <span className="text-green-800 mt-2 font-bold text-sm md:text-xl">
-              {eventTitle
-                ? `${eventTitle} বাকি আর মাত্র `
-                : "উৎসব খুজে পাওয়া যাচ্ছে না"}
-            </span>
-            <TimerCountdown eventsData={eventsData} />
+    <section
+      className="hero-frame group"
+      aria-roledescription="carousel"
+      aria-label="ব্যানার"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touchX.current == null) return;
+        const dx = e.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        touchX.current = null;
+      }}
+    >
+      {slides.map((b, i) => {
+        if (!seen.has(i)) return null;
+        const active = i === index;
+        return (
+          <div
+            key={b._id || b.url}
+            className={`absolute inset-0 transition-opacity duration-700 ${active ? "opacity-100" : "pointer-events-none opacity-0"}`}
+            aria-hidden={!active}
+          >
+            <SmartImage src={b.url} alt="" fill sizes="48px" quality={30} className="scale-110 object-cover blur-2xl brightness-75" priority={i === 0} fallbackLabel="" />
+            <SmartImage
+              src={b.url}
+              alt={b.title || "ব্যানার"}
+              fill
+              priority={i === 0}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-contain"
+            />
+            {b.title && (
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-10 pt-16 md:px-8">
+                <p className="mx-auto max-w-7xl text-lg font-bold text-white drop-shadow md:text-2xl">{b.title}</p>
+              </div>
+            )}
           </div>
-        </div>
-      )} */}
-    </div>
+        );
+      })}
+
+      {count > 1 && (
+        <>
+          <button type="button" onClick={() => go(index - 1)} className="hero-arrow left-3" aria-label="আগের ব্যানার">
+            <Icon name="arrowLeft" />
+          </button>
+          <button type="button" onClick={() => go(index + 1)} className="hero-arrow right-3" aria-label="পরের ব্যানার">
+            <Icon name="arrowRight" />
+          </button>
+          <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-1.5">
+            {slides.map((b, i) => (
+              <button
+                key={b._id || b.url}
+                type="button"
+                onClick={() => go(i)}
+                aria-label={`ব্যানার ${i + 1}`}
+                aria-current={i === index}
+                className={`h-2 rounded-full transition-all ${i === index ? "w-6 bg-white" : "w-2 bg-white/50 hover:bg-white/80"}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </section>
   );
 };
 

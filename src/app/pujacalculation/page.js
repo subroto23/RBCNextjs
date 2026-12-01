@@ -1,22 +1,33 @@
-import PujaCalculationView from "@/Components/PujaCalculationView/PujaCalculationView";
+import PujaCalculationList from "@/Components/PujaCalculationView/PujaCalculationView";
 import Footer from "@/Components/Shared/Footer/Footer";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
-import DateTimeHtml from "@/Components/Shared/TopDateTime/TodayDateTime";
-import DataFetching from "@/Components/lib/TimeBasedDataFetching";
+import { API_URL } from "@/lib/apiUrl";
+
+export const revalidate = 3600; // safety net; content changes revalidate on demand
+export const metadata = { title: "পূজার হিসাব || রূপসী বাংলা ক্লাব" };
+
+const getItems = async () => {
+  try {
+    const res = await fetch(`${API_URL}/puja/parbon`, { next: { revalidate: 3600, tags: ["puja"] } });
+    const data = res.ok ? await res.json() : [];
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+};
 
 const page = async () => {
-  const res = await DataFetching("https://rbc-server.vercel.app/puja/parbon");
+  const items = await getItems();
   return (
-    <div>
-      <DateTimeHtml />
+    <>
       <Navbar />
-      <div className="grid md:grid-cols-3 grid-cols-1 gap-2 mt-3 mb-6 max-w-7xl mx-auto px-2">
-        {res?.map((item) => (
-          <PujaCalculationView key={item._id} item={item} />
-        ))}
-      </div>
+      <main className="page-shell">
+        <h1 className="page-title">পূজার হিসাব</h1>
+        <p className="mb-8 mt-3 text-sm text-muted">প্রতিটি পূজার আয়-ব্যয়ের পূর্ণ বিবরণ</p>
+        <PujaCalculationList items={items} />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 };
 

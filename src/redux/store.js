@@ -1,4 +1,4 @@
-const { configureStore } = require("@reduxjs/toolkit");
+import { configureStore } from "@reduxjs/toolkit";
 import { postApi } from "./services/PostsApi/PostsApiSlice";
 import { marqueApiData } from "./services/marqueApi/marqueApiSlice";
 import { eventApi } from "./services/EventApi/EventAPiSlice";
@@ -58,3 +58,10 @@ export const store = configureStore({
       villagePeople.middleware,
     ]),
 });
+
+const allApis = [userAuth, postApi, marqueApiData, eventApi, pujaCada, rbcCadaApi, sendEmailApi, pushNotificationApi, bannerImageApi, SpendsApi, earnsApi, duesApi, UpcommingApi, appsTopBannerApi, appsBottomBannerApi, googleMeetApi, villagePeople];
+
+/** Clears every cached response, e.g. after login/logout so roles are re-read. */
+export const resetApiCaches = () => {
+  allApis.forEach((api) => store.dispatch(api.util.resetApiState()));
+};

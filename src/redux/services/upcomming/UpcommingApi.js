@@ -1,11 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
-// https://rbc-server.vercel.app
 export const UpcommingApi = createApi({
   reducerPath: "UpcommingApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://rbc-server.vercel.app",
-  }),
+  tagTypes: ["upcomming"],
+  baseQuery: apiBaseQuery(""),
   endpoints: (builder) => ({
     getAllUpcomming: builder.query({
       query: () => "/events",

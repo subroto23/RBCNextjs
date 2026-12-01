@@ -1,56 +1,46 @@
 "use client";
-
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import isAdmin from "@/middleware/isAdmin";
-import {
-  useMarqueeIdBasedQuery,
-  useMarqueeUpdateMutation,
-} from "@/redux/services/marqueApi/marqueApiSlice";
-import Swal from "sweetalert2";
+import { useMarqueeIdBasedQuery, useMarqueeUpdateMutation } from "@/redux/services/marqueApi/marqueApiSlice";
+import PageHeader from "../ui/PageHeader";
+import Skeleton from "../ui/Skeleton";
+import { notifyError, notifySuccess } from "../ui/feedback";
 
-const MarqueeUpdate = ({ id }) => {
-  const { data: marqueeData } = useMarqueeIdBasedQuery(id);
-  const [updateData] = useMarqueeUpdateMutation();
-
-  const handleSubmit = (e) => {
+const Form = ({ id, initial }) => {
+  const [title, setTitle] = useState(initial);
+  const [updateData, { isLoading }] = useMarqueeUpdateMutation();
+  const router = useRouter();
+  const submit = async (e) => {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const title = form.get("title");
-    const formValues = { id, title };
-    updateData(formValues)
-      .unwrap()
-      .then(() => {
-        Swal.fire("সফলভাবে আপডেট হয়েছে");
-        e.target.reset();
-      })
-      .catch(() => {
-        Swal.fire("আপডেট করা যায় নি");
-      });
+    if (!title.trim()) return notifyError(null, "টাইটেল লিখুন");
+    try {
+      await updateData({ id, title: title.trim() }).unwrap();
+      notifySuccess("টাইটেল আপডেট হয়েছে");
+      router.push("/dashboard/content?tab=titles");
+    } catch (err) {
+      notifyError(err);
+    }
   };
   return (
-    <div className="max-w-7xl mx-auto bg-gray-100 py-4">
-      <div>
-        <h1 className="text-gredent mt-2 mb-4">টাইটেল আপডেট ফর্ম</h1>
-        <form onSubmit={handleSubmit}>
-          <div className="border px-4">
-            <div className="my-1">
-              <label htmlFor="name">আপডেট টাইটেল লিখুন</label>
-              <input
-                className="block w-full px-4 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                type="text"
-                name="title"
-                defaultValue={marqueeData?.payload?.dataValue?.title}
-              />
-            </div>
-            <div className="my-4">
-              <input
-                className="btn-gredient"
-                type="submit"
-                value="আপডেট করুন"
-              />
-            </div>
-          </div>
-        </form>
-      </div>
+    <form onSubmit={submit} className="surface-card space-y-5 p-5">
+      <label className="field">
+        <span className="field-label">টাইটেল</span>
+        <textarea value={title} onChange={(e) => setTitle(e.target.value)} rows={3} className="input-rbc" />
+      </label>
+      <button type="submit" disabled={isLoading} className="btn-gredient disabled:opacity-60">
+        {isLoading ? "আপডেট হচ্ছে…" : "আপডেট করুন"}
+      </button>
+    </form>
+  );
+};
+
+const MarqueeUpdate = ({ id }) => {
+  const { data, isLoading } = useMarqueeIdBasedQuery(id);
+  return (
+    <div className="page-shell page-narrow">
+      <PageHeader title="টাইটেল সম্পাদনা" backHref="/dashboard/content?tab=titles" />
+      {isLoading ? <Skeleton rows={2} /> : <Form key={id} id={id} initial={data?.payload?.dataValue?.title || ""} />}
     </div>
   );
 };

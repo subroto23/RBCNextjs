@@ -1,8 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
 export const marqueApiData = createApi({
   reducerPath: "marqueApiData",
-  baseQuery: fetchBaseQuery({ baseUrl: "https://rbc-server.vercel.app" }),
+  tagTypes: ["events", "marquee"],
+  baseQuery: apiBaseQuery(""),
   endpoints: (builder) => ({
     getTitleMarquiApi: builder.query({
       query: () => "/title/heading",
@@ -16,9 +18,6 @@ export const marqueApiData = createApi({
       query: (id) => ({
         url: `/title/heading/${id}`,
         method: "GET",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["marquee"],
     }),
@@ -27,9 +26,6 @@ export const marqueApiData = createApi({
         url: "/title/heading/create",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["marquee"],
     }),
@@ -37,9 +33,6 @@ export const marqueApiData = createApi({
       query: (id) => ({
         url: `/title/heading/${id}`,
         method: "DELETE",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["marquee"],
     }),
@@ -48,9 +41,6 @@ export const marqueApiData = createApi({
         url: `/title/heading/update/${payload.id}`,
         method: "PUT",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["marquee"],
     }),

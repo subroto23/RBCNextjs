@@ -1,15 +1,5 @@
-import BannerForm from "@/Components/BannerForm/BannerForm";
-import AppsTopBanner from "@/Components/BannerForm/appsTopBanner/AddAppsTopBanner";
-import AppsBottomBanner from "@/Components/BannerForm/appsBottomBanner/AddBottomBanner";
+import BannerManager from "@/Components/BannerForm/BannerManager";
 
-const page = () => {
-  return (
-    <div>
-      <BannerForm />
-      <AppsTopBanner />
-      <AppsBottomBanner />
-    </div>
-  );
-};
+const page = () => <BannerManager />;
 
 export default page;

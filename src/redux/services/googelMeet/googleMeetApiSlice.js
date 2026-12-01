@@ -1,8 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
 export const googleMeetApi = createApi({
   reducerPath: "googleMeetApi",
-  baseQuery: fetchBaseQuery({ baseUrl: "https://rbc-server.vercel.app" }),
+  tagTypes: ["GoogleMeet"],
+  baseQuery: apiBaseQuery(""),
   endpoints: (builder) => ({
     getMeetUrl: builder.query({
       query: () => "/api/v1/google-meet",
@@ -14,9 +16,6 @@ export const googleMeetApi = createApi({
         url: "/api/v1/google-meet",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["GoogleMeet"],
     }),

@@ -1,92 +1,66 @@
 "use client";
+import { useState } from "react";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 import { useAddEventPostMutation } from "@/redux/services/EventApi/EventAPiSlice";
-import { useGetAllTokensQuery } from "@/redux/services/PushNotificationApi/PushNotificationSlice";
-import { Divider } from "@mui/material";
-import Swal from "sweetalert2";
 import { PushNotification } from "../utils/pushNotification";
+import PageHeader from "../ui/PageHeader";
+import { notifyError, notifySuccess } from "../ui/feedback";
+import { todayIso } from "../ui/format";
+
+const EVENT_IMAGE = "https://i.ibb.co/KD9KhkT/Orange-Elegant-Ugadi-Instagram-Post.jpg";
 
 const AddEvent = () => {
   const [addEvent] = useAddEventPostMutation();
-  const { data: fcmToken, isLoading: loader } = useGetAllTokensQuery();
-  if (loader) {
-    return;
-  }
-  const handleSubmit = (e) => {
+  const [busy, setBusy] = useState(false);
+  const [notify, setNotify] = useState(true);
+
+  const submit = async (e) => {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const title = form.get("title");
-    const subtitle = form.get("subTitle");
-    const date = form.get("date");
-    const formValues = { title, subtitle, date };
-    const image =
-      "https://i.ibb.co/KD9KhkT/Orange-Elegant-Ugadi-Instagram-Post.jpg";
-    addEvent(formValues)
-      .unwrap()
-      .then(async () => {
-        await PushNotification(fcmToken, title, subtitle, image).then((res) => {
-          e.target.reset();
-        });
-        e.target.reset();
-        Swal.fire("সফলভাবে সংযোজন হয়েছে");
-      });
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
+    const title = String(form.get("title") || "").trim();
+    const subtitle = String(form.get("subTitle") || "").trim();
+    const date = String(form.get("date") || "");
+    if (!title || !date) return notifyError(null, "শিরোনাম ও তারিখ দিন");
+    setBusy(true);
+    try {
+      await addEvent({ title, subtitle, date }).unwrap();
+      if (notify) await PushNotification(null, title, subtitle, EVENT_IMAGE).catch(() => {});
+      formEl.reset();
+      notifySuccess("উৎসব যুক্ত হয়েছে");
+    } catch (err) {
+      notifyError(err);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
-    <div>
-      <div className="max-w-6xl mx-auto ">
-        <Divider>
-          <h1 className="text-gredent mt-4 mb-4 font-bold">উৎসবের ফর্ম </h1>
-        </Divider>
-        <form onSubmit={handleSubmit}>
-          <div className="space-y-8 border px-4">
-            <div className="my-1">
-              <label className="text-label" htmlFor="title">
-                টাইটেল
-              </label>
-              <input
-                className="block w-full px-4 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset  focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                type="text"
-                name="title"
-                placeholder="টাইটেল"
-                required
-              />
-            </div>
-            <div className="my-1">
-              <label className="text-label" htmlFor="subtitle">
-                বিবারণ ৩০ অক্ষরের মধ্যে
-              </label>
-              <input
-                className="block w-full px-4 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                type="text"
-                name="subTitle"
-                placeholder="কোথায় অনুষ্ঠান / কোন বাড়ীতে"
-              />
-            </div>
-            <div className="my-1">
-              <label className="text-label" htmlFor="date">
-                উৎসবের তারিখ
-              </label>
-              <input
-                className="block w-full px-4 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                type="date"
-                name="date"
-                id=""
-                placeholder="উৎসবের তারিখ"
-                required
-              />
-            </div>
-            <div className="my-1">
-              <input
-                className="btn-gredient"
-                type="submit"
-                value="সংযোজন করুন"
-              />
-            </div>
-          </div>
-        </form>
-      </div>
+    <div className="page-shell page-narrow">
+      <PageHeader title="উৎসব যুক্ত করুন" subtitle="নতুন উৎসব বা অনুষ্ঠান যুক্ত করুন — সবাই নোটিফিকেশন পাবে" backHref="/dashboard/content?tab=events" />
+      <form onSubmit={submit} className="surface-card space-y-5 p-5">
+        <label className="field">
+          <span className="field-label">উৎসবের নাম</span>
+          <input name="title" required className="input-rbc" placeholder="যেমন: দুর্গাপূজা" />
+        </label>
+        <label className="field">
+          <span className="field-label">সংক্ষিপ্ত বিবরণ</span>
+          <input name="subTitle" maxLength={60} className="input-rbc" placeholder="কোথায় / কোন বাড়িতে অনুষ্ঠান" />
+        </label>
+        <label className="field">
+          <span className="field-label">তারিখ</span>
+          <input name="date" type="date" min={todayIso()} required className="input-rbc" />
+        </label>
+        <label className="!my-0 flex items-center gap-3 text-sm">
+          <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="h-4 w-4 accent-[rgb(var(--brand))]" />
+          সবাইকে পুশ নোটিফিকেশন পাঠান
+        </label>
+        <button type="submit" disabled={busy} className="btn-gredient disabled:opacity-60">
+          {busy ? "যুক্ত হচ্ছে…" : "উৎসব যুক্ত করুন"}
+        </button>
+      </form>
     </div>
   );
 };
+
 export default isNotOnlyUser(AddEvent);

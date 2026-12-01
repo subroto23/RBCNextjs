@@ -1,6 +1,6 @@
 "use client";
 import { IoMdArrowRoundBack } from "react-icons/io";
-import Image from "next/image";
+import Image from "@/Components/ui/SmartImage";
 import Link from "next/link";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 

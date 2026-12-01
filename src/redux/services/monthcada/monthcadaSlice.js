@@ -1,11 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
-// https://rbc-server.vercel.app
 export const rbcCadaApi = createApi({
   reducerPath: "rbcCadaApi ",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://rbc-server.vercel.app",
-  }),
+  tagTypes: ["Post", "rbcCadas"],
+  baseQuery: apiBaseQuery(""),
   endpoints: (builder) => ({
     //AdminAllCadaGet
     getAllCadaForAdmin: builder.query({
@@ -21,9 +20,6 @@ export const rbcCadaApi = createApi({
       query: () => ({
         url: "api/month/cada/",
         method: "GET",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       providesTags: ["rbcCadas"],
     }),
@@ -33,9 +29,6 @@ export const rbcCadaApi = createApi({
         url: "/api/month/cada/create",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["rbcCadas"],
     }),

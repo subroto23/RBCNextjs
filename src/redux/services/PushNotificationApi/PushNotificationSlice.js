@@ -1,19 +1,15 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
-// https://rbc-server.vercel.app
 export const pushNotificationApi = createApi({
   reducerPath: "pushNotificationApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://rbc-server.vercel.app",
-  }),
+  tagTypes: ["Post"],
+  baseQuery: apiBaseQuery(""),
   endpoints: (builder) => ({
     getLastPosts: builder.query({
       query: () => ({
         url: "/api/news/view",
         method: "GET",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       providesTags: ["Post"],
     }),
@@ -22,9 +18,6 @@ export const pushNotificationApi = createApi({
       query: () => ({
         url: "/api/v1/device/token",
         method: "GET",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       providesTags: ["Post"],
     }),

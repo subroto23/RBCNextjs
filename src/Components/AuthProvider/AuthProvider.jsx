@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useMemo, useState } from "react";
 import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
@@ -11,103 +11,94 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { auth } from "../Config/FirebaseConfig";
-import axios from "axios";
+import { exchangeFirebaseToken, setAccessToken } from "@/lib/api";
+import { resetApiCaches } from "@/redux/store";
+import { resetRequestFailures } from "@/redux/baseQuery";
+
 export const AuthContext = createContext(null);
 
-//
+const googleProvider = new GoogleAuthProvider();
+
 const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
+  const [sessionError, setSessionError] = useState(null);
 
-  //Firebase Registation
-  const handleRegistationFireBase = (email, password) => {
-    setLoading(true);
-    return createUserWithEmailAndPassword(auth, email, password);
-  };
-
-  //  Update User
-  const handleUpdateUser = async (name, photoUrl) => {
-    setLoading(true);
-    return await updateProfile(auth.currentUser, {
-      displayName: name,
-      photoURL: photoUrl,
-    });
-  };
-
-  //   Google Login
-  const provider = new GoogleAuthProvider();
-  const handleGLogin = async () => {
-    setLoading(true);
-    return await signInWithPopup(auth, provider);
-  };
-
-  //Reset Password
-  const handleResetPassword = (email) => {
-    setLoading(true);
-    return sendPasswordResetEmail(auth, email);
-  };
-
-  //
-  //User LogIn
-  const LogInFirebaseUser = async (email, password) => {
-    setLoading(true);
-    return await signInWithEmailAndPassword(auth, email, password);
-  };
-
-  //Auth State Change Controller
   useEffect(() => {
-    setLoading(true);
-    const unSubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      if (currentUser) {
-        const email = currentUser.email;
-        const name = currentUser?.displayName;
-        axios
-          .post("https://rbc-server.vercel.app/api/auth/create", {
-            email,
-            name,
-            role: "user",
-          })
-          .then((res) => {
-            if (res?.data) {
-              localStorage.setItem("access_token", res?.data);
-              setUser(currentUser);
-              setLoading(false);
-            }
-          });
-      } else {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (!currentUser) {
+        setAccessToken(null);
         setUser(null);
         setLoading(false);
+        return;
       }
-      return () => unSubscribe();
+      try {
+        await exchangeFirebaseToken();
+        setSessionError(null);
+      } catch (error) {
+        console.error(error);
+        setSessionError("সার্ভারের সাথে সংযোগ করা যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+      }
+      // A different account signed in: forget request failures of the old one.
+      try {
+        if (sessionStorage.getItem("rbc-uid") !== currentUser.uid) {
+          sessionStorage.setItem("rbc-uid", currentUser.uid);
+          resetRequestFailures();
+        }
+      } catch {
+        /* storage unavailable */
+      }
+      resetApiCaches();
+      setUser(currentUser);
+      setLoading(false);
     });
+    return unsubscribe;
   }, []);
-  //User LogOut
-  const LogoutFirebase = () => {
+
+  const handleRegistationFireBase = useCallback((email, password) => {
     setLoading(true);
-    signOut(auth)
-      .then(() => {
-        localStorage.removeItem("access_token");
-        setUser(null);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
-  const authInfo = {
-    user,
-    loading,
-    handleUpdateUser,
-    handleGLogin,
-    handleRegistationFireBase,
-    handleResetPassword,
-    LogInFirebaseUser,
-    LogoutFirebase,
-  };
-  //
-  return (
-    <AuthContext.Provider value={authInfo}>{children}</AuthContext.Provider>
+    return createUserWithEmailAndPassword(auth, email, password).finally(() => setLoading(false));
+  }, []);
+
+  const handleUpdateUser = useCallback(async (name, photoUrl) => {
+    await updateProfile(auth.currentUser, { displayName: name, photoURL: photoUrl });
+    // Refresh the server session so the new name is stored.
+    await exchangeFirebaseToken({ forceRefresh: true }).catch(() => {});
+    setUser({ ...auth.currentUser });
+  }, []);
+
+  const handleGLogin = useCallback(() => signInWithPopup(auth, googleProvider), []);
+
+  const handleResetPassword = useCallback((email) => sendPasswordResetEmail(auth, email), []);
+
+  const LogInFirebaseUser = useCallback(
+    (email, password) => signInWithEmailAndPassword(auth, email, password),
+    [],
   );
+
+  const LogoutFirebase = useCallback(async () => {
+    await signOut(auth);
+    setAccessToken(null);
+    resetApiCaches();
+    setUser(null);
+  }, []);
+
+  const authInfo = useMemo(
+    () => ({
+      user,
+      loading,
+      sessionError,
+      handleUpdateUser,
+      handleGLogin,
+      handleRegistationFireBase,
+      handleResetPassword,
+      LogInFirebaseUser,
+      LogoutFirebase,
+    }),
+    [user, loading, sessionError, handleUpdateUser, handleGLogin, handleRegistationFireBase, handleResetPassword, LogInFirebaseUser, LogoutFirebase],
+  );
+
+  return <AuthContext.Provider value={authInfo}>{children}</AuthContext.Provider>;
 };
 
 export default AuthProvider;
