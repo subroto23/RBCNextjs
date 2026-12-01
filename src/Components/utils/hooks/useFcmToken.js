@@ -1,8 +1,10 @@
 "use client";
+import { FIREBASE_VAPID_KEY } from "@/config/site";
 import { useEffect, useState } from "react";
 import { getMessaging, getToken } from "firebase/messaging";
 import firebaseApp from "../firebase/firebase";
 import axios from "axios";
+import { API_URL } from "@/lib/apiUrl";
 import * as React from "react";
 import { AuthContext } from "@/Components/AuthProvider/AuthProvider";
 
@@ -27,14 +29,13 @@ const UseFcmToken = () => {
           // Check if permission is granted before retrieving the token
           if (permission === "granted") {
             await getToken(messaging, {
-              vapidKey:
-                "BHU9I07_5Qg1Sux6w9Bw-xYGIv1r4rF2FZ46ml1JX4-knnNfxp9ldJr2AythZ1aF4WBGDQwz9QaEoXmuwtl5Ruk",
+              vapidKey: FIREBASE_VAPID_KEY,
             })
               .then(async (res) => {
                 if (res) {
                   // Use the token as needed
                   await axios.post(
-                    "https://rbc-server.vercel.app/api/v1/notification",
+                    `${API_URL}/api/v1/notification`,
                     {
                       token: res,
                       email: user?.email,

@@ -1,91 +1,77 @@
-// import { Inter } from "next/font/google";
-// import "./globals.css";
-// import ProviderRedux from "@/redux/ProviderRedux";
-// import AuthProvider from "@/Components/AuthProvider/AuthProvider";
-// import Marque from "@/Components/Shared/Marque/Marque";
-// const inter = Inter({ subsets: ["latin"] });
-
-// export const metadata = {
-//   title: "রূপসী বাংলা ক্লাব || একটি সামাজিক উন্নায়নমূলক ক্লাব",
-//   description:
-//     "ফরিদপুর জেলার বোয়ালমারী উপজেলার কাদিরদী দাসপাড়া গ্রাম সম্পর্কিত তথ্য সমৃদ্ধ সাইট",
-// };
-
-// export default function RootLayout({ children }) {
-//   return (
-//     <html lang="en">
-//       <head>
-//         <link
-//           rel="icon"
-//           href="https://i.ibb.co/Chvqw18/RBC-Logo.jpg"
-//           sizes="any"
-//         />
-//       </head>
-//       <body className={inter.className}>
-//         <AuthProvider>
-//           <ProviderRedux>
-//             <div className="min-h-screen">{children}</div>
-//             <Marque />
-//           </ProviderRedux>
-//         </AuthProvider>
-//       </body>
-//     </html>
-//   );
-// }
-
 import { Inter } from "next/font/google";
+import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import ProviderRedux from "@/redux/ProviderRedux";
 import AuthProvider from "@/Components/AuthProvider/AuthProvider";
 import Marque from "@/Components/Shared/Marque/Marque";
-import Script from "next/script";
+import { SITE } from "@/config/site";
+import ThemeProvider, { themeInitScript } from "@/Components/Theme/ThemeProvider";
 
-const inter = Inter({ subsets: ["latin"] });
+// Kalpurush for Bangla text (self-hosted, preloaded). It ships one weight;
+// the browser synthesises bold for headings.
+const bangla = localFont({
+  src: "./fonts/Kalpurush.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-bangla",
+  fallback: ["Noto Sans Bengali", "system-ui", "sans-serif"],
+});
+const latin = Inter({ subsets: ["latin"], display: "swap", variable: "--font-latin" });
 
 export const metadata = {
-  title: "রূপসী বাংলা ক্লাব || একটি সামাজিক উন্নায়নমূলক ক্লাব",
-  description:
-    "ফরিদপুর জেলার বোয়ালমারী উপজেলার কাদিরদী দাসপাড়া গ্রাম সম্পর্কিত তথ্য সমৃদ্ধ সাইট",
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  keywords: SITE.keywords,
+  applicationName: SITE.name,
+  icons: { icon: SITE.icon },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+    url: SITE.url,
+    locale: SITE.locale,
+    images: [{ url: SITE.ogImage }],
+  },
+  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description, images: [SITE.ogImage] },
+  robots: { index: true, follow: true },
 };
 
-const GA_TRACKING_ID = "G-9XTJBR9PPG"; // Replace with your actual Google Analytics ID
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#3b2fc9" },
+    { media: "(prefers-color-scheme: dark)", color: "#14131f" },
+  ],
+};
+
+const GA_TRACKING_ID = SITE.gaId;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="bn" data-theme="rbc" suppressHydrationWarning className={`${bangla.variable} ${latin.variable}`}>
       <head>
-        <link
-          rel="icon"
-          href="https://i.ibb.co/Chvqw18/RBC-Logo.jpg"
-          sizes="any"
-        />
-        {/* Google Analytics */}
-        <Script
-          strategy="afterInteractive"
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
-        />
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA_TRACKING_ID}', {
-                page_path: window.location.pathname,
-              });
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className={inter.className}>
-        <AuthProvider>
-          <ProviderRedux>
-            <div className="min-h-screen">{children}</div>
-            <Marque />
-          </ProviderRedux>
-        </AuthProvider>
+      <body className="font-sans">
+        <ThemeProvider>
+          <AuthProvider>
+            <ProviderRedux>
+              <div className="min-h-screen">{children}</div>
+              <Marque />
+            </ProviderRedux>
+          </AuthProvider>
+        </ThemeProvider>
+        {GA_TRACKING_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`} strategy="lazyOnload" />
+            <Script id="google-analytics" strategy="lazyOnload">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_TRACKING_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

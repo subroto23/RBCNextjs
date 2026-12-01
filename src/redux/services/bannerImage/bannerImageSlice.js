@@ -1,10 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
 export const bannerImageApi = createApi({
   reducerPath: "bannerImageApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://rbc-server.vercel.app/api/v1",
-  }),
+  tagTypes: ["banners"],
+  baseQuery: apiBaseQuery("/api/v1"),
   endpoints: (builder) => ({
     getAllBaners: builder.query({
       query: () => "/banners",
@@ -16,9 +16,6 @@ export const bannerImageApi = createApi({
         url: "/create-banner",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["banners"],
     }),
@@ -27,9 +24,6 @@ export const bannerImageApi = createApi({
       query: (id) => ({
         url: `/banners/delete/${id}`,
         method: "DELETE",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["banners"],
     }),

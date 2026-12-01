@@ -1,23 +1,18 @@
-import DataFetching from "../lib/TimeBasedDataFetching";
-import Post from "./Post";
+import { NewsCard } from "../site/News";
+import { getNews } from "@/lib/siteData";
 
-export const Posts = async () => {
-  const resData = await DataFetching(
-    "https://rbc-server.vercel.app/api/news/view"
-  );
-  const postsDatas = resData?.payload?.allNews;
+/** Grid of news cards. `exclude` hides one post (e.g. the one being read). */
+export const Posts = async ({ limit, exclude } = {}) => {
+  const all = await getNews();
+  const list = all.filter((p) => p._id !== exclude).slice(0, limit || undefined);
+  if (!list.length) {
+    return <p className="widget py-10 text-center text-muted">কোনো সংবাদ পাওয়া যায়নি।</p>;
+  }
   return (
-    <div className="max-w-6xl mx-auto md:my-16">
-      <h1
-        data-aos="zoom-in"
-        className="text-xl mb-8 text-primary font-extrabold md:block hidden"
-      >
-      </h1>
-      <div className="grid md:grid-cols-3 gap-4 grid-cols-1">
-        {postsDatas?.map((post) => {
-          return <Post key={post._id} postData={post} />;
-        })}
-      </div>
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {list.map((post) => (
+        <NewsCard key={post._id} post={post} />
+      ))}
     </div>
   );
 };

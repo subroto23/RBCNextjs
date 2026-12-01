@@ -1,19 +1,15 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
-// https://rbc-server.vercel.app
 export const eventApi = createApi({
   reducerPath: "eventApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://rbc-server.vercel.app",
-  }),
+  tagTypes: ["events"],
+  baseQuery: apiBaseQuery(""),
   endpoints: (builder) => ({
     getUserEvents: builder.query({
       query: () => ({
         url: "/events/user/event",
         method: "GET",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       providesTags: ["events"],
     }),
@@ -23,9 +19,6 @@ export const eventApi = createApi({
         url: "/events/create",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["events"],
     }),
@@ -34,9 +27,6 @@ export const eventApi = createApi({
       query: (id) => ({
         url: `/events/delete/${id}`,
         method: "DELETE",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["events"],
     }),

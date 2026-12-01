@@ -1,20 +1,16 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
-// https://rbc-server.vercel.app
 export const sendEmailApi = createApi({
   reducerPath: "sendEmailApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://rbc-server.vercel.app/api/v1/sms",
-  }),
+  tagTypes: ["smsSendEvents"],
+  baseQuery: apiBaseQuery("/api/v1/sms"),
   endpoints: (builder) => ({
     postEventsSms: builder.mutation({
       query: (payload) => ({
         url: "/events",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["smsSendEvents"],
     }),
@@ -24,9 +20,6 @@ export const sendEmailApi = createApi({
         url: "/events/auto",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["smsSendEvents"],
     }),
@@ -36,9 +29,6 @@ export const sendEmailApi = createApi({
         url: "/month-cada/due",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["smsSendEvents"],
     }),
@@ -49,9 +39,6 @@ export const sendEmailApi = createApi({
         url: "/month-cada/auto",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["smsSendEvents"],
     }),

@@ -93,7 +93,7 @@ const GoogleMeetPage = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-6 md:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-10">
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 lg:gap-10">
 
@@ -101,12 +101,12 @@ const GoogleMeetPage = () => {
         <div className="bg-white shadow-2xl rounded-3xl border p-4 sm:p-6 md:p-8">
 
           <div className="flex items-center gap-3 mb-8">
-            <div className="bg-blue-600 text-white p-3 rounded-2xl">
+            <div className="bg-[rgb(var(--brand))] text-white p-3 rounded-2xl">
               <FaGoogle className="text-2xl" />
             </div>
 
             <div>
-              <h1 className="text-xl md:text-3xl font-bold">
+              <h1 className="card-title">
                 গুগোল মিটিং সংযোগ করুন
               </h1>
 
@@ -132,7 +132,7 @@ const GoogleMeetPage = () => {
                 required
                 onChange={handleChange}
                 placeholder="মিটিংয়ের টাইটেল লিখুন"
-                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
               />
             </div>
 
@@ -148,7 +148,7 @@ const GoogleMeetPage = () => {
                 required
                 onChange={handleChange}
                 placeholder="https://meet.google.com/"
-                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
               />
             </div>
 
@@ -163,7 +163,7 @@ const GoogleMeetPage = () => {
                 name="password"
                 onChange={handleChange}
                 placeholder="পাসওয়ার্ড লিখুন"
-                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
               />
             </div>
 
@@ -178,7 +178,7 @@ const GoogleMeetPage = () => {
                 name="meetingDate"
                 required
                 onChange={handleChange}
-                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
               />
             </div>
 
@@ -194,7 +194,7 @@ const GoogleMeetPage = () => {
                 required
                 onChange={handleChange}
                 placeholder="10:00 PM"
-                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
               />
             </div>
 
@@ -202,7 +202,7 @@ const GoogleMeetPage = () => {
             <button
               type="submit"
               disabled={addLoading}
-              className="w-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold py-4 rounded-2xl hover:scale-[1.01] duration-300"
+              className="w-full bg-gradient-to-r from-[#2a2185] to-[#5a3fd6] text-white font-bold py-4 rounded-2xl hover:scale-[1.01] duration-300"
             >
               {addLoading
                 ? "সংযোজন হচ্ছে..."
@@ -215,17 +215,17 @@ const GoogleMeetPage = () => {
         <div className="bg-white shadow-2xl rounded-3xl overflow-hidden border">
 
           {/* Header */}
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-5 md:p-7 text-white">
+          <div className="bg-gradient-to-r from-[#2a2185] to-[#5a3fd6] p-5 md:p-7 text-white">
 
             <div className="flex items-center gap-3">
               <FaGoogle className="text-3xl" />
 
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold">
+                <h1 className="page-title">
                   মিটিং প্রিভিউ
                 </h1>
 
-                <p className="text-sm text-gray-100 mt-1">
+                <p className="text-sm text-white/90 mt-1">
                   লাইভ প্রিভিউ দেখুন
                 </p>
               </div>
@@ -237,7 +237,7 @@ const GoogleMeetPage = () => {
 
             {/* Title */}
             <div className="bg-gray-100 rounded-2xl p-5">
-              <h2 className="text-xl md:text-2xl font-bold text-center break-words">
+              <h2 className="card-title text-center break-words">
                 {previewData?.title ||
                   meetData?.title ||
                   "মিটিং টাইটেল"}
@@ -248,7 +248,7 @@ const GoogleMeetPage = () => {
             <div className="border rounded-2xl p-4 bg-slate-50">
 
               <div className="flex items-center gap-2 mb-3">
-                <FaLink className="text-blue-600" />
+                <FaLink className="text-[rgb(var(--brand))]" />
 
                 <h3 className="font-bold">
                   মিটিং লিংক
@@ -266,7 +266,7 @@ const GoogleMeetPage = () => {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl flex items-center justify-center gap-2 duration-300"
+                  className="bg-[rgb(var(--brand))] hover:bg-[rgb(var(--brand)/0.9)] text-white px-5 py-3 rounded-xl flex items-center justify-center gap-2 duration-300"
                 >
                   <FaCopy />
                   কপি
@@ -278,9 +278,9 @@ const GoogleMeetPage = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
               {/* Date */}
-              <div className="border rounded-2xl p-5 flex items-center gap-4 bg-blue-50">
+              <div className="border rounded-2xl p-5 flex items-center gap-4 bg-[rgb(var(--brand)/0.06)]">
 
-                <div className="bg-blue-600 text-white p-4 rounded-full">
+                <div className="bg-[rgb(var(--brand))] text-white p-4 rounded-full">
                   <FaCalendarAlt />
                 </div>
 
@@ -289,7 +289,7 @@ const GoogleMeetPage = () => {
                     মিটিং তারিখ
                   </p>
 
-                  <h3 className="font-bold text-lg break-words">
+                  <h3 className="card-title break-words">
                     {previewData?.meetingDate ||
                       meetData?.meetingDate ||
                       "তারিখ"}
@@ -309,7 +309,7 @@ const GoogleMeetPage = () => {
                     মিটিং সময়
                   </p>
 
-                  <h3 className="font-bold text-lg break-words">
+                  <h3 className="card-title break-words">
                     {previewData?.meetingTime ||
                       meetData?.meetingTime ||
                       "সময়"}
@@ -332,7 +332,7 @@ const GoogleMeetPage = () => {
                     পাসওয়ার্ড
                   </p>
 
-                  <h3 className="font-bold text-lg break-all">
+                  <h3 className="card-title break-all">
                     {previewData?.password ||
                       meetData?.password}
                   </h3>
@@ -349,7 +349,7 @@ const GoogleMeetPage = () => {
                   "#"
                 }
                 target="_blank"
-                className="w-full block text-center bg-gradient-to-r from-blue-600 to-indigo-700 hover:scale-[1.01] duration-300 text-white font-bold py-4 rounded-2xl text-lg shadow-lg"
+                className="w-full block text-center bg-gradient-to-r from-[#2a2185] to-[#5a3fd6] hover:scale-[1.01] duration-300 text-white font-bold py-4 rounded-2xl text-lg shadow-lg"
               >
                 মিটিং এ যোগ দিন
               </Link>

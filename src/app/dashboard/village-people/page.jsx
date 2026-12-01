@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useRef, useEffect } from "react";
 
-import Image from "next/image";
+import Image from "@/Components/ui/SmartImage";
 
 import Swal from "sweetalert2";
 
@@ -41,7 +41,7 @@ import {
   useAddSpouseMutation,
   useAddChildMutation,
 } from "@/redux/services/villagePeople/villagePeople";
-import isRbc from "@/middleware/isRbc";
+import isAdmin from "@/middleware/isAdmin";
 
 const defaultForm = {
   name: "",
@@ -132,7 +132,7 @@ const SearchableSelect = ({
       
       <div
         onClick={() => !disabled && setIsOpen(!isOpen)}
-        className={`w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500 bg-white cursor-pointer flex items-center justify-between ${
+        className={`w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))] bg-white cursor-pointer flex items-center justify-between ${
           disabled ? "bg-gray-100 cursor-not-allowed" : ""
         }`}
       >
@@ -171,7 +171,7 @@ const SearchableSelect = ({
                 placeholder="সার্চ করুন..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 border rounded-xl outline-none focus:border-blue-500 text-sm"
+                className="w-full pl-9 pr-3 py-2 border rounded-xl outline-none focus:border-[rgb(var(--brand))] text-sm"
                 onClick={(e) => e.stopPropagation()}
               />
             </div>
@@ -183,8 +183,8 @@ const SearchableSelect = ({
                 <div
                   key={option._id}
                   onClick={() => handleSelect(option)}
-                  className={`px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors flex items-center justify-between ${
-                    value === option._id ? "bg-blue-50 text-blue-600" : ""
+                  className={`px-4 py-3 hover:bg-[rgb(var(--brand)/0.06)] cursor-pointer transition-colors flex items-center justify-between ${
+                    value === option._id ? "bg-[rgb(var(--brand)/0.06)] text-[rgb(var(--brand))]" : ""
                   }`}
                 >
                   <div>
@@ -192,7 +192,7 @@ const SearchableSelect = ({
                     <p className="text-xs text-gray-500">{option.gender}</p>
                   </div>
                   {value === option._id && (
-                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                    <div className="w-2 h-2 bg-[rgb(var(--brand))] rounded-full"></div>
                   )}
                 </div>
               ))
@@ -231,7 +231,7 @@ const VillagePeoples = () => {
   // STATE
   // ======================================================
 
-  const peoples = data?.data || [];
+  const peoples = useMemo(() => data?.data || [], [data]);
 
   const [search, setSearch] = useState("");
 
@@ -480,8 +480,8 @@ const VillagePeoples = () => {
   // ======================================================
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 py-6 md:py-10 px-3">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <div className="page-shell">
+      <div className="space-y-8">
         {/* ====================================================== */}
         {/* HEADER */}
         {/* ====================================================== */}
@@ -489,11 +489,11 @@ const VillagePeoples = () => {
         <div className="bg-white rounded-3xl shadow-2xl border p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
             <div className="flex items-center gap-4">
-              <div className="bg-blue-600 text-white p-5 rounded-3xl">
+              <div className="bg-[rgb(var(--brand))] text-white p-5 rounded-3xl">
                 <FaUsers className="text-4xl" />
               </div>
               <div>
-                <h1 className="text-3xl md:text-5xl font-black">
+                <h1 className="page-title">
                   আমাদের গ্রামবাসী
                 </h1>
                 <p className="text-gray-500 mt-2">
@@ -509,7 +509,7 @@ const VillagePeoples = () => {
                 placeholder="নাম দিয়ে সার্চ করুন"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full border rounded-2xl pl-12 pr-4 py-3 outline-none focus:border-blue-500 bg-gray-50"
+                className="w-full border rounded-2xl pl-12 pr-4 py-3 outline-none focus:border-[rgb(var(--brand))] bg-gray-50"
               />
             </div>
           </div>
@@ -531,11 +531,11 @@ const VillagePeoples = () => {
 
             <div className="bg-white rounded-3xl shadow-2xl border p-5 md:p-7">
               <div className="flex items-center gap-3 mb-6">
-                <div className="bg-indigo-600 text-white p-4 rounded-2xl">
+                <div className="bg-[rgb(var(--brand))] text-white p-4 rounded-2xl">
                   <FaPlus className="text-2xl" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold">
+                  <h2 className="section-heading">
                     {editId ? "তথ্য আপডেট করুন" : "নতুন ব্যক্তি যোগ করুন"}
                   </h2>
                   <p className="text-gray-500 text-sm">সকল তথ্য যোগ করা যাবে</p>
@@ -554,7 +554,7 @@ const VillagePeoples = () => {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
                   />
                 </div>
 
@@ -567,7 +567,7 @@ const VillagePeoples = () => {
                     name="gender"
                     value={formData.gender}
                     onChange={handleChange}
-                    className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
                   >
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -674,7 +674,7 @@ const VillagePeoples = () => {
                     name="dateOfBirth"
                     value={formData.dateOfBirth}
                     onChange={handleChange}
-                    className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
                   />
                 </div>
 
@@ -686,7 +686,7 @@ const VillagePeoples = () => {
                     name="dateOfDeath"
                     value={formData.dateOfDeath}
                     onChange={handleChange}
-                    className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full border rounded-2xl px-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
                   />
                 </div>
 
@@ -694,7 +694,7 @@ const VillagePeoples = () => {
                 <button
                   type="submit"
                   disabled={createLoading || updateLoading}
-                  className="w-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-4 rounded-2xl font-bold text-lg hover:scale-[1.01] duration-300 flex items-center justify-center gap-3"
+                  className="w-full bg-gradient-to-r from-[#2a2185] to-[#5a3fd6] text-white py-4 rounded-2xl font-bold text-lg hover:scale-[1.01] duration-300 flex items-center justify-center gap-3"
                 >
                   <FaSave />
                   {editId ? "আপডেট করুন" : "সংরক্ষণ করুন"}
@@ -711,7 +711,7 @@ const VillagePeoples = () => {
                 <div className="bg-pink-600 text-white p-4 rounded-2xl">
                   <FaHeart />
                 </div>
-                <h2 className="text-2xl font-bold">স্পাউস যুক্ত করুন</h2>
+                <h2 className="section-heading">স্পাউস যুক্ত করুন</h2>
               </div>
 
               <form onSubmit={handleAddSpouse} className="space-y-4">
@@ -749,7 +749,7 @@ const VillagePeoples = () => {
                 <div className="bg-green-600 text-white p-4 rounded-2xl">
                   <FaChild />
                 </div>
-                <h2 className="text-2xl font-bold">সন্তান যুক্ত করুন</h2>
+                <h2 className="section-heading">সন্তান যুক্ত করুন</h2>
               </div>
 
               <form onSubmit={handleAddChild} className="space-y-4">
@@ -788,7 +788,7 @@ const VillagePeoples = () => {
                   className="bg-white rounded-3xl shadow-xl border overflow-hidden hover:shadow-2xl transition-shadow duration-300"
                 >
                   {/* TOP */}
-                  <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 text-white">
+                  <div className="bg-gradient-to-r from-[#2a2185] to-[#5a3fd6] p-6 text-white">
                     <div className="flex items-center gap-4">
                       <div className="w-20 h-20 rounded-full overflow-hidden bg-white">
                         {person?.profileImage ? (
@@ -800,13 +800,13 @@ const VillagePeoples = () => {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-blue-700 text-4xl">
+                          <div className="w-full h-full flex items-center justify-center text-[rgb(var(--brand))] text-4xl">
                             <FaUser />
                           </div>
                         )}
                       </div>
                       <div>
-                        <h2 className="text-2xl font-black">{person.name}</h2>
+                        <h2 className="card-title">{person.name}</h2>
                         <div className="flex items-center gap-2 mt-2">
                           {person.gender === "Male" ? <FaMale /> : <FaFemale />}
                           <span>{person.gender}</span>
@@ -873,7 +873,7 @@ const VillagePeoples = () => {
                     <div className="grid grid-cols-2 gap-3 pt-4">
                       <button
                         onClick={() => handleEdit(person)}
-                        className="bg-blue-600 text-white py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors"
+                        className="bg-[rgb(var(--brand))] text-white py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-[rgb(var(--brand)/0.9)] transition-colors"
                       >
                         <FaEdit />
                         এডিট
@@ -932,11 +932,12 @@ const InputField = ({ icon, label, name, value, onChange }) => {
           name={name}
           value={value}
           onChange={onChange}
-          className="w-full border rounded-2xl pl-12 pr-4 py-3 outline-none focus:border-blue-500"
+          className="w-full border rounded-2xl pl-12 pr-4 py-3 outline-none focus:border-[rgb(var(--brand))]"
         />
       </div>
     </div>
   );
 };
 
-export default isRbc(VillagePeoples);
+// Personal data (phone, NID, blood group): admins only, as in the menu.
+export default isAdmin(VillagePeoples);

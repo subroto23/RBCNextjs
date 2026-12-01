@@ -1,11 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
-// https://rbc-server.vercel.app
 export const earnsApi = createApi({
   reducerPath: "earnsApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://rbc-server.vercel.app/api/v1/earns",
-  }),
+  tagTypes: ["Earns"],
+  baseQuery: apiBaseQuery("/api/v1/earns"),
   endpoints: (builder) => ({
     getAllEarns: builder.query({
       query: (payload) => `/?search=${payload}`,
@@ -22,9 +21,6 @@ export const earnsApi = createApi({
         url: "/create-earns",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["Earns"],
     }),
@@ -32,9 +28,6 @@ export const earnsApi = createApi({
       query: (id) => ({
         url: `/${id}`,
         method: "DELETE",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["Earns"],
     }),
@@ -43,9 +36,6 @@ export const earnsApi = createApi({
         url: `/update`,
         method: "PATCH",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["Earns"],
     }),

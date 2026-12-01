@@ -1,17 +1,12 @@
-import {
-  createApi,
-  fetchBaseQuery,
-} from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
 export const villagePeople =
   createApi({
     reducerPath:
       "villagePeople",
 
-    baseQuery: fetchBaseQuery({
-      baseUrl:
-        "https://rbc-server.vercel.app/api/v1/village-people",
-    }),
+    baseQuery: apiBaseQuery("/api/v1/village-people"),
 
     tagTypes: [
       "villagePeople",
@@ -76,12 +71,6 @@ export const villagePeople =
             method: "POST",
 
             body: payload,
-
-            headers: {
-              authorization: `Bearer ${localStorage.getItem(
-                "access_token"
-              )}`,
-            },
           }),
 
           invalidatesTags: [
@@ -104,12 +93,6 @@ export const villagePeople =
             method: "PUT",
 
             body: data,
-
-            headers: {
-              authorization: `Bearer ${localStorage.getItem(
-                "access_token"
-              )}`,
-            },
           }),
 
           invalidatesTags: [
@@ -127,12 +110,6 @@ export const villagePeople =
             url: `/${id}`,
 
             method: "DELETE",
-
-            headers: {
-              authorization: `Bearer ${localStorage.getItem(
-                "access_token"
-              )}`,
-            },
           }),
 
           invalidatesTags: [
@@ -157,12 +134,6 @@ export const villagePeople =
             body: {
               spouseId,
             },
-
-            headers: {
-              authorization: `Bearer ${localStorage.getItem(
-                "access_token"
-              )}`,
-            },
           }),
 
           invalidatesTags: [
@@ -186,12 +157,6 @@ export const villagePeople =
 
             body: {
               childId,
-            },
-
-            headers: {
-              authorization: `Bearer ${localStorage.getItem(
-                "access_token"
-              )}`,
             },
           }),
 

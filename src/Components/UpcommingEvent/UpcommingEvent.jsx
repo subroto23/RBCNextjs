@@ -1,139 +1,104 @@
-"use client";
-import moment from "moment";
-import {
-  Paper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from "@mui/material";
-import DataFetching from "../lib/TimeBasedDataFetching";
-import { useGetAllUpcommingQuery } from "@/redux/services/upcomming/UpcommingApi";
-import LoadingSpenieer from "../LoadingSpeiner/Loading";
+import Link from "next/link";
 import Navbar from "../Shared/Navbar/Navbar";
 import Footer from "../Shared/Footer/Footer";
-import DateTimeHtml from "../Shared/TopDateTime/TodayDateTime";
+import Icon from "../Icon/Icon";
+import { bnNum, dayParts, daysUntil, getUpcomingEvents } from "@/lib/siteData";
 
-const UpcommingEvent = () => {
-  // const res = await DataFetching("https://rbc-server.vercel.app/events");
-  const { data: res, isLoading } = useGetAllUpcommingQuery();
-  if (isLoading) {
-    return <LoadingSpenieer />;
-  }
-  const currentDate = moment().format("YYYY-MM-DD");
-  const EventsDateArrs = res?.payload?.event;
-  const filtedDate = EventsDateArrs?.filter(
-    (data) =>
-      data?.date?.slice(0, 7) >= currentDate?.slice(0, 7) &&
-      data?.date >= currentDate
+const whenLabel = (days) => (days <= 0 ? "আজ" : days === 1 ? "আগামীকাল" : `${bnNum(days)} দিন পর`);
+
+const DateTile = ({ date, big = false }) => {
+  const d = dayParts(date);
+  return (
+    <span className={`grid shrink-0 place-items-center rounded-2xl text-center leading-tight ${big ? "h-24 w-24 bg-white/15 text-white ring-1 ring-white/25" : "h-16 w-16 bg-[rgb(var(--brand)/0.1)] text-[rgb(var(--brand))]"}`}>
+      <span>
+        <span className={`block font-bold ${big ? "text-4xl" : "text-2xl"}`}>{d.day}</span>
+        <span className={`block ${big ? "text-sm" : "text-xs"}`}>{d.month}</span>
+      </span>
+    </span>
   );
-  const sortingEvents = filtedDate?.sort((a, b) => {
-    return new Date(a.date) - new Date(b.date);
+};
+
+/** Upcoming festivals: the next one featured, the rest grouped by month. */
+const UpcommingEvent = async () => {
+  const events = await getUpcomingEvents();
+  const [next, ...rest] = events;
+
+  const groups = [];
+  rest.forEach((e) => {
+    const key = String(e.date).slice(0, 7);
+    let g = groups.find((x) => x.key === key);
+    if (!g) groups.push((g = { key, label: `${dayParts(e.date).monthLong} ${dayParts(e.date).year}`, items: [] }));
+    g.items.push(e);
   });
+
   return (
     <>
-      <DateTimeHtml />
       <Navbar />
-      <div className="max-w-6xl mx-auto">
-        <div>
-          <h1 className="text-gredent py-3  rounded-full">উৎসবের তালিকা</h1>
+      <section className="site-footer text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 md:py-14">
+          <h1 className="page-title">উৎসবের তালিকা</h1>
+          <p className="mt-2 text-white/75">এই বছরের আসন্ন সকল উৎসব ও অনুষ্ঠান এক নজরে — মোট {bnNum(events.length)}টি</p>
+
+          {next && (
+            <div className="mt-8 flex flex-col gap-5 rounded-3xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur sm:flex-row sm:items-center md:p-6">
+              <DateTile date={next.date} big />
+              <div className="min-w-0 flex-1">
+                <span className="rounded-full bg-[#f2b134] px-3 py-1 text-xs font-bold text-[#3a2304]">পরবর্তী উৎসব</span>
+                <p className="mt-3 text-2xl font-bold md:text-3xl">{next.title}</p>
+                {next.subtitle && <p className="mt-1 text-white/75">{next.subtitle}</p>}
+              </div>
+              <div className="rounded-2xl bg-white px-6 py-4 text-center text-[#2a2185]">
+                {daysUntil(next.date) <= 0 ? (
+                  <p className="text-2xl font-bold">আজ</p>
+                ) : (
+                  <>
+                    <p className="text-4xl font-bold leading-none">{bnNum(daysUntil(next.date))}</p>
+                    <p className="mt-1 text-sm font-semibold">দিন বাকি</p>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
         </div>
-        <Paper
-          sx={{ width: "100%", overflow: "hidden" }}
-          className="mt-1 min-h-screen"
-        >
-          <TableContainer sx={{ minHeight: "100vh" }}>
-            <Table stickyHeader aria-label="sticky table">
-              <TableHead>
-                <TableRow>
-                  <TableCell
-                    style={{
-                      backgroundColor: "#191970",
-                      color: "#FFF",
-                      fontWeight: 600,
-                      fontSize: "18px",
-                    }}
-                    align="center"
-                  >
-                    উৎসব
-                  </TableCell>
-                  <TableCell
-                    style={{
-                      backgroundColor: "#191970",
-                      color: "#FFF",
-                      fontWeight: 600,
-                      fontSize: "18px",
-                    }}
-                    align="center"
-                  >
-                    বিবারণ
-                  </TableCell>
-                  <TableCell
-                    style={{
-                      backgroundColor: "#191970",
-                      color: "#FFF",
-                      fontWeight: 600,
-                      fontSize: "18px",
-                    }}
-                    align="center"
-                  >
-                    তারিখ
-                  </TableCell>
-                  <TableCell
-                    style={{
-                      backgroundColor: "#191970",
-                      color: "#FFF",
-                      fontWeight: 600,
-                      fontSize: "18px",
-                    }}
-                    align="center"
-                  >
-                    দিন পর
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {sortingEvents?.map((data) => {
-                  const { _id, title, subtitle, about, date } = data;
-                  const oneDay = 24 * 60 * 60 * 1000; // hours*minutes*seconds*milliseconds
-                  const firstDate = new Date(
-                    currentDate.slice(0, 10).split(",")
-                  );
-                  const secondDate = new Date(date.split(","));
-                  let diffDays = Math.round(
-                    Math.abs((firstDate - secondDate) / oneDay)
-                  );
-                  if (diffDays == 0) {
-                    diffDays = "আজ";
-                  } else if (diffDays == 1) {
-                    diffDays = "আগামীকাল";
-                  }
-                  const newDate = date.split("-").reverse().join("-");
-                  return (
-                    <TableRow key={_id} hover role="checkbox" tabIndex={-1}>
-                      <TableCell align="center">{title}</TableCell>
-                      <TableCell align="center">
-                        {subtitle.slice(0, 30)}
-                      </TableCell>
-                      <TableCell align="center">{newDate}</TableCell>
-                      <TableCell align="center">
-                        <Typography className="bg-blue-500 text-white py-4 font-bold">
-                          {typeof diffDays === "string"
-                            ? diffDays
-                            : diffDays - 1}
-                        </Typography>
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </Paper>
-      </div>
+      </section>
+
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+        {!events.length ? (
+          <div className="widget py-16 text-center">
+            <p className="text-4xl">🪔</p>
+            <p className="mt-3 font-semibold">আসন্ন কোনো উৎসব পাওয়া যায়নি</p>
+            <p className="mt-1 text-sm text-muted">নতুন উৎসব যুক্ত হলে এখানে দেখা যাবে।</p>
+          </div>
+        ) : !groups.length ? null : (
+          <div className="space-y-10">
+            {groups.map((g) => (
+              <section key={g.key}>
+                <h2 className="section-heading mb-4 flex items-center gap-3">
+                  <Icon name="calendar" size={18} className="text-[rgb(var(--brand))]" />
+                  {g.label}
+                  <span className="h-px flex-1 bg-[rgb(var(--line))]" />
+                  <span className="chip chip-muted">{bnNum(g.items.length)}টি</span>
+                </h2>
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {g.items.map((e, i) => {
+                    const days = daysUntil(e.date);
+                    return (
+                      <li key={e._id || `${e.date}-${i}`} className="news-card flex items-center gap-4 p-4">
+                        <DateTile date={e.date} />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate font-bold">{e.title}</p>
+                          {e.subtitle && <p className="mt-0.5 truncate text-sm text-muted">{e.subtitle}</p>}
+                          <span className={`chip mt-2 ${days <= 7 ? "chip-accent" : "chip-muted"}`}>{whenLabel(days)}</span>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+      </main>
       <Footer />
     </>
   );

@@ -1,12 +1,14 @@
+import { SITE, siteUrl } from "@/config/site";
 import PujaCada from "@/Components/PujaCada/PujaCada";
 import Footer from "@/Components/Shared/Footer/Footer";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
-import DateTimeHtml from "@/Components/Shared/TopDateTime/TodayDateTime";
+import { API_URL } from "@/lib/apiUrl";
 
 export async function generateMetadata() {
-  const res = await fetch("https://rbc-server.vercel.app/title/heading");
-  const data = await res.json();
-  const title = data?.payload[0]?.title || "পূজার প্রণামীর তালিকা";
+  const data = await fetch(`${API_URL}/title/heading`, { next: { revalidate: 300 } })
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
+  const title = data?.payload?.[0]?.title || "পূজার প্রণামীর তালিকা";
   const details =
     "পূজার প্রণামীর ধার্য্যকৃত অর্থ এবং পরিশোধের অর্থের পরিমাণ দেখুন";
   return {
@@ -15,8 +17,8 @@ export async function generateMetadata() {
     openGraph: {
       title: title,
       description: details,
-      url: "https://rupashi-bangla-club.vercel.app",
-      siteName: "rendom Image",
+      url: siteUrl("/pujacada"),
+      siteName: SITE.name,
       images: [
         {
           url: "https://i.postimg.cc/htqKY736/Beige-Simple-Summer-Bucket-List-Flyer.png",
@@ -40,7 +42,6 @@ export async function generateMetadata() {
 const page = () => {
   return (
     <div>
-      <DateTimeHtml />
       <Navbar />
       <PujaCada />
       <Footer />

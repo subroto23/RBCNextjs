@@ -1,11 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiBaseQuery } from "@/redux/baseQuery";
 
-// https://rbc-server.vercel.app
 export const postApi = createApi({
   reducerPath: "postApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://rbc-server.vercel.app",
-  }),
+  tagTypes: ["Post"],
+  baseQuery: apiBaseQuery(""),
   endpoints: (builder) => ({
     getAllPosts: builder.query({
       query: (id) => `api/news/${id}`,
@@ -19,9 +18,6 @@ export const postApi = createApi({
       query: () => ({
         url: "/api/news/user/posts",
         method: "GET",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       providesTags: ["Post"],
     }),
@@ -31,9 +27,6 @@ export const postApi = createApi({
         url: "/api/news/create",
         method: "POST",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["Post"],
     }),
@@ -41,9 +34,6 @@ export const postApi = createApi({
       query: (id) => ({
         url: `/api/news/${id}`,
         method: "DELETE",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["Post"],
     }),
@@ -52,9 +42,6 @@ export const postApi = createApi({
         url: `/api/news/update/${payload.id}`,
         method: "PUT",
         body: payload,
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        },
       }),
       invalidatesTags: ["Post"],
     }),

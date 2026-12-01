@@ -1,11 +1,15 @@
 import SpandViewsTableClub from "@/Components/Table/SpendTableClub";
+import Navbar from "@/Components/Shared/Navbar/Navbar";
+import Footer from "@/Components/Shared/Footer/Footer";
 
-const page = () => {
-  return (
-    <div>
+const page = () => (
+  <>
+    <Navbar />
+    <main className="min-h-[60vh]">
       <SpandViewsTableClub />
-    </div>
-  );
-};
+    </main>
+    <Footer />
+  </>
+);
 
 export default page;
