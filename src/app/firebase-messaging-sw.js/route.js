@@ -1,4 +1,4 @@
-import { FIREBASE_CONFIG } from "@/config/site";
+import { FIREBASE_CONFIG, SITE } from "@/config/site";
 
 // Served at /firebase-messaging-sw.js. Generated so the service worker uses
 // the same Firebase config from .env as the rest of the app.
@@ -15,24 +15,32 @@ firebase.initializeApp(firebaseConfig);
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
-  console.log(
-    "[firebase-messaging-sw.js] Received background message ",
-    payload
+  const n = payload.notification || {};
+  const link = (payload.fcmOptions && payload.fcmOptions.link) || n.click_action || (payload.data && payload.data.link) || "__SITE__";
+  self.registration.showNotification(n.title || "রূপসী বাংলা ক্লাব", {
+    body: n.body || "",
+    icon: n.icon || "/icons/icon-192.png",
+    badge: "/icons/icon-192.png",
+    image: n.image || undefined,
+    data: { link },
+  });
+});
+
+// Tapping a notification opens the site (or focuses it if already open).
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = (event.notification.data && event.notification.data.link) || "__SITE__";
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const c of list) if (c.url.startsWith("__SITE__") && "focus" in c) return c.navigate(target).then((w) => (w || c).focus());
+      return clients.openWindow(target);
+    }),
   );
-  const notificationTitle = payload.notification.title;
-  const notificationOptions = {
-    body: payload.notification.body,
-    icon: payload.notification.icon || "./Logo.jpg",
-    image: payload.notification.image || "./Logo.jpg",
-    click_action:
-      payload.notification.click_action || "https://rbcweb.vercel.app",
-  };
-  self.registration.showNotification(notificationTitle, notificationOptions);
 });
 `;
 
 export function GET() {
-  return new Response(TEMPLATE.replace("__CONFIG__", JSON.stringify(FIREBASE_CONFIG)), {
+  return new Response(TEMPLATE.replace("__CONFIG__", JSON.stringify(FIREBASE_CONFIG)).replaceAll("__SITE__", SITE.url), {
     headers: {
       "Content-Type": "application/javascript; charset=utf-8",
       "Cache-Control": "public, max-age=0, must-revalidate",
