@@ -7,7 +7,7 @@ import PageHeader from "../ui/PageHeader";
 import PageSkeleton from "../ui/PageSkeleton";
 import EmptyState from "../ui/EmptyState";
 import Icon from "../Icon/Icon";
-import { confirmAction, notifyError, notifySuccess } from "../ui/feedback";
+import { notifyError } from "../ui/feedback";
 import { LetterPad, ScaledPage } from "./NoticeTool";
 import { Receipt } from "./PayslipTool";
 import { TZ, bn, downloadBlob, nodeToPng } from "./toolkit";
@@ -34,7 +34,7 @@ const Field = ({ label, children }) => (
 );
 
 /** Full record in a modal; notices and receipts are rebuilt from the saved text. */
-const DocumentView = ({ id, onClose, onDeleted }) => {
+const DocumentView = ({ id, onClose }) => {
   const [doc, setDoc] = useState(null);
   const [error, setError] = useState(null);
   const ref = useRef(null);
@@ -51,16 +51,6 @@ const DocumentView = ({ id, onClose, onDeleted }) => {
       downloadBlob(blob, `${doc.type}-${doc.number || doc._id}.png`);
     } catch (err) {
       notifyError(err, "ছবি তৈরি করা যায়নি");
-    }
-  };
-  const remove = async () => {
-    if (!(await confirmAction({ title: "ডকুমেন্টের রেকর্ড মুছবেন?", text: "শুধু সংরক্ষিত তথ্য মুছে যাবে।", confirmText: "হ্যাঁ, মুছুন" }))) return;
-    try {
-      await apiFetch(`/api/v1/documents/${id}`, { method: "DELETE" });
-      notifySuccess("মুছে ফেলা হয়েছে");
-      onDeleted();
-    } catch (err) {
-      notifyError(err);
     }
   };
 
@@ -136,10 +126,10 @@ const DocumentView = ({ id, onClose, onDeleted }) => {
           )}
         </div>
         {doc && (
-          <div className="flex flex-wrap justify-between gap-2 border-t border-[rgb(var(--line))] px-5 py-3">
-            <button type="button" onClick={remove} className="btn-soft !text-[rgb(var(--danger))]">
-              <Icon name="trash" size={16} /> রেকর্ড মুছুন
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgb(var(--line))] px-5 py-3">
+            <p className="flex items-center gap-1.5 text-xs text-muted">
+              <Icon name="shield" size={14} /> স্থায়ী রেকর্ড — এটি মুছে ফেলা যায় না
+            </p>
             {doc.type !== "report" && (
               <button type="button" onClick={again} className="btn-rbc">
                 <Icon name="download" size={16} /> আবার ডাউনলোড
@@ -245,7 +235,7 @@ const DocumentHistory = () => {
         </>
       )}
 
-      {open && createPortal(<DocumentView id={open} onClose={() => setOpen(null)} onDeleted={() => (setOpen(null), load())} />, document.body)}
+      {open && createPortal(<DocumentView id={open} onClose={() => setOpen(null)} />, document.body)}
     </div>
   );
 };

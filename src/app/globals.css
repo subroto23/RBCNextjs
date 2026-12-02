@@ -9,16 +9,22 @@
 :root {
   color-scheme: light;
   --ink: 28 27 46;
-  --muted: 98 96 122;
+  --muted: 84 82 106;
   --surface: 255 255 255;
   --surface-2: 245 244 251;
   --line: 228 226 240;
   --brand: 59 47 201;
+  --brand-solid: 59 47 201; /* fills behind white text */
+  --accent-solid: 194 65 12;
+  /* Darker text shades for small coloured labels on tinted chips (AA 4.5:1). */
+  --success-ink: 22 101 52;
+  --accent-ink: 154 52 18;
+  --danger-ink: 153 27 27;
   --brand-2: 104 64 230;
-  --accent: 232 116 44;
+  --accent: 194 65 12;   /* #c2410c */
   --gold: 242 177 52;
-  --success: 31 157 107;
-  --danger: 217 64 58;
+  --success: 21 128 61;  /* #15803d */
+  --danger: 185 28 28;   /* #b91c1c */
 
   --gray-50: 249 249 252;
   --gray-100: 243 243 248;
@@ -41,6 +47,11 @@
   --surface-2: 20 19 31;
   --line: 52 50 74;
   --brand: 139 130 255;
+  --brand-solid: 91 80 230; /* white text on it stays readable */
+  --accent-solid: 194 65 12;
+  --success-ink: 60 207 145;
+  --accent-ink: 243 147 80;
+  --danger-ink: 255 107 98;
   --brand-2: 170 132 255;
   --accent: 243 147 80;
   --gold: 245 195 90;
@@ -251,10 +262,10 @@ body {
 
   /* Chips / badges */
   .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold; }
-  .chip-success { color: rgb(var(--success)); background: rgb(var(--success) / 0.12); }
-  .chip-danger { color: rgb(var(--danger)); background: rgb(var(--danger) / 0.12); }
+  .chip-success { color: rgb(var(--success-ink)); background: rgb(var(--success) / 0.12); }
+  .chip-danger { color: rgb(var(--danger-ink)); background: rgb(var(--danger) / 0.12); }
   .chip-brand { color: rgb(var(--brand)); background: rgb(var(--brand) / 0.12); }
-  .chip-accent { color: rgb(var(--accent)); background: rgb(var(--accent) / 0.14); }
+  .chip-accent { color: rgb(var(--accent-ink)); background: rgb(var(--accent) / 0.14); }
   .chip-muted { color: rgb(var(--muted)); background: rgb(var(--ink) / 0.07); }
 
   /* Stat tile */
@@ -394,9 +405,27 @@ label {
 .rich-content .ql-indent-2 { padding-left: 4em; }
 
 /* SweetAlert follows the theme. */
-[data-theme="rbcdark"] .swal2-popup { background: rgb(var(--surface)); color: rgb(var(--ink)); }
-[data-theme="rbcdark"] .swal2-title, [data-theme="rbcdark"] .swal2-html-container { color: rgb(var(--ink)); }
-.swal2-styled.swal2-confirm { background: rgb(var(--brand)) !important; border-radius: 0.8rem !important; }
+/* SweetAlert injects its own CSS after ours (white popup/toast), so the dark
+   theme needs !important here, or light text ends up on a white toast. */
+[data-theme="rbcdark"] .swal2-popup,
+[data-theme="rbcdark"] .swal2-popup.swal2-toast {
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  border: 1px solid rgb(var(--line));
+}
+[data-theme="rbcdark"] .swal2-popup.swal2-toast { box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.6) !important; }
+[data-theme="rbcdark"] .swal2-title,
+[data-theme="rbcdark"] .swal2-html-container,
+[data-theme="rbcdark"] .swal2-toast .swal2-title,
+[data-theme="rbcdark"] .swal2-toast .swal2-html-container { color: rgb(var(--ink)) !important; }
+[data-theme="rbcdark"] .swal2-timer-progress-bar { background: rgb(var(--brand) / 0.6) !important; }
+[data-theme="rbcdark"] .swal2-styled.swal2-cancel { background: rgb(var(--ink) / 0.14) !important; color: rgb(var(--ink)) !important; }
+[data-theme="rbcdark"] .swal2-icon.swal2-success [class^="swal2-success-circular-line"],
+[data-theme="rbcdark"] .swal2-icon.swal2-success .swal2-success-fix { background: transparent !important; }
+/* react-toastify (push notifications) follows the theme too. */
+[data-theme="rbcdark"] .Toastify__toast--default,
+[data-theme="rbcdark"] .Toastify__toast-theme--light { background: rgb(var(--surface)); color: rgb(var(--ink)); }
+.swal2-styled.swal2-confirm { background: rgb(var(--brand-solid)) !important; border-radius: 0.8rem !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

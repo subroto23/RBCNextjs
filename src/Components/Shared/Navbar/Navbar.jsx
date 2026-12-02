@@ -149,7 +149,7 @@ function Navbar() {
                 href={l.href}
                 aria-current={isActive(pathname, l.href) ? "page" : undefined}
                 className={`rounded-lg px-3 py-2 text-[0.95rem] font-medium transition ${
-                  isActive(pathname, l.href) ? "bg-white text-[#2a2185]" : "text-white/85 hover:bg-white/10 hover:text-white"
+                  isActive(pathname, l.href) ? "bg-[#ffffff] text-[#2a2185]" : "text-white/85 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {l.label}
@@ -169,7 +169,7 @@ function Navbar() {
             ) : user?.email ? (
               <UserMenu user={user} onLogout={logout} />
             ) : (
-              <Link href="/login" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-[#2a2185] transition hover:bg-white/90">
+              <Link href="/login" className="rounded-xl bg-[#ffffff] px-4 py-2 text-sm font-semibold text-[#2a2185] transition hover:bg-[#ffffff]/90">
                 লগইন
               </Link>
             )}
@@ -201,7 +201,7 @@ function Navbar() {
                 </Link>
               ))}
               {user && (
-                <Link href="/dashboard" className="mt-2 flex items-center gap-2 rounded-xl bg-[rgb(var(--brand))] px-4 py-3 font-semibold text-white">
+                <Link href="/dashboard" className="mt-2 flex items-center gap-2 rounded-xl bg-[rgb(var(--brand-solid))] px-4 py-3 font-semibold text-white">
                   <Icon name="grid" size={16} /> ড্যাশবোর্ড
                 </Link>
               )}

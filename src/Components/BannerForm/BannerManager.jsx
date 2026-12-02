@@ -42,7 +42,7 @@ const BannerPanel = ({ kind }) => {
   const pickFile = (f) => {
     if (!f) return;
     if (!f.type.startsWith("image/")) return notifyError(null, "শুধু ছবি (JPG, PNG, WEBP) নির্বাচন করুন");
-    if (f.size > 8 * 1024 * 1024) return notifyError(null, "ছবির সাইজ ৮ MB এর কম হতে হবে");
+    if (f.size > 25 * 1024 * 1024) return notifyError(null, "ছবির সাইজ ২৫ MB এর কম হতে হবে");
     setFile(f);
     setPreview(URL.createObjectURL(f));
   };

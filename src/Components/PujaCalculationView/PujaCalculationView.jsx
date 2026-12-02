@@ -1,5 +1,8 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { apiFetch } from "@/lib/api";
+import PageSkeleton from "@/Components/ui/PageSkeleton";
 import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 import Icon from "@/Components/Icon/Icon";
 import EmptyState from "@/Components/ui/EmptyState";
@@ -32,9 +35,16 @@ const PujaCard = ({ item }) => {
   );
 };
 
-/** Grid of puja account cards; visible to club members and villagers. */
-const PujaCalculationList = ({ items = [] }) =>
-  !items.length ? (
+/** Grid of puja account cards; members only, fetched with the login token. */
+const PujaCalculationList = () => {
+  const [items, setItems] = useState(null);
+  useEffect(() => {
+    apiFetch("/puja/parbon")
+      .then((d) => setItems(Array.isArray(d) ? d : []))
+      .catch(() => setItems([]));
+  }, []);
+  if (!items) return <PageSkeleton />;
+  return !items.length ? (
     <EmptyState title="কোনো হিসাব পাওয়া যায়নি" />
   ) : (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -45,5 +55,6 @@ const PujaCalculationList = ({ items = [] }) =>
         ))}
     </div>
   );
+};
 
 export default isNotOnlyUser(PujaCalculationList);

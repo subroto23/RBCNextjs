@@ -29,13 +29,13 @@ const Gregorian = ({ dates }) => (
 );
 const Bangladesh = ({ dates }) => (
   <span className="shrink-0" title="বাংলাদেশে প্রচলিত বাংলা তারিখ (সংশোধিত বঙ্গাব্দ)">
-    <span className="mr-1 rounded bg-[rgb(var(--success)/0.12)] px-1.5 py-0.5 text-[11px] font-semibold text-[rgb(var(--success))]">বাংলাদেশ</span>
+    <span className="mr-1 rounded bg-[rgb(var(--success)/0.12)] px-1.5 py-0.5 text-[11px] font-semibold text-[rgb(var(--success-ink))]">বাংলাদেশ</span>
     {dates.bangladesh} · {dates.season}
   </span>
 );
 const India = ({ dates }) => (
   <span className="shrink-0" title="ভারতে (পশ্চিমবঙ্গ) প্রচলিত বাংলা তারিখ">
-    <span className="mr-1 rounded bg-[rgb(var(--accent)/0.14)] px-1.5 py-0.5 text-[11px] font-semibold text-[rgb(var(--accent))]">ভারত</span>
+    <span className="mr-1 rounded bg-[rgb(var(--accent)/0.14)] px-1.5 py-0.5 text-[11px] font-semibold text-[rgb(var(--accent-ink))]">ভারত</span>
     {dates.india}
   </span>
 );

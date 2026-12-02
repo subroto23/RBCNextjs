@@ -29,7 +29,7 @@ export const LeadStory = ({ post }) => (
   <article className="news-card group grid overflow-hidden md:grid-cols-5">
     <Link href={href(post)} className="relative block aspect-[16/10] overflow-hidden bg-[rgb(var(--ink)/0.06)] md:col-span-3">
       <FitImage src={post.image} alt={post.title || ""} priority sizes="(max-width: 768px) 100vw, 60vw" className="transition duration-500 group-hover:scale-[1.03]" />
-      <span className="absolute left-3 top-3 rounded-full bg-[rgb(var(--accent))] px-3 py-1 text-xs font-bold text-white">প্রধান খবর</span>
+      <span className="absolute left-3 top-3 rounded-full bg-[rgb(var(--accent-solid))] px-3 py-1 text-xs font-bold text-white">প্রধান খবর</span>
     </Link>
     <div className="flex flex-col justify-center gap-3 p-5 md:col-span-2 md:p-6">
       <Link href={href(post)}>
@@ -81,7 +81,7 @@ export const LatestList = ({ posts }) => (
   <ol className="divide-y divide-[rgb(var(--line))]">
     {posts.map((post, i) => (
       <li key={post._id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
-        <span className="text-2xl font-bold leading-none text-[rgb(var(--brand)/0.35)]">{bnNum(i + 1)}</span>
+        <span className="text-2xl font-bold leading-none text-[rgb(var(--brand)/0.75)]">{bnNum(i + 1)}</span>
         <Link href={href(post)} className="line-clamp-2 text-[0.93rem] font-medium leading-snug hover:text-[rgb(var(--brand))]">
           {post.title}
         </Link>

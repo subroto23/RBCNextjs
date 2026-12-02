@@ -10,9 +10,11 @@ export const postApi = createApi({
       query: (id) => `api/news/${id}`,
       providesTags: ["Post"],
     }),
+    // One post by id (the edit page). It used to load the whole list, so every
+    // edit opened the first post.
     getIdBasedPosts: builder.query({
-      query: () => "/api/news/view",
-      providesTags: ["Post"],
+      query: (id) => `/api/news/${encodeURIComponent(id)}`,
+      providesTags: (result, error, id) => [{ type: "Post", id }],
     }),
     getUserPosts: builder.query({
       query: () => ({

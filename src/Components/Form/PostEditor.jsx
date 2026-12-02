@@ -31,7 +31,7 @@ const PostEditor = ({ mode = "create", initial = {}, onSave, backHref = "/dashbo
   const pick = (f) => {
     if (!f) return;
     if (!f.type.startsWith("image/")) return notifyError(null, "শুধু ছবি নির্বাচন করুন");
-    if (f.size > 10 * 1024 * 1024) return notifyError(null, "ছবির সাইজ ১০ MB এর কম হতে হবে");
+    if (f.size > 25 * 1024 * 1024) return notifyError(null, "ছবির সাইজ ২৫ MB এর কম হতে হবে");
     setFile(f);
     setPreview(URL.createObjectURL(f));
   };

@@ -16,7 +16,7 @@ const Choice = ({ label, options, value, onChange }) => (
           onClick={() => onChange(v)}
           aria-pressed={value === v}
           className={`rounded-xl border px-3.5 py-2 text-sm font-semibold transition ${
-            value === v ? "border-[rgb(var(--brand))] bg-[rgb(var(--brand))] text-white" : "border-[rgb(var(--line))] hover:border-[rgb(var(--brand)/0.5)]"
+            value === v ? "border-[rgb(var(--brand))] bg-[rgb(var(--brand-solid))] text-white" : "border-[rgb(var(--line))] hover:border-[rgb(var(--brand)/0.5)]"
           }`}
         >
           {l}

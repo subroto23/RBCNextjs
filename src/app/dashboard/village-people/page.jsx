@@ -127,7 +127,7 @@ const SearchableSelect = ({
   return (
     <div className="relative" ref={wrapperRef}>
       <label className="font-semibold mb-2 block">
-        {label} {required && <span className="text-red-500">*</span>}
+        {label} {required && <span className="text-[rgb(var(--danger))]">*</span>}
       </label>
       
       <div
@@ -136,7 +136,7 @@ const SearchableSelect = ({
           disabled ? "bg-gray-100 cursor-not-allowed" : ""
         }`}
       >
-        <span className={value ? "text-gray-900" : "text-gray-400"}>
+        <span className={value ? "text-gray-900" : "text-gray-500"}>
           {selectedOption?.name || placeholder}
         </span>
         
@@ -147,13 +147,13 @@ const SearchableSelect = ({
                 e.stopPropagation();
                 handleClear();
               }}
-              className="text-gray-400 hover:text-red-500"
+              className="text-gray-500 hover:text-[rgb(var(--danger))]"
             >
               <FaTimes size={14} />
             </button>
           )}
           <FaChevronDown
-            className={`transition-transform duration-200 text-gray-400 ${
+            className={`transition-transform duration-200 text-gray-500 ${
               isOpen ? "rotate-180" : ""
             }`}
             size={14}
@@ -165,7 +165,7 @@ const SearchableSelect = ({
         <div className="absolute z-50 w-full mt-2 bg-white border rounded-2xl shadow-xl max-h-80 overflow-hidden flex flex-col">
           <div className="p-3 border-b sticky top-0 bg-white">
             <div className="relative">
-              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={14} />
+              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" size={14} />
               <input
                 type="text"
                 placeholder="সার্চ করুন..."
@@ -192,12 +192,12 @@ const SearchableSelect = ({
                     <p className="text-xs text-gray-500">{option.gender}</p>
                   </div>
                   {value === option._id && (
-                    <div className="w-2 h-2 bg-[rgb(var(--brand))] rounded-full"></div>
+                    <div className="w-2 h-2 bg-[rgb(var(--brand-solid))] rounded-full"></div>
                   )}
                 </div>
               ))
             ) : (
-              <div className="px-4 py-8 text-center text-gray-400">
+              <div className="px-4 py-8 text-center text-gray-500">
                 কোন ডাটা পাওয়া যায়নি
               </div>
             )}
@@ -489,7 +489,7 @@ const VillagePeoples = () => {
         <div className="bg-white rounded-3xl shadow-2xl border p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
             <div className="flex items-center gap-4">
-              <div className="bg-[rgb(var(--brand))] text-white p-5 rounded-3xl">
+              <div className="bg-[rgb(var(--brand-solid))] text-white p-5 rounded-3xl">
                 <FaUsers className="text-4xl" />
               </div>
               <div>
@@ -503,7 +503,7 @@ const VillagePeoples = () => {
             </div>
 
             <div className="relative w-full md:w-[350px]">
-              <FaSearch className="absolute left-4 top-4 text-gray-400" />
+              <FaSearch className="absolute left-4 top-4 text-gray-500" />
               <input
                 type="text"
                 placeholder="নাম দিয়ে সার্চ করুন"
@@ -531,7 +531,7 @@ const VillagePeoples = () => {
 
             <div className="bg-white rounded-3xl shadow-2xl border p-5 md:p-7">
               <div className="flex items-center gap-3 mb-6">
-                <div className="bg-[rgb(var(--brand))] text-white p-4 rounded-2xl">
+                <div className="bg-[rgb(var(--brand-solid))] text-white p-4 rounded-2xl">
                   <FaPlus className="text-2xl" />
                 </div>
                 <div>
@@ -546,7 +546,7 @@ const VillagePeoples = () => {
                 {/* NAME */}
                 <div>
                   <label className="font-semibold mb-2 block">
-                    নাম <span className="text-red-500">*</span>
+                    নাম <span className="text-[rgb(var(--danger))]">*</span>
                   </label>
                   <input
                     type="text"
@@ -561,7 +561,7 @@ const VillagePeoples = () => {
                 {/* GENDER */}
                 <div>
                   <label className="font-semibold mb-2 block">
-                    Gender <span className="text-red-500">*</span>
+                    Gender <span className="text-[rgb(var(--danger))]">*</span>
                   </label>
                   <select
                     name="gender"
@@ -746,7 +746,7 @@ const VillagePeoples = () => {
 
             <div className="bg-white rounded-3xl shadow-2xl border p-6">
               <div className="flex items-center gap-3 mb-5">
-                <div className="bg-green-600 text-white p-4 rounded-2xl">
+                <div className="bg-[#15803d] text-white p-4 rounded-2xl">
                   <FaChild />
                 </div>
                 <h2 className="section-heading">সন্তান যুক্ত করুন</h2>
@@ -770,7 +770,7 @@ const VillagePeoples = () => {
                   excludeId={childData.parentId}
                 />
 
-                <button className="w-full bg-green-600 text-white py-3 rounded-2xl font-bold hover:bg-green-700 transition-colors">
+                <button className="w-full bg-[#15803d] text-white py-3 rounded-2xl font-bold hover:bg-[#166534] transition-colors">
                   সন্তান যুক্ত করুন
                 </button>
               </form>
@@ -845,7 +845,7 @@ const VillagePeoples = () => {
                             </span>
                           ))
                         ) : (
-                          <span className="text-gray-400">কোন স্পাউস নেই</span>
+                          <span className="text-gray-500">কোন স্পাউস নেই</span>
                         )}
                       </div>
                     </div>
@@ -864,7 +864,7 @@ const VillagePeoples = () => {
                             </span>
                           ))
                         ) : (
-                          <span className="text-gray-400">কোন সন্তান নেই</span>
+                          <span className="text-gray-500">কোন সন্তান নেই</span>
                         )}
                       </div>
                     </div>
@@ -873,7 +873,7 @@ const VillagePeoples = () => {
                     <div className="grid grid-cols-2 gap-3 pt-4">
                       <button
                         onClick={() => handleEdit(person)}
-                        className="bg-[rgb(var(--brand))] text-white py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-[rgb(var(--brand)/0.9)] transition-colors"
+                        className="bg-[rgb(var(--brand-solid))] text-white py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-[rgb(var(--brand)/0.9)] transition-colors"
                       >
                         <FaEdit />
                         এডিট
@@ -926,7 +926,7 @@ const InputField = ({ icon, label, name, value, onChange }) => {
     <div>
       <label className="font-semibold mb-2 block">{label}</label>
       <div className="relative">
-        <div className="absolute left-4 top-4 text-gray-400">{icon}</div>
+        <div className="absolute left-4 top-4 text-gray-500">{icon}</div>
         <input
           type="text"
           name={name}

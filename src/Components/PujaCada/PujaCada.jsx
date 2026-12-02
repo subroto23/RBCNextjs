@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import isNotOnlyUser from "@/middleware/isNotOnlyUser";
 import { useGetTitleMarquiApiQuery } from "@/redux/services/marqueApi/marqueApiSlice";
 import { useGetUserPujaCadaQuery } from "@/redux/services/pujaCada/PujaCadaSlice";
 import { bn, taka, toNumber } from "../ui/format";
@@ -144,4 +145,5 @@ const PujaCada = () => {
   );
 };
 
-export default PujaCada;
+// Not a public page: signed-in members only (same roles as the menu link).
+export default isNotOnlyUser(PujaCada);

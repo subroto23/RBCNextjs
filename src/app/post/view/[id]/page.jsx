@@ -1,4 +1,4 @@
-import { SITE, siteUrl } from "@/config/site";
+import { SEO_EN, SITE, siteUrl } from "@/config/site";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
   return {
     title: post.title,
     description,
-    keywords: [...new Set([...String(post.title).split(/\s+/).filter((w) => w.length > 2).slice(0, 8), ...SITE.keywords])],
+    keywords: [...new Set([...String(post.title).split(/\s+/).filter((w) => w.length > 2).slice(0, 8), ...SITE.keywords, ...SEO_EN.keywords.slice(0, 6)])],
     authors: [{ name: author }],
     alternates: { canonical: url },
     openGraph: {
