@@ -4,7 +4,7 @@ import { getNews } from "@/lib/siteData";
 export const revalidate = 3600;
 
 export default async function sitemap() {
-  const pages = ["/", "/posts/all", "/upcomming", "/pujacada", "/earn-view", "/spend-view", "/pujacalculation"].map((path) => ({
+  const pages = ["/", "/posts/all", "/upcomming"].map((path) => ({
     url: siteUrl(path),
     changeFrequency: "daily",
     priority: path === "/" ? 1 : 0.7,

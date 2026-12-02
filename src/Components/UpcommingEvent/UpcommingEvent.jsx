@@ -47,7 +47,7 @@ const UpcommingEvent = async () => {
                 <p className="mt-3 text-2xl font-bold md:text-3xl">{next.title}</p>
                 {next.subtitle && <p className="mt-1 text-white/75">{next.subtitle}</p>}
               </div>
-              <div className="rounded-2xl bg-white px-6 py-4 text-center text-[#2a2185]">
+              <div className="rounded-2xl bg-[#ffffff] px-6 py-4 text-center text-[#2a2185]">
                 {daysUntil(next.date) <= 0 ? (
                   <p className="text-2xl font-bold">আজ</p>
                 ) : (

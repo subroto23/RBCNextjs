@@ -50,3 +50,28 @@ export const FIREBASE_VAPID_KEY = env(
   process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
   "BHU9I07_5Qg1Sux6w9Bw-xYGIv1r4rF2FZ46ml1JX4-knnNfxp9ldJr2AythZ1aF4WBGDQwz9QaEoXmuwtl5Ruk",
 );
+
+// The club in one Bangla sentence (used for the site description).
+export const CLUB_BN = "রূপসী বাংলা ক্লাব — ২০১৫ সালে প্রতিষ্ঠিত একটি সামাজিক উন্নয়নমূলক সংগঠন; শিক্ষা, স্বাস্থ্য ও মানবিক সেবায় কাজ করে (কাদিরদী, বোয়ালমারী, ফরিদপুর)।";
+
+// English names and phrases people type into Google. Always added to the
+// Bangla metadata (not overridable by .env), so the site is found in both.
+export const SEO_EN = {
+  name: "Rupashi Bangla Club",
+  alternateNames: ["Rupashi Bangla Club", "Ruposhi Bangla Club", "Rupasi Bangla Club", "Rupashi Bangla Club Kadirdi", "RBC Kadirdi", "RBC Boalmari"],
+  place: "Kadirdi, Boalmari, Faridpur, Bangladesh",
+  description:
+    "Rupashi Bangla Club (RBC) is a social welfare club founded in 2015 in Kadirdi, Boalmari, Faridpur, Bangladesh, working for education, health and people in need.",
+  keywords: [
+    "Rupashi Bangla Club",
+    "Ruposhi Bangla Club",
+    "RBC Kadirdi",
+    "Kadirdi",
+    "Kadirdi Daspara",
+    "Boalmari",
+    "Faridpur",
+    "social welfare club Bangladesh",
+    "Boalmari club",
+    "Faridpur social organization",
+  ],
+};

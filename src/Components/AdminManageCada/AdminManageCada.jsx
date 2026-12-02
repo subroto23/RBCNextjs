@@ -82,7 +82,7 @@ const STAT_TILES = [
   ["bg-[#dc2626]", "bg-[#dc2626]/10 text-[#dc2626]", "wallet"],
   ["bg-[#4f46e5]", "bg-[#4f46e5]/10 text-[#4f46e5]", "calendar"],
   ["bg-[#d97706]", "bg-[#d97706]/10 text-[#d97706]", "ledger"],
-  ["bg-[#059669]", "bg-[#059669]/10 text-[#059669]", "users"],
+  ["bg-[#059669]", "bg-[#059669]/10 text-[rgb(var(--success))]", "users"],
 ];
 
 /** Phone view: one tight row per person — name, one detail line, amount. */
@@ -260,7 +260,7 @@ const AdminManageCada = () => {
       {finance.ready && (
         <div className="surface-card mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#059669]/10 text-[#059669]">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#059669]/10 text-[rgb(var(--success))]">
               <Icon name="coins" size={18} />
             </span>
             <div className="min-w-0">
@@ -271,7 +271,7 @@ const AdminManageCada = () => {
           <div className="ml-auto grid grid-cols-3 gap-4 text-right sm:gap-8">
             <div>
               <p className="text-xs text-muted">আয় ({bn(finance.earns.length)})</p>
-              <p className="font-bold tabular-nums text-[#059669]">{taka(finance.income)}</p>
+              <p className="font-bold tabular-nums text-[rgb(var(--success))]">{taka(finance.income)}</p>
             </div>
             <div>
               <p className="text-xs text-muted">ব্যয় ({bn(finance.spends.length)})</p>

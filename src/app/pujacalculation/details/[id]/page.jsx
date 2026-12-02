@@ -1,22 +1,17 @@
+"use client";
+// Puja accounts are for signed-in members only: the data is fetched in the
+// browser with the login token (never rendered into public HTML).
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import Footer from "@/Components/Shared/Footer/Footer";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
 import SafeHtml from "@/Components/SafeHtml/SafeHtml";
 import Icon from "@/Components/Icon/Icon";
 import { bn, taka, toNumber } from "@/Components/ui/format";
-import { API_URL } from "@/lib/apiUrl";
-
-export const revalidate = 3600; // safety net; content changes revalidate on demand
-
-const getPuja = async (id) => {
-  try {
-    const res = await fetch(`${API_URL}/puja/parbon/single/puja/${encodeURIComponent(id)}`, { next: { revalidate: 3600, tags: ["puja"] } });
-    return res.ok ? await res.json() : null;
-  } catch {
-    return null;
-  }
-};
+import { apiFetch } from "@/lib/api";
+import isNotOnlyUser from "@/middleware/isNotOnlyUser";
+import PageSkeleton from "@/Components/ui/PageSkeleton";
+import EmptyState from "@/Components/ui/EmptyState";
 
 const INCOME = [
   ["vPronami", "গ্রামের প্রণামী"],
@@ -59,14 +54,21 @@ const Breakdown = ({ title, rows, total, tone }) => (
   </div>
 );
 
-export async function generateMetadata({ params }) {
-  const data = await getPuja(params.id);
-  return { title: data ? `${data.title} ${data.selectYear} — আয়-ব্যয় || রূপসী বাংলা ক্লাব` : "পূজার হিসাব" };
-}
-
-const page = async ({ params }) => {
-  const data = await getPuja(params.id);
-  if (!data) notFound();
+const Details = ({ id }) => {
+  const [data, setData] = useState(undefined);
+  useEffect(() => {
+    apiFetch(`/puja/parbon/single/puja/${encodeURIComponent(id)}`)
+      .then((d) => setData(d || null))
+      .catch(() => setData(null));
+  }, [id]);
+  if (data === undefined) return <PageSkeleton />;
+  if (!data) {
+    return (
+      <div className="page-shell">
+        <EmptyState title="হিসাবটি পাওয়া যায়নি" />
+      </div>
+    );
+  }
   const { title, selectYear, income, spend, pronami } = data;
 
   const incomeRows = INCOME.map(([k, l]) => [l, pick(income, k)]).filter(([, v]) => v);
@@ -76,8 +78,6 @@ const page = async ({ params }) => {
   const balance = totalIncome - totalSpend;
 
   return (
-    <>
-      <Navbar />
       <main className="page-shell">
         <Link href="/pujacalculation" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-[rgb(var(--brand))]">
           <Icon name="arrowLeft" size={16} /> সব হিসাব
@@ -113,9 +113,17 @@ const page = async ({ params }) => {
           </section>
         )}
       </main>
-      <Footer />
-    </>
   );
 };
+
+const GuardedDetails = isNotOnlyUser(Details);
+
+const page = ({ params }) => (
+  <>
+    <Navbar />
+    <GuardedDetails id={params.id} />
+    <Footer />
+  </>
+);
 
 export default page;

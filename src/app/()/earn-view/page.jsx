@@ -2,6 +2,8 @@ import EarnTableClub from "@/Components/Table/EarnTableClub";
 import Navbar from "@/Components/Shared/Navbar/Navbar";
 import Footer from "@/Components/Shared/Footer/Footer";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 const page = () => (
   <>
     <Navbar />

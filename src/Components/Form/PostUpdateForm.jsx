@@ -9,8 +9,10 @@ const PostDataUpdateForm = ({ id }) => {
   const { data, isLoading, isError } = useGetIdBasedPostsQuery(id);
   const [postUpdate] = usePostUpdateMutation();
   if (isLoading) return <LoadingSpenieer />;
-  const post = data?.payload?.allNews?.[0] || data?.payload?.newsDetails;
-  if (isError || !post) {
+  const post = data?.payload?.newsDetails;
+  // Guard against a stale response for a different post.
+  const matches = post && String(post._id) === String(id);
+  if (isError || !matches) {
     return (
       <div className="page-shell">
         <EmptyState title="পোস্টটি পাওয়া যায়নি" />

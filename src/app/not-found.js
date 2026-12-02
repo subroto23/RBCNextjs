@@ -13,7 +13,7 @@ const NotFound = () => (
         <h1 className="page-title mt-4">পেজটি পাওয়া যায়নি</h1>
         <p className="mx-auto mt-3 max-w-md text-muted">আপনি যে পেজটি খুঁজছেন সেটি সরানো হয়েছে অথবা লিংকটি ভুল।</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/" className="rounded-xl bg-[rgb(var(--brand))] px-5 py-2.5 font-semibold text-white hover:opacity-90">
+          <Link href="/" className="rounded-xl bg-[rgb(var(--brand-solid))] px-5 py-2.5 font-semibold text-white hover:opacity-90">
             হোম পেজে ফিরে যান
           </Link>
           <Link href="/posts/all" className="rounded-xl border border-[rgb(var(--line))] px-5 py-2.5 font-semibold hover:bg-[rgb(var(--ink)/0.05)]">

@@ -101,7 +101,7 @@ const GoogleMeetPage = () => {
         <div className="bg-white shadow-2xl rounded-3xl border p-4 sm:p-6 md:p-8">
 
           <div className="flex items-center gap-3 mb-8">
-            <div className="bg-[rgb(var(--brand))] text-white p-3 rounded-2xl">
+            <div className="bg-[rgb(var(--brand-solid))] text-white p-3 rounded-2xl">
               <FaGoogle className="text-2xl" />
             </div>
 
@@ -110,7 +110,7 @@ const GoogleMeetPage = () => {
                 গুগোল মিটিং সংযোগ করুন
               </h1>
 
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-muted mt-1">
                 নতুন অনলাইন মিটিং যুক্ত করুন
               </p>
             </div>
@@ -266,7 +266,7 @@ const GoogleMeetPage = () => {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="bg-[rgb(var(--brand))] hover:bg-[rgb(var(--brand)/0.9)] text-white px-5 py-3 rounded-xl flex items-center justify-center gap-2 duration-300"
+                  className="bg-[rgb(var(--brand-solid))] hover:bg-[rgb(var(--brand)/0.9)] text-white px-5 py-3 rounded-xl flex items-center justify-center gap-2 duration-300"
                 >
                   <FaCopy />
                   কপি
@@ -278,14 +278,14 @@ const GoogleMeetPage = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
               {/* Date */}
-              <div className="border rounded-2xl p-5 flex items-center gap-4 bg-[rgb(var(--brand)/0.06)]">
+              <div className="border rounded-2xl p-5 flex items-center gap-4 bg-[rgb(var(--brand)/0.08)]">
 
-                <div className="bg-[rgb(var(--brand))] text-white p-4 rounded-full">
+                <div className="bg-[rgb(var(--brand-solid))] text-white p-4 rounded-full">
                   <FaCalendarAlt />
                 </div>
 
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted">
                     মিটিং তারিখ
                   </p>
 
@@ -298,14 +298,14 @@ const GoogleMeetPage = () => {
               </div>
 
               {/* Time */}
-              <div className="border rounded-2xl p-5 flex items-center gap-4 bg-green-50">
+              <div className="border rounded-2xl p-5 flex items-center gap-4 bg-[rgb(var(--success)/0.08)]">
 
-                <div className="bg-green-600 text-white p-4 rounded-full">
+                <div className="bg-[#15803d] text-white p-4 rounded-full">
                   <FaClock />
                 </div>
 
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted">
                     মিটিং সময়
                   </p>
 
@@ -328,7 +328,7 @@ const GoogleMeetPage = () => {
                 </div>
 
                 <div className="overflow-hidden">
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted">
                     পাসওয়ার্ড
                   </p>
 

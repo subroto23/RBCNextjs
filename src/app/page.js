@@ -1,4 +1,5 @@
-import { SITE, siteUrl } from "@/config/site";
+import { SEO_EN, SITE, siteUrl } from "@/config/site";
+import AppBadge from "@/Components/ui/AppBadge";
 import Image from "next/image";
 import Link from "next/link";
 import HeaderSlider from "@/Components/HeaderSlider/HeaderSlider";
@@ -18,14 +19,16 @@ const SiteJsonLd = () => {
       "@context": "https://schema.org",
       "@type": "Organization",
       name: SITE.name,
-      alternateName: "Rupashi Bangla Club",
+      alternateName: SEO_EN.alternateNames,
+      description: SEO_EN.description,
       url: SITE.url,
       logo: siteUrl("/Logo.jpg"),
       foundingDate: "2015",
       email: "rupashi.bangla.club@gmail.com",
-      address: { "@type": "PostalAddress", addressLocality: "কাদিরদী, বোয়ালমারী", addressRegion: "ফরিদপুর", addressCountry: "BD" },
+      address: { "@type": "PostalAddress", addressLocality: "Kadirdi, Boalmari", addressRegion: "Faridpur", addressCountry: "BD" },
+      areaServed: "Kadirdi, Boalmari, Faridpur, Bangladesh",
     },
-    { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, inLanguage: "bn" },
+    { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, alternateName: SEO_EN.name, url: SITE.url, inLanguage: ["bn", "en"] },
   ];
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 };
@@ -36,6 +39,13 @@ const FEATURES = [
   { icon: "book", title: "শিক্ষা সহায়তা", text: "অসচ্ছল মেধাবী শিক্ষার্থীদের শিক্ষা উপকরণ ও সহায়তা প্রদান।" },
   { icon: "smokeFree", title: "মাদকমুক্ত সমাজ", text: "শিশু-কিশোর ও তরুণদের মাদকের ভয়াবহতা সম্পর্কে সচেতন করা।" },
   { icon: "heart", title: "ফ্রী চিকিৎসা ও রক্তদান", text: "ফ্রী মেডিকেল ক্যাম্প ও বিনামূল্যে রক্তদান কর্মসূচি।" },
+];
+
+const QUICK = [
+  { href: "/posts/all", icon: "pen", title: "সকল সংবাদ", text: "ক্লাবের সর্বশেষ খবর" },
+  { href: "#karjokrom", icon: "heart", title: "আমাদের কার্যক্রম", text: "শিক্ষা, স্বাস্থ্য, সেবা" },
+  { href: "/upcomming", icon: "calendar", title: "অনুষ্ঠান", text: "আসন্ন আয়োজন" },
+  { href: "/signup", icon: "users", title: "সদস্য হোন", text: "অ্যাকাউন্ট খুলুন" },
 ];
 
 const Home = async () => {
@@ -54,6 +64,29 @@ const Home = async () => {
       <HeaderSlider banners={banners} />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 pt-8 md:pt-10">
+        {/* Intro: the page's main heading, in Bangla and English (search engines read both) */}
+        <section className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-5">
+            <h1 className="page-title">
+              রূপসী বাংলা ক্লাব
+              <span className="mt-1 block text-base font-semibold text-muted md:text-lg">Rupashi Bangla Club · Kadirdi, Boalmari, Faridpur</span>
+            </h1>
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">২০১৫ সাল থেকে শিক্ষা, স্বাস্থ্য ও মানবিক সেবায় নিয়োজিত একটি সামাজিক উন্নয়নমূলক সংগঠন।</p>
+          </div>
+          <nav aria-label="দ্রুত লিংক" className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-7">
+            {QUICK.map((q) => (
+              <Link key={q.href} href={q.href} className="news-card group flex items-center gap-3 p-3 sm:flex-col sm:items-start sm:p-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[rgb(var(--brand)/0.1)] text-[rgb(var(--brand))] transition group-hover:bg-[rgb(var(--brand-solid))] group-hover:text-white">
+                  <Icon name={q.icon} size={18} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-snug">{q.title}</span>
+                  <span className="block truncate text-xs text-muted">{q.text}</span>
+                </span>
+              </Link>
+            ))}
+          </nav>
+        </section>
         {!lead ? (
           <div className="widget py-16 text-center text-muted">এই মুহূর্তে কোনো সংবাদ পাওয়া যায়নি। কিছুক্ষণ পর আবার দেখুন।</div>
         ) : (
@@ -84,14 +117,17 @@ const Home = async () => {
             </div>
 
             {/* Sidebar */}
-            <aside className="space-y-6 lg:col-span-4">
-              <div className="widget">
-                <SectionTitle>সর্বশেষ</SectionTitle>
-                <LatestList posts={news.slice(0, 7)} />
-              </div>
-              <div className="widget">
-                <SectionTitle more="/upcomming">আসন্ন উৎসব</SectionTitle>
-                <EventsWidget events={events.slice(0, 4)} />
+            {/* Sidebar: one sticky column, so the boxes never overlap and no gap is left beside the news grid */}
+            <aside className="lg:col-span-4">
+              <div className="no-scrollbar space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+                <div className="widget">
+                  <SectionTitle>সর্বশেষ</SectionTitle>
+                  <LatestList posts={news.slice(0, 4)} />
+                </div>
+                <div className="widget">
+                  <SectionTitle more="/upcomming">আসন্ন উৎসব</SectionTitle>
+                  <EventsWidget events={events.slice(0, 3)} />
+                </div>
               </div>
             </aside>
           </div>
@@ -126,6 +162,7 @@ const Home = async () => {
           <div className="md:col-span-3">
             <span className="chip chip-brand">প্রতিষ্ঠা ২০১৫</span>
             <h2 className="section-heading mt-3">রূপসী বাংলা ক্লাব</h2>
+            <p className="mt-1 text-sm font-semibold text-muted">Rupashi Bangla Club (RBC) · Kadirdi, Boalmari, Faridpur, Bangladesh</p>
             <p className="mt-4 leading-relaxed text-muted">
               একটি সামাজিক উন্নয়নমূলক সংগঠন। ফরিদপুর জেলার বোয়ালমারী থানার কাদিরদী গ্রামে অবস্থিত। ২০১৫ সালে সমাজের অসচ্ছল, হতদরিদ্র, চিকিৎসা বঞ্চিত এবং
               দরিদ্র মেধাবী শিক্ষার্থীদের শিক্ষা উপকরণ ও শিক্ষাদানের লক্ষ্য নিয়ে যাত্রা শুরু করে।
@@ -144,7 +181,7 @@ const Home = async () => {
               ))}
             </dl>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/signup" className="rounded-xl bg-[rgb(var(--brand))] px-5 py-2.5 font-semibold text-white transition hover:opacity-90">
+              <Link href="/signup" className="rounded-xl bg-[rgb(var(--brand-solid))] px-5 py-2.5 font-semibold text-white transition hover:opacity-90">
                 সদস্য হোন
               </Link>
               <Link href="/upcomming" className="rounded-xl border border-[rgb(var(--line))] px-5 py-2.5 font-semibold transition hover:bg-[rgb(var(--ink)/0.05)]">
@@ -154,7 +191,7 @@ const Home = async () => {
           </div>
         </section>
 
-        <section className="mt-12 grid gap-5 md:grid-cols-3">
+        <section id="karjokrom" className="mt-12 scroll-mt-24 grid gap-5 md:grid-cols-3">
           {FEATURES.map((f) => (
             <div key={f.title} className="widget">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[rgb(var(--brand)/0.1)] text-[rgb(var(--brand))]">
@@ -164,6 +201,22 @@ const Home = async () => {
               <p className="mt-2 text-sm leading-relaxed text-muted">{f.text}</p>
             </div>
           ))}
+        </section>
+
+        {/* App + membership */}
+        <section className="site-footer mt-12 overflow-hidden rounded-3xl px-6 py-10 text-white md:px-12">
+          <div className="grid items-center gap-6 md:grid-cols-2">
+            <div>
+              <h2 className="section-heading">ক্লাবের সব খবর এখন হাতের মুঠোয়</h2>
+              <p className="mt-3 text-white/80">মোবাইল অ্যাপে ক্লাবের নোটিশ, কার্যক্রম আর সর্বশেষ সংবাদ — সবসময় সাথে।</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 md:justify-end">
+              <AppBadge />
+              <Link href="/signup" className="inline-flex h-12 items-center rounded-lg bg-[#ffffff] px-5 font-semibold text-[#2a2185] transition hover:bg-[#ffffff]/90">
+                সদস্য হোন
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
 
