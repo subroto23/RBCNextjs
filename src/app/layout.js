@@ -7,6 +7,7 @@ import AuthProvider from "@/Components/AuthProvider/AuthProvider";
 import Marque from "@/Components/Shared/Marque/Marque";
 import { CLUB_BN, SEO_EN, SITE } from "@/config/site";
 import ThemeProvider, { themeInitScript } from "@/Components/Theme/ThemeProvider";
+import PwaSetup from "@/Components/pwa/PwaSetup";
 
 // Kalpurush for Bangla text (self-hosted, preloaded). It ships one weight;
 // the browser synthesises bold for headings.
@@ -32,7 +33,13 @@ export const metadata = {
   description: DESCRIPTION,
   keywords: [...new Set([...SITE.keywords, ...SEO_EN.keywords])],
   applicationName: `${SITE.name} (${SEO_EN.name})`,
-  icons: { icon: SITE.icon },
+  icons: {
+    icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { url: SITE.icon }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  // Installed on iPhone/iPad: open full screen with the club name.
+  appleWebApp: { capable: true, title: "রূপসী বাংলা", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
   openGraph: {
     type: "website",
     siteName: `${SITE.name} — ${SEO_EN.name}`,
@@ -68,6 +75,7 @@ export default function RootLayout({ children }) {
             <ProviderRedux>
               <div className="min-h-screen">{children}</div>
               <Marque />
+              <PwaSetup />
             </ProviderRedux>
           </AuthProvider>
         </ThemeProvider>
